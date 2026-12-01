@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#f6f5f0" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#080c14" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f5f4ef" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#070b12" media="(prefers-color-scheme: dark)">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <title>미국 자본시장 구조 — Market Microstructure Atlas</title>
-  <meta name="description" content="[20261113]_미국_자본시장구조.pdf 기반 14개 챕터 해설, 인라인 용어 사전, 미시구조 시뮬레이터 4종, 종합 퀴즈 챌린지">
+  <title>미국 자본시장 구조 — Market Microstructure Workstation</title>
+  <meta name="description" content="[20261113]_미국_자본시장구조.pdf 원문 기반 14개 챕터 리서치 리더, ET↔KST 24시간 타임라인, 한·미 비교 매트릭스, 미시구조 시뮬레이터 5종, 용어·퀴즈 워크스테이션">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -38,7 +38,9 @@
     <div class="reading-progress-bar" id="reading-progress-bar"></div>
   </div>
 
-  <!-- TOP NAVIGATION BAR -->
+  <!-- =======================================================
+       TOP NAVIGATION BAR
+       ======================================================= -->
   <header class="topbar">
     <div class="topbar-inner">
       <div class="topbar-left">
@@ -49,26 +51,26 @@
           <span class="brand-mark" aria-hidden="true">US</span>
           <span class="brand-text">
             <strong>미국 자본시장 구조</strong>
-            <small>Market Microstructure Atlas</small>
+            <small>Microstructure Workstation</small>
           </span>
         </a>
       </div>
 
       <nav class="primary-nav" role="tablist" aria-label="주요 화면 전환">
-        <button type="button" class="nav-tab is-active" role="tab" aria-selected="true" data-view="home">아틀라스</button>
+        <button type="button" class="nav-tab is-active" role="tab" aria-selected="true" data-view="home">생태계 홈</button>
         <button type="button" class="nav-tab" role="tab" aria-selected="false" data-view="reader">챕터 리더</button>
-        <button type="button" class="nav-tab" role="tab" aria-selected="false" data-view="labs">시뮬레이터 <span class="pill-count">4</span></button>
-        <button type="button" class="nav-tab" role="tab" aria-selected="false" data-view="glossary">용어 사전 <span class="pill-count" id="nav-glossary-count">70</span></button>
-        <button type="button" class="nav-tab" role="tab" aria-selected="false" data-view="quiz">퀴즈 <span class="pill-count" id="nav-quiz-badge">0/16</span></button>
+        <button type="button" class="nav-tab" role="tab" aria-selected="false" data-view="timeline">타임라인 · 한미비교</button>
+        <button type="button" class="nav-tab" role="tab" aria-selected="false" data-view="labs">시뮬레이터 <span class="pill-count">5</span></button>
+        <button type="button" class="nav-tab" role="tab" aria-selected="false" data-view="study">용어 · 퀴즈 <span class="pill-count" id="nav-study-badge">70</span></button>
       </nav>
 
       <div class="topbar-right">
         <button type="button" class="search-trigger" id="open-search-btn" aria-label="전체 검색 열기 (Ctrl+K)">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <span class="search-trigger-text">법규 · 용어 · 챕터 검색</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <span class="search-trigger-text">법규 · 용어 · 시뮬레이터 검색</span>
           <kbd>⌘K</kbd>
         </button>
-        <button type="button" class="progress-pill" id="global-progress-badge" data-jump-view="home" title="학습 진도 보기">
+        <button type="button" class="progress-pill" id="global-progress-badge" data-jump-view="study" title="학습 현황 보기">
           <span class="progress-dot" aria-hidden="true"></span>
           <span id="global-progress-text">0 / 14 완료</span>
         </button>
@@ -82,29 +84,30 @@
 
   <main id="main-content" class="main-shell">
     <!-- =======================================================
-         VIEW 1: HOME / INTERACTIVE ATLAS
+         VIEW 1: HOME / MARKET ECOSYSTEM & CURRICULUM
          ======================================================= -->
     <section id="view-home" class="view-section is-active" aria-labelledby="home-hero-title">
       <div class="page-container">
 
-        <!-- Continue Learning Strip (populated dynamically when returning) -->
+        <!-- Continue Learning Strip -->
         <div id="resume-strip" class="resume-strip" hidden></div>
 
         <!-- Editorial Masthead Hero -->
         <div class="masthead-grid">
           <div class="masthead-main">
             <div class="eyebrow-row">
-              <span class="eyebrow-tag">U.S. MARKET MICROSTRUCTURE ATLAS</span>
-              <span class="eyebrow-meta">원문 85p · 4 Parts · 14 Chapters · 70 Terms</span>
+              <span class="eyebrow-tag">INSTITUTIONAL LEARNING WORKSTATION</span>
+              <span class="eyebrow-meta">원문 85p 무수정 수록 · 14 Chapters · 5 Labs · ET↔KST Timeline</span>
             </div>
-            <h1 id="home-hero-title">미국 자본시장 구조<br><span class="headline-sub">법규·거래소·Order Flow·경매 메커니즘 완전 해부</span></h1>
+            <h1 id="home-hero-title">미국 자본시장 미시구조<br><span class="headline-sub">법규·주문 라우팅·다크풀·시종가 경매의 작동 원리</span></h1>
             <p class="masthead-desc">
-              원문 PDF(<code>[20261113]_미국_자본시장구조.pdf</code>)의 모든 내용을 <strong>14개 챕터</strong>로 체계화하고,
-              본문 속 핵심 용어 즉시 팝업 해설·숫자 계산 시뮬레이터 4종·플래시카드·종합 퀴즈를 결합한 인터랙티브 학습 아틀라스입니다.
+              원문(<code>[20261113]_미국_자본시장구조.pdf</code>) 14개 챕터를 한 글자도 훼손하지 않고 보존하면서,
+              <strong>본문 옆 분할 실습창(Split Lab) · ET↔KST 24시간 타임라인 · 다중 거래소 NBBO/ISO 시뮬레이터 · 한·미 대조 매트릭스</strong>를 결합한 리서치 워크스테이션입니다.
             </p>
             <div class="masthead-actions">
               <button type="button" class="btn btn-primary" id="hero-start-btn">Ch 01부터 학습 시작</button>
-              <button type="button" class="btn btn-outline" data-jump-view="labs">시뮬레이터 4종 체험</button>
+              <button type="button" class="btn btn-outline" data-jump-view="timeline">24h 타임라인 · 한미비교</button>
+              <button type="button" class="btn btn-outline" data-jump-view="labs">시뮬레이터 5종</button>
               <button type="button" class="btn btn-ghost" id="open-overview-btn">전체 가이드(README)</button>
             </div>
           </div>
@@ -120,50 +123,66 @@
                 <span class="ring-pct" id="hero-progress-pct">0%</span>
               </div>
               <div class="telemetry-copy">
-                <span class="telemetry-label">내 학습 현황</span>
+                <span class="telemetry-label">STUDY TELEMETRY</span>
                 <strong id="hero-telemetry-title">14개 챕터 중 0개 완료</strong>
-                <span class="telemetry-sub" id="hero-telemetry-sub">퀴즈 0/16 정답 · 북마크 0개</span>
+                <span class="telemetry-sub" id="hero-telemetry-sub">퀴즈 0/16 정답 · 암기 용어 0/70</span>
               </div>
             </div>
 
             <div class="kpi-grid" aria-label="미국 자본시장 핵심 지표">
-              <div class="kpi-cell">
-                <span class="kpi-label">장외 체결 비중</span>
+              <button type="button" class="kpi-cell kpi-interactive" data-open-chapter="ch06">
+                <span class="kpi-label">장외 체결 비중 (OTC+ATS)</span>
                 <strong class="kpi-val">46~52%</strong>
-                <span class="kpi-note">OTC 35~38% · ATS 11~14%</span>
-              </div>
-              <div class="kpi-cell">
-                <span class="kpi-label">Taker 수수료 상한</span>
+                <span class="kpi-note">OTC 35~38% · ATS 11~14% →</span>
+              </button>
+              <button type="button" class="kpi-cell kpi-interactive" data-open-chapter="ch03">
+                <span class="kpi-label">Taker 수수료 법정 상한</span>
                 <strong class="kpi-val">30 mil</strong>
-                <span class="kpi-note">Rule 610 ($0.0030/주)</span>
-              </div>
-              <div class="kpi-cell">
-                <span class="kpi-label">DTCC CNS 상쇄율</span>
+                <span class="kpi-note">Reg NMS Rule 610 ($0.0030) →</span>
+              </button>
+              <button type="button" class="kpi-cell kpi-interactive" data-open-chapter="ch07">
+                <span class="kpi-label">DTCC CNS 다자간 상쇄율</span>
                 <strong class="kpi-val">98%+</strong>
-                <span class="kpi-note">실제 이동 규모 ~2%</span>
-              </div>
-              <div class="kpi-cell">
-                <span class="kpi-label">종가 단일가 비중</span>
+                <span class="kpi-note">실제 결제 이동 규모 ~2% →</span>
+              </button>
+              <button type="button" class="kpi-cell kpi-interactive" data-open-chapter="ch13">
+                <span class="kpi-label">종가 단일가 거래 비중</span>
                 <strong class="kpi-val">6.5~8.5%</strong>
-                <span class="kpi-note">네 마녀의 날 20%+</span>
-              </div>
+                <span class="kpi-note">네 마녀의 날 20%+ 집중 →</span>
+              </button>
             </div>
           </div>
         </div>
 
-        <!-- Interactive 4-Layer Architecture Atlas -->
-        <section class="atlas-section" aria-labelledby="atlas-map-heading">
+        <!-- NEW: Interactive End-to-End U.S. Market Plumbing Diagram -->
+        <section class="ecosystem-section" aria-labelledby="ecosystem-heading">
           <div class="section-head">
             <div>
-              <span class="section-kicker">SYSTEM ARCHITECTURE</span>
-              <h2 id="atlas-map-heading">한눈에 보는 미국 자본시장 4계층 인터랙티브 지도</h2>
+              <span class="section-kicker">END-TO-END MARKET PLUMBING</span>
+              <h2 id="ecosystem-heading">미국 주식 주문 생애주기 &amp; 핵심 인프라 연결도</h2>
             </div>
-            <p class="section-hint">각 계층의 챕터 칩을 클릭하면 해당 챕터로 바로 이동합니다.</p>
+            <p class="section-hint">아래 6개 인프라 노드를 클릭하면 적용 법규·핵심 수치·연결 챕터 및 시뮬레이터가 표시됩니다.</p>
           </div>
-          <div id="interactive-atlas-map" class="atlas-layers"></div>
+
+          <div class="plumbing-workbench">
+            <div class="plumbing-flow" id="plumbing-nodes" role="listbox" aria-label="시장 구조 6단계 노드"></div>
+            <aside class="plumbing-inspector" id="plumbing-inspector" aria-live="polite"></aside>
+          </div>
         </section>
 
-        <!-- Market Data Insights (Interactive) -->
+        <!-- NEW: Role-Based Curated Learning Tracks -->
+        <section class="tracks-section" aria-labelledby="tracks-heading">
+          <div class="section-head">
+            <div>
+              <span class="section-kicker">CURATED STUDY TRACKS</span>
+              <h2 id="tracks-heading">목적별 추천 학습 로드맵</h2>
+            </div>
+            <p class="section-hint">관심 분야에 맞는 코스를 선택하면 아래 커리큘럼이 해당 트랙으로 필터링됩니다.</p>
+          </div>
+          <div class="tracks-grid" id="learning-tracks-grid"></div>
+        </section>
+
+        <!-- Market Data Insights -->
         <section class="insights-section" aria-label="핵심 시장 데이터 요약">
           <div class="snapshot-grid">
             <div class="surface-card">
@@ -194,13 +213,13 @@
         </section>
 
         <!-- Filterable Curriculum Matrix -->
-        <section class="curriculum-section" aria-labelledby="curriculum-heading">
+        <section class="curriculum-section" id="curriculum-section" aria-labelledby="curriculum-heading">
           <div class="section-head">
             <div>
               <span class="section-kicker">CURRICULUM MATRIX</span>
-              <h2 id="curriculum-heading">전체 커리큘럼 (14개 챕터)</h2>
+              <h2 id="curriculum-heading">전체 14개 챕터 커리큘럼</h2>
             </div>
-            <div class="filter-bar" id="home-part-filters" role="group" aria-label="파트 필터"></div>
+            <div class="filter-bar" id="home-part-filters" role="group" aria-label="커리큘럼 필터"></div>
           </div>
           <div id="home-parts-grid" class="parts-grid"></div>
         </section>
@@ -209,11 +228,11 @@
     </section>
 
     <!-- =======================================================
-         VIEW 2: INTELLIGENT CHAPTER READER
+         VIEW 2: RESEARCH CHAPTER READER + SPLIT LAB DRAWER
          ======================================================= -->
     <section id="view-reader" class="view-section" aria-label="챕터 학습 리더">
       <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
-      <div class="reader-layout">
+      <div class="reader-layout" id="reader-layout">
         <aside class="reader-sidebar" id="reader-sidebar" aria-label="챕터 네비게이션">
           <div class="sidebar-head">
             <span class="sidebar-title">목차 · 4 Parts · 14 Ch</span>
@@ -236,6 +255,12 @@
             </div>
 
             <div class="reader-tools-right">
+              <button type="button" class="btn btn-sm btn-accent-soft" id="toggle-split-lab-btn" hidden title="본문을 읽으면서 우측 실습 시뮬레이터를 함께 엽니다">
+                ⚡ 실습창 병행
+              </button>
+              <button type="button" class="icon-btn focus-mode-btn" id="toggle-focus-btn" aria-pressed="false" title="집중 읽기 모드 (좌우 패널 접기 · 단축키 F)">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+              </button>
               <div class="font-size-switch" role="group" aria-label="글자 크기 조절">
                 <button type="button" class="fz-btn" data-font-size="sm" title="작게">가-</button>
                 <button type="button" class="fz-btn is-active" data-font-size="md" title="보통">가</button>
@@ -250,7 +275,7 @@
 
           <div class="term-hint-strip" id="term-hint-strip">
             <span class="term-hint-dot" aria-hidden="true"></span>
-            <span>본문 속 밑줄 친 <code>용어 코드</code>를 클릭(탭)하면 페이지를 벗어나지 않고 바로 뜻풀이를 볼 수 있습니다.</span>
+            <span id="term-hint-text">본문 속 밑줄 친 <code>용어 코드</code>를 클릭(탭)하면 즉시 해설 카드가 열립니다.</span>
           </div>
 
           <details class="mobile-toc-panel" id="mobile-toc-panel">
@@ -272,6 +297,21 @@
 
           <div id="chapter-body-supp" class="prose prose-supp"></div>
 
+          <!-- Personal Study Memo Box -->
+          <details class="memo-card" id="chapter-memo-card">
+            <summary class="memo-summary">
+              <span>📝 내 학습 노트 (이 브라우저에 자동 저장)</span>
+              <span class="memo-status" id="chapter-memo-status">빈 노트</span>
+            </summary>
+            <div class="memo-body">
+              <textarea id="chapter-memo-input" rows="4" placeholder="이 챕터의 핵심 포인트, 실무 적용 아이디어, 헷갈리는 조문 등을 자유롭게 메모하세요..."></textarea>
+              <div class="memo-actions">
+                <span class="muted-small" style="margin:0">입력 즉시 자동 저장되며 '용어 · 퀴즈 → 내 학습 노트'에서 일괄 다운로드할 수 있습니다.</span>
+                <button type="button" class="btn btn-sm btn-ghost" id="clear-chapter-memo-btn">노트 지우기</button>
+              </div>
+            </div>
+          </details>
+
           <!-- Contextual Lab Bridge Banner -->
           <div id="chapter-lab-bridge" class="lab-bridge-card" hidden></div>
 
@@ -281,7 +321,7 @@
           <footer class="chapter-footer-nav" id="chapter-footer-nav"></footer>
         </article>
 
-        <aside class="reader-toc" aria-label="이 챕터 세부 목차">
+        <aside class="reader-toc" id="reader-toc" aria-label="이 챕터 세부 목차">
           <div class="toc-sticky">
             <div class="toc-head-row">
               <span class="toc-title">이 챕터 목차</span>
@@ -291,42 +331,118 @@
             <div class="toc-glossary-box" id="toc-glossary-box"></div>
             <div class="toc-shortcuts" aria-hidden="true">
               <span><kbd>[</kbd> <kbd>]</kbd> 이전·다음 챕터</span>
+              <span><kbd>F</kbd> 집중 읽기 모드</span>
               <span><kbd>⌘K</kbd> 전체 검색</span>
             </div>
           </div>
+        </aside>
+
+        <!-- NEW: Split-Screen Companion Simulator Drawer -->
+        <aside class="split-lab-drawer" id="split-lab-drawer" aria-label="본문 병행 실습 시뮬레이터" hidden>
+          <div class="split-lab-head">
+            <div>
+              <span class="card-kicker" id="split-lab-kicker">SPLIT-SCREEN LAB</span>
+              <strong id="split-lab-title">실시간 병행 시뮬레이터</strong>
+            </div>
+            <div class="split-lab-head-actions">
+              <button type="button" class="link-chip" id="split-lab-expand-btn">전체 화면 랩 →</button>
+              <button type="button" class="icon-btn" id="split-lab-close-btn" aria-label="병행 실습창 닫기">✕</button>
+            </div>
+          </div>
+          <div class="split-lab-body" id="split-lab-body"></div>
         </aside>
       </div>
     </section>
 
     <!-- =======================================================
-         VIEW 3: INTERACTIVE MICROSTRUCTURE LABS (4 SIMULATORS)
+         VIEW 3 (NEW): 24H MARKET TIMELINE & US vs KRX MATRIX
+         ======================================================= -->
+    <section id="view-timeline" class="view-section" aria-label="24시간 시장 타임라인 및 한미 비교">
+      <div class="page-container">
+        <div class="view-masthead">
+          <div>
+            <span class="section-kicker">24-HOUR SESSION CLOCK &amp; KRX COMPARISON</span>
+            <h1>미국 주식 24시간 타임라인 &amp; 한·미 시장 대조</h1>
+            <p>미국 동부시각(ET)과 한국 시각(KST) 기준 시·종가 컷오프(분·초 단위)와 시장안정장치 작동 상태를 한눈에 대조합니다.</p>
+          </div>
+          <div class="mode-switch" role="group" aria-label="한국 시간 환산 기준 선택">
+            <button type="button" class="mode-btn is-active" data-tz-mode="edt">서머타임 EDT (KST -13h)</button>
+            <button type="button" class="mode-btn" data-tz-mode="est">표준시 EST (KST -14h)</button>
+          </div>
+        </div>
+
+        <!-- Interactive 24h Cutoff Scrubber -->
+        <div class="surface-card timeline-workbench">
+          <div class="card-head">
+            <div>
+              <span class="card-kicker">SESSION &amp; AUCTION CUTOFF SCRUBBER · CH 05 · 06 · 12 · 13 · 14</span>
+              <h2>시간대별 거래소 · 경매 · 규제 작동 상태 탐색기</h2>
+            </div>
+            <div class="timeline-step-nav">
+              <button type="button" class="btn btn-sm btn-outline" id="tl-prev-btn">← 이전 시점</button>
+              <button type="button" class="btn btn-sm btn-outline" id="tl-next-btn">다음 시점 →</button>
+            </div>
+          </div>
+
+          <div class="tz-quick-bar" aria-label="임의 시각 ET-KST 즉시 환산기">
+            <label class="tz-quick-label" for="tz-et-input">임의 시각 환산 (ET)</label>
+            <input type="time" id="tz-et-input" value="15:50" step="60">
+            <span class="tz-quick-arrow" aria-hidden="true">→</span>
+            <strong class="tz-quick-output" id="tz-kst-output">04:50 KST(익일)</strong>
+            <span class="tz-quick-note" id="tz-mode-caption">서머타임 EDT (-13h) 적용 중</span>
+          </div>
+
+          <div class="tl-rail" id="tl-rail" role="tablist" aria-label="주요 시장 시각 선택"></div>
+          <div id="tl-detail-panel" class="tl-detail-panel"></div>
+        </div>
+
+        <!-- KRX vs U.S. 10-Dimension Comparative Matrix -->
+        <section class="compare-section" aria-labelledby="compare-heading">
+          <div class="section-head">
+            <div>
+              <span class="section-kicker">KRX vs. U.S. MARKET STRUCTURE</span>
+              <h2 id="compare-heading">한국(KRX · NXT) vs 미국 자본시장 10대 핵심 구조 비교</h2>
+            </div>
+            <div class="filter-bar" id="compare-cat-filters" role="group" aria-label="비교 영역 필터"></div>
+          </div>
+          <div id="compare-matrix-grid" class="compare-grid"></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         VIEW 4: INTERACTIVE MICROSTRUCTURE LABS (5 SIMULATORS)
          ======================================================= -->
     <section id="view-labs" class="view-section" aria-label="인터랙티브 시뮬레이터 랩">
       <div class="page-container">
         <div class="view-masthead">
           <div>
-            <span class="section-kicker">INTERACTIVE SIMULATORS</span>
-            <h1>미시구조 인터랙티브 랩</h1>
-            <p>원문 속 수수료 공식, 경매 매칭 로직, SOR 주문 흐름, MWCB·LULD 가격안정장치를 직접 수치를 바꿔가며 실험해 보세요.</p>
+            <span class="section-kicker">QUANTITATIVE MICROSTRUCTURE LABS</span>
+            <h1>미시구조 인터랙티브 시뮬레이터 (5종)</h1>
+            <p>수수료·PFOF 경제학, 다중 거래소 NBBO/ISO 오더북 스윕, Nasdaq·NYSE 종가 경매, MWCB·LULD 밴드, SOR 경로를 직접 실험하세요.</p>
           </div>
         </div>
 
-        <div class="lab-tabs" role="tablist" aria-label="시뮬레이터 선택">
+        <div class="lab-tabs lab-tabs-5" role="tablist" aria-label="시뮬레이터 선택">
           <button type="button" class="lab-tab is-active" role="tab" aria-selected="true" data-lab="lab-pfof">
             <span class="lab-tab-num">01</span>
             <span>PFOF · 수수료 구조</span>
           </button>
-          <button type="button" class="lab-tab" role="tab" aria-selected="false" data-lab="lab-auction">
+          <button type="button" class="lab-tab" role="tab" aria-selected="false" data-lab="lab-nbbo">
             <span class="lab-tab-num">02</span>
-            <span>Nasdaq · NYSE 종가 경매</span>
+            <span>NBBO · ISO 오더북 스윕</span>
           </button>
-          <button type="button" class="lab-tab" role="tab" aria-selected="false" data-lab="lab-flow">
+          <button type="button" class="lab-tab" role="tab" aria-selected="false" data-lab="lab-auction">
             <span class="lab-tab-num">03</span>
-            <span>Order Flow · SOR 추적기</span>
+            <span>Nasdaq · NYSE 종가 경매</span>
           </button>
           <button type="button" class="lab-tab" role="tab" aria-selected="false" data-lab="lab-stability">
             <span class="lab-tab-num">04</span>
             <span>MWCB · LULD 안정장치</span>
+          </button>
+          <button type="button" class="lab-tab" role="tab" aria-selected="false" data-lab="lab-flow">
+            <span class="lab-tab-num">05</span>
+            <span>5대 주체 Order Flow</span>
           </button>
         </div>
 
@@ -397,7 +513,66 @@
           </div>
         </div>
 
-        <!-- LAB 2: Nasdaq & NYSE Closing Auction Simulator -->
+        <!-- LAB 2 (NEW!): Multi-Venue NBBO, Rule 611 & ISO Sweep Simulator -->
+        <div id="lab-nbbo" class="lab-panel">
+          <div class="lab-grid">
+            <div class="surface-card">
+              <div class="card-head">
+                <div>
+                  <span class="card-kicker">REG NMS RULE 611 · SOR · ISO</span>
+                  <h2>다중 거래소 매수 주문 라우팅 설정</h2>
+                </div>
+                <div style="display:flex;gap:6px">
+                  <button type="button" class="link-chip" data-open-chapter="ch03">Ch 03 →</button>
+                  <button type="button" class="link-chip" data-open-chapter="ch09">Ch 09 →</button>
+                </div>
+              </div>
+              <p class="muted-small">전국 5개 플랫폼(Dark Pool + Inverted + Maker-Taker 정규거래소)에 흩어진 호가창에 매수 주문을 발사해 <strong>Trade-through 보호(Rule 611)</strong>, <strong>수수료 우선순위</strong>, <strong>ISO 동시 스윕</strong> 차이를 비교합니다.</p>
+              <div class="form-grid">
+                <label class="field">
+                  <span>목표 매수 수량 (주)</span>
+                  <input type="number" id="lab5-qty" value="1400" min="100" max="5000" step="100">
+                </label>
+                <label class="field">
+                  <span>지정가 상한 (Limit $, NBB=$100.00)</span>
+                  <select id="lab5-limit">
+                    <option value="100.01">$100.01 (NBO 최우선 호가만)</option>
+                    <option value="100.02" selected>$100.02 (차순위 뎁스까지 허용)</option>
+                    <option value="100.03">$100.03 (3단계 호가까지 허용)</option>
+                  </select>
+                </label>
+                <label class="field field-full">
+                  <span>주문 집행 및 라우팅 방식</span>
+                  <select id="lab5-mode">
+                    <option value="sor-dark">기관 Dark-First Waterfall SOR (다크풀 중간가 → Inverted → Lit 순차)</option>
+                    <option value="iso-sweep">기관 ISO 동시 타격 (Dark 생략 · 다중 거래소 동시 발사 · Rule 611 예외)</option>
+                    <option value="naive-single">단일 거래소(Nasdaq) 일반 주문 (타 거래소 NBBO 미체결 시 Rule 611 작동 확인)</option>
+                  </select>
+                </label>
+                <label class="field field-full">
+                  <span>시장 지연(Quote Fading) 시뮬레이션</span>
+                  <select id="lab5-fade">
+                    <option value="none">지연 없음 (모든 호가 잔량 유지)</option>
+                    <option value="fading">HFT 시세 선행 발생! (순차 라우팅 시 2차 가격대 물량 50% 증발)</option>
+                  </select>
+                </label>
+              </div>
+              <div id="lab5-verdict" class="callout callout-note" style="margin:0"></div>
+            </div>
+
+            <div class="surface-card">
+              <div class="card-head">
+                <div>
+                  <span class="card-kicker">CONSOLIDATED MONTAGE &amp; FILLS</span>
+                  <h2>플랫폼별 호가 잔량 및 체결 배분 결과</h2>
+                </div>
+              </div>
+              <div id="lab5-book-results"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- LAB 3: Nasdaq & NYSE Closing Auction Simulator -->
         <div id="lab-auction" class="lab-panel">
           <div class="sublab-switch" role="group" aria-label="옥션 모드 선택">
             <button type="button" class="mode-btn is-active" data-sublab="nasdaq-ep">Nasdaq: Late LOC Price Sliding &amp; EP 4단계</button>
@@ -523,26 +698,7 @@
           </div>
         </div>
 
-        <!-- LAB 3: Order Flow & SOR Interactive Pipeline -->
-        <div id="lab-flow" class="lab-panel">
-          <div class="surface-card">
-            <div class="card-head">
-              <div>
-                <span class="card-kicker">ORDER ROUTING VISUALIZER · CH 08 ~ 11</span>
-                <h2>주문 시나리오별 시장 미시구조 경로 추적기</h2>
-              </div>
-              <div class="flow-playback-controls">
-                <button type="button" class="btn btn-sm btn-outline" id="lab3-prev-step">← 이전</button>
-                <button type="button" class="btn btn-sm btn-primary" id="lab3-play-btn">▶ 단계 재생</button>
-                <button type="button" class="btn btn-sm btn-outline" id="lab3-next-step">다음 →</button>
-              </div>
-            </div>
-            <div class="scenario-buttons" id="lab3-scenarios"></div>
-            <div id="lab3-timeline" class="flow-tracker-wrap"></div>
-          </div>
-        </div>
-
-        <!-- LAB 4 (NEW): MWCB & LULD Price Stabilization Simulator -->
+        <!-- LAB 4: MWCB & LULD Price Stabilization Simulator -->
         <div id="lab-stability" class="lab-panel">
           <div class="lab-grid">
             <div class="surface-card">
@@ -607,89 +763,117 @@
             </div>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- =======================================================
-         VIEW 4: GLOSSARY & FLASHCARD TRAINER
-         ======================================================= -->
-    <section id="view-glossary" class="view-section" aria-label="통합 용어 사전">
-      <div class="page-container">
-        <div class="glossary-header">
-          <div>
-            <span class="section-kicker">TERMINOLOGY &amp; FLASHCARDS</span>
-            <h1>미국 자본시장 핵심 용어 사전</h1>
-            <p>핵심 용어 <strong id="glossary-total-num">70</strong>개를 검색하거나 플래시카드 모드로 집중 암기하세요.</p>
-          </div>
-          <div class="glossary-header-controls">
-            <div class="mode-switch" role="group" aria-label="용어 사전 보기 모드">
-              <button type="button" class="mode-btn is-active" data-glossary-mode="grid">사전 목록</button>
-              <button type="button" class="mode-btn" data-glossary-mode="flashcards">플래시카드 암기</button>
+        <!-- LAB 5: Order Flow & SOR Interactive Pipeline -->
+        <div id="lab-flow" class="lab-panel">
+          <div class="surface-card">
+            <div class="card-head">
+              <div>
+                <span class="card-kicker">ORDER ROUTING VISUALIZER · CH 08 ~ 11</span>
+                <h2>5대 시장 참여자별 주문 미시구조 경로 추적기</h2>
+              </div>
+              <div class="flow-playback-controls">
+                <button type="button" class="btn btn-sm btn-outline" id="lab3-prev-step">← 이전</button>
+                <button type="button" class="btn btn-sm btn-primary" id="lab3-play-btn">▶ 단계 재생</button>
+                <button type="button" class="btn btn-sm btn-outline" id="lab3-next-step">다음 →</button>
+              </div>
             </div>
+            <div class="scenario-buttons" id="lab3-scenarios"></div>
+            <div id="lab3-timeline" class="flow-tracker-wrap"></div>
           </div>
         </div>
-
-        <div class="glossary-toolbar">
-          <div class="glossary-search-box">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            <input type="search" id="glossary-filter-input" placeholder="용어 검색 (예: NBBO, PFOF, ISO, D-Order, LULD...)" aria-label="용어 필터링">
-            <button type="button" class="clear-input-btn" id="glossary-clear-btn" aria-label="검색어 지우기" hidden>✕</button>
-          </div>
-          <span class="glossary-count-meta" id="glossary-match-count">70개 표시 중</span>
-        </div>
-
-        <div class="glossary-cats" id="glossary-cats"></div>
-
-        <!-- Dictionary Grid -->
-        <div class="glossary-grid" id="glossary-grid"></div>
-
-        <!-- Flashcard Trainer -->
-        <div id="glossary-flashcard-wrap" class="flashcard-stage" hidden></div>
       </div>
     </section>
 
     <!-- =======================================================
-         VIEW 5: ALL-CHAPTER QUIZ CHALLENGE
+         VIEW 5: UNIFIED STUDY HUB (GLOSSARY + FLASHCARDS + QUIZ + NOTES)
          ======================================================= -->
-    <section id="view-quiz" class="view-section" aria-label="종합 퀴즈 챌린지">
+    <section id="view-study" class="view-section" aria-label="용어 사전, 플래시카드, 퀴즈 및 학습 노트 허브">
       <div class="page-container">
         <div class="view-masthead">
           <div>
-            <span class="section-kicker">MASTERY CHECK</span>
-            <h1>전 챕터 종합 퀴즈 챌린지</h1>
-            <p>14개 챕터의 핵심 이해도 점검 문항을 한곳에서 풀고 오답을 복습하세요. 각 챕터 하단 퀴즈와 자동 동기화됩니다.</p>
+            <span class="section-kicker">MASTERY &amp; REVIEW WORKBENCH</span>
+            <h1>용어 사전 · 플래시카드 · 종합 퀴즈 · 학습 노트</h1>
+            <p>70개 핵심 용어 검색과 암기 카드, 14개 챕터 통합 퀴즈(16문항), 챕터별 개인 학습 노트를 한곳에서 관리하세요.</p>
           </div>
-          <button type="button" class="btn btn-sm btn-ghost" id="quiz-reset-all-btn">전체 풀이 초기화</button>
+          <div class="study-subnav mode-switch" role="tablist" aria-label="복습 도구 선택">
+            <button type="button" class="mode-btn is-active" role="tab" aria-selected="true" data-study-tab="glossary">용어 사전 (<span id="glossary-total-num">70</span>)</button>
+            <button type="button" class="mode-btn" role="tab" aria-selected="false" data-study-tab="flashcards">플래시카드</button>
+            <button type="button" class="mode-btn" role="tab" aria-selected="false" data-study-tab="quiz">종합 퀴즈 (<span id="study-quiz-tab-count">0/16</span>)</button>
+            <button type="button" class="mode-btn" role="tab" aria-selected="false" data-study-tab="notes">내 학습 노트</button>
+          </div>
         </div>
 
-        <div id="quiz-scoreboard" class="quiz-scoreboard"></div>
-        <div class="filter-bar" id="quiz-part-filters" role="group" aria-label="퀴즈 필터"></div>
-        <div id="quiz-challenge-list" class="quiz-challenge-list"></div>
+        <!-- SUB-PANEL A & B: Glossary & Flashcards -->
+        <div id="study-panel-glossary">
+          <div class="glossary-toolbar">
+            <div class="glossary-search-box">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="search" id="glossary-filter-input" placeholder="용어 검색 (예: NBBO, PFOF, ISO, D-Order, LULD...)" aria-label="용어 필터링">
+              <button type="button" class="clear-input-btn" id="glossary-clear-btn" aria-label="검색어 지우기" hidden>✕</button>
+            </div>
+            <span class="glossary-count-meta" id="glossary-match-count">70개 표시 중</span>
+          </div>
+
+          <div class="glossary-cats" id="glossary-cats"></div>
+          <div class="glossary-grid" id="glossary-grid"></div>
+          <div id="glossary-flashcard-wrap" class="flashcard-stage" hidden></div>
+        </div>
+
+        <!-- SUB-PANEL C: All-Chapter Quiz Challenge -->
+        <div id="study-panel-quiz" hidden>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px">
+            <div class="filter-bar" id="quiz-part-filters" role="group" aria-label="퀴즈 필터" style="margin-bottom:0"></div>
+            <button type="button" class="btn btn-sm btn-ghost" id="quiz-reset-all-btn">전체 풀이 초기화</button>
+          </div>
+          <div id="quiz-scoreboard" class="quiz-scoreboard"></div>
+          <div id="quiz-challenge-list" class="quiz-challenge-list"></div>
+        </div>
+
+        <!-- SUB-PANEL D: Personal Study Notes & Progress Export -->
+        <div id="study-panel-notes" hidden>
+          <div class="notes-header-bar surface-card" style="margin-bottom:16px">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+              <div>
+                <span class="card-kicker">LOCAL STUDY ARCHIVE</span>
+                <h3 style="margin:0 0 4px">챕터별 학습 노트 &amp; 북마크 모아보기</h3>
+                <p class="muted-small" style="margin:0">작성한 모든 노트는 현재 브라우저에 저장되며 Markdown(<code>.md</code>) 파일로 내보낼 수 있습니다.</p>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <button type="button" class="btn btn-sm btn-primary" id="export-notes-btn">↓ 학습 요약 .md 다운로드</button>
+              </div>
+            </div>
+          </div>
+          <div id="study-notes-list" class="quiz-challenge-list"></div>
+        </div>
+
       </div>
     </section>
   </main>
 
-  <!-- MOBILE FIXED BOTTOM TAB BAR -->
+  <!-- =======================================================
+       MOBILE FIXED BOTTOM TAB BAR (5 PILLARS)
+       ======================================================= -->
   <nav class="mobile-bottom-nav" role="tablist" aria-label="모바일 하단 내비게이션">
     <button type="button" class="bottom-tab is-active" role="tab" aria-selected="true" data-view="home">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
-      <span>아틀라스</span>
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+      <span>생태계</span>
     </button>
     <button type="button" class="bottom-tab" role="tab" aria-selected="false" data-view="reader">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
       <span>챕터</span>
     </button>
+    <button type="button" class="bottom-tab" role="tab" aria-selected="false" data-view="timeline">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
+      <span>타임라인</span>
+    </button>
     <button type="button" class="bottom-tab" role="tab" aria-selected="false" data-view="labs">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
       <span>실습 랩</span>
     </button>
-    <button type="button" class="bottom-tab" role="tab" aria-selected="false" data-view="glossary">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h10"/></svg>
-      <span>용어</span>
-    </button>
-    <button type="button" class="bottom-tab" role="tab" aria-selected="false" data-view="quiz">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-      <span>퀴즈</span>
+    <button type="button" class="bottom-tab" role="tab" aria-selected="false" data-view="study">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      <span>용어·퀴즈</span>
     </button>
   </nav>
 
@@ -716,15 +900,24 @@
     </div>
   </aside>
 
+  <!-- WIDE TABLE FULLSCREEN VIEWER MODAL -->
+  <dialog id="table-dialog" class="table-dialog" aria-labelledby="table-dialog-title">
+    <div class="table-modal-head">
+      <strong id="table-dialog-title">표 전체화면 보기</strong>
+      <button type="button" class="btn btn-sm btn-ghost" id="close-table-dialog-btn">닫기 (ESC)</button>
+    </div>
+    <div class="table-modal-body" id="table-dialog-body"></div>
+  </dialog>
+
   <!-- GLOBAL COMMAND SEARCH MODAL -->
   <dialog id="search-dialog" class="search-dialog" aria-labelledby="search-dialog-title">
     <div class="search-modal-box">
       <div class="search-modal-input-row">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        <input type="search" id="global-search-input" placeholder="챕터 내용, 법 조항(Rule 611), 용어(PFOF, CNS, D-Order), 시뮬레이터 검색..." aria-label="전체 검색">
+        <input type="search" id="global-search-input" placeholder="챕터, 법 조항(Rule 611), 용어(PFOF, CNS), 타임라인(15:50), 한미비교 검색..." aria-label="전체 검색">
         <button type="button" class="btn btn-sm btn-ghost" id="close-search-btn">ESC</button>
       </div>
-      <div id="search-dialog-title" class="sr-only">전체 문서, 용어 및 시뮬레이터 검색</div>
+      <div id="search-dialog-title" class="sr-only">전체 문서, 용어, 타임라인 및 시뮬레이터 검색</div>
       <div class="search-modal-results" id="global-search-results"></div>
     </div>
   </dialog>
