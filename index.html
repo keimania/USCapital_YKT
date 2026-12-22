@@ -1,35 +1,159 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-theme="light">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>USCapital_YKT — 미국 자본시장 구조 학습 포털</title>
-  <meta http-equiv="refresh" content="0; url=./website/index.html">
-  <style>
-    body {
-      font-family: 'Pretendard Variable', -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", sans-serif;
-      display: grid;
-      place-items: center;
-      min-height: 100vh;
-      margin: 0;
-      background: #080c14;
-      color: #f1f5f9;
-      text-align: center;
-      padding: 24px;
-    }
-    a {
-      color: #60a5fa;
-      font-weight: 600;
-    }
-  </style>
-  <script>
-    window.location.replace('./website/index.html' + (window.location.hash || ''));
-  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>미국 자본시장 구조 아틀라스 | US Capital Market Structure</title>
+  <meta name="description" content="미국 자본시장 구조(법규·시장참여자·Order Flow·Trading Rule) 전권 정리, 한국 제도 비교/대조, 매칭·라우팅 인터랙티브 시각화, 한·영 용어집">
+  <meta name="theme-color" content="#0f2942">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="assets/css/styles.css">
 </head>
 <body>
-  <main>
-    <h1>미국 자본시장 구조 학습 포털로 이동 중...</h1>
-    <p>자동으로 이동하지 않으면 <a href="./website/index.html">여기를 클릭</a>하세요.</p>
-  </main>
+  <a href="#main-content" class="skip-link">본문으로 바로가기</a>
+
+  <!-- Top Navigation Header -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <div class="header-left">
+        <button type="button" class="icon-btn menu-btn" id="menu-toggle" aria-label="목차 열기" aria-expanded="false" aria-controls="sidebar">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <a href="#overview" class="brand" data-nav="overview">
+          <span class="brand-mark" aria-hidden="true">US</span>
+          <span class="brand-text">
+            <span class="brand-title">미국 자본시장 구조</span>
+            <span class="brand-sub">Market Microstructure Atlas</span>
+          </span>
+        </a>
+      </div>
+
+      <nav class="primary-nav" aria-label="주요 메뉴">
+        <a href="#overview" class="nav-link active" data-nav="overview">전체 개요</a>
+        <a href="#guide/p1-legal-system" class="nav-link" data-nav="guide">전체 가이드</a>
+        <a href="#labs/lab-sliding" class="nav-link" data-nav="labs">매칭 시각화 랩</a>
+        <a href="#compare" class="nav-link" data-nav="compare">한·미 제도 비교</a>
+        <a href="#glossary" class="nav-link" data-nav="glossary">용어집 (KR/EN)</a>
+      </nav>
+
+      <div class="header-right">
+        <button type="button" class="search-trigger" id="search-open" aria-label="전체 검색 (⌘K)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <span class="search-trigger-text">검색...</span>
+          <kbd class="search-kbd">⌘K</kbd>
+        </button>
+        <button type="button" class="icon-btn theme-btn" id="theme-toggle" aria-label="다크 모드 전환" title="다크/라이트 테마 전환">
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Quick View Strip -->
+    <div class="mobile-nav-strip" aria-label="모바일 빠른 메뉴">
+      <a href="#overview" class="mobile-pill" data-nav="overview">개요</a>
+      <a href="#guide/p1-legal-system" class="mobile-pill" data-nav="guide">가이드</a>
+      <a href="#labs/lab-sliding" class="mobile-pill" data-nav="labs">매칭 랩</a>
+      <a href="#compare" class="mobile-pill" data-nav="compare">한·미 비교</a>
+      <a href="#glossary" class="mobile-pill" data-nav="glossary">용어집</a>
+    </div>
+  </header>
+
+  <!-- Main Shell -->
+  <div class="app-shell">
+    <!-- Left Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar" aria-label="문서 목차">
+      <div class="sidebar-header">
+        <div class="sidebar-title-row">
+          <span class="sidebar-label">목차 · NAVIGATION</span>
+          <button type="button" class="icon-btn sidebar-close" id="sidebar-close" aria-label="목차 닫기">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+        <div class="progress-card">
+          <div class="progress-row">
+            <span class="progress-label">학습 진도</span>
+            <span class="progress-pct" id="progress-pct">0%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sidebar-scroll" id="sidebar-content"></div>
+      <div class="sidebar-footer">
+        <span class="source-badge">PDF 2026.12.21 Final 기준 · 전 107쪽</span>
+      </div>
+    </aside>
+
+    <!-- Backdrop for Mobile/Tablet Drawer -->
+    <div class="drawer-backdrop" id="drawer-backdrop" aria-hidden="true"></div>
+
+    <!-- Main Content Area -->
+    <main class="main-content" id="main-content" tabindex="-1">
+      <div class="content-inner" id="view-root">
+        <div class="loading-state">자료를 불러오는 중입니다...</div>
+      </div>
+      <footer class="site-footer">
+        <div class="footer-inner">
+          <p class="footer-main"><strong>미국 자본시장 구조 (USCapital_YKT)</strong> — 『미국 자본시장 구조_20261221_Final.pdf』 전권 구조화 · 한·미 제도 대조 · 매칭/라우팅 인터랙티브 랩 · 한/영 용어집</p>
+          <p class="footer-note">본 자료는 교육 및 실무 이해를 목적으로 정리된 참고 문서이며, 2026년 12월 기준 제안 중인 SEC 규정 개정안(Rule 611/610(e) 폐지 제안 등)과 시행 연장 일정(2027년 11월)을 포함합니다.</p>
+        </div>
+      </footer>
+    </main>
+
+    <!-- Desktop Right On-Page TOC -->
+    <aside class="toc-rail" id="toc-rail" aria-label="이 페이지의 섹션">
+      <div class="toc-inner">
+        <div class="toc-label">이 페이지에서</div>
+        <ul class="toc-list" id="toc-list"></ul>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Global Search Modal -->
+  <div class="modal-backdrop" id="search-modal" role="dialog" aria-modal="true" aria-labelledby="search-modal-title" hidden>
+    <div class="search-dialog">
+      <div class="search-input-row">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" id="search-input" class="search-input" placeholder="규정(Rule 611), 기관(DTCC, DMM), 매칭 방식(ISO, D-Order), 용어 검색..." autocomplete="off" aria-label="검색어 입력">
+        <span id="search-modal-title" class="sr-only">전체 검색</span>
+        <button type="button" class="btn-esc" id="search-close">ESC</button>
+      </div>
+      <div class="search-results" id="search-results"></div>
+      <div class="search-footer">
+        <span><kbd>↑↓</kbd> 이동</span>
+        <span><kbd>Enter</kbd> 열기</span>
+        <span><kbd>ESC</kbd> 닫기</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Inline Glossary Popover -->
+  <div class="glossary-popover" id="glossary-popover" role="tooltip" hidden>
+    <div class="popover-head">
+      <span class="popover-cat" id="popover-cat"></span>
+      <button type="button" class="popover-close" id="popover-close" aria-label="닫기">×</button>
+    </div>
+    <div class="popover-term" id="popover-term"></div>
+    <div class="popover-en" id="popover-en"></div>
+    <p class="popover-def" id="popover-def"></p>
+    <div class="popover-kr" id="popover-kr" hidden></div>
+    <a href="#glossary" class="popover-link" id="popover-link">용어집에서 자세히 보기 →</a>
+  </div>
+
+  <!-- Classic defer scripts in strict dependency order (works on GitHub Pages AND file://) -->
+  <script defer src="assets/js/data/part1.js"></script>
+  <script defer src="assets/js/data/part2.js"></script>
+  <script defer src="assets/js/data/part3.js"></script>
+  <script defer src="assets/js/data/part4.js"></script>
+  <script defer src="assets/js/data/comparison.js"></script>
+  <script defer src="assets/js/data/glossary.js"></script>
+  <script defer src="assets/js/charts.js"></script>
+  <script defer src="assets/js/labs.js"></script>
+  <script defer src="assets/js/app.js"></script>
 </body>
 </html>
