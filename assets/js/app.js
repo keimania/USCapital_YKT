@@ -434,8 +434,8 @@
       '</a>';
     }).join('');
 
-    var labCardsHtml = LAB_LIST.map(function (l, i) {
-      return '<a class="lab-mini-card' + (i === 0 ? ' featured' : '') + '" href="#labs/' + esc(l.id) + '">' +
+    var labCardsHtml = LAB_LIST.map(function (l) {
+      return '<a class="lab-mini-card' + (l.id === 'lab-close-halt' ? ' featured' : '') + '" href="#labs/' + esc(l.id) + '">' +
         '<span class="lab-mini-tag">' + esc(l.tag) + '</span>' +
         '<h4>' + esc(l.title) + '</h4>' +
         '<p>' + esc(l.desc) + '</p>' +
@@ -459,7 +459,7 @@
           '</div>' +
           '<div class="hero-metrics">' +
             '<span><strong>4 Parts · 19장</strong> (전 108쪽 완역)</span>' +
-            '<span><strong>8종</strong> 매칭 시각화 랩</span>' +
+            '<span><strong>' + LAB_LIST.length + '종</strong> 매칭 시각화 랩</span>' +
             '<span><strong>' + COMPARISONS.length + '개 축</strong> 한·미 비교</span>' +
             '<span><strong>' + GLOSSARY.length + '개</strong> 한/영 용어집</span>' +
             (readCount > 0 ? '<span>학습 진도 <strong>' + readCount + '/' + ALL_SECTIONS.length + '</strong></span>' : '') +
@@ -479,10 +479,10 @@
       '<div class="split section"><h2>파트별 전체 해설</h2><button type="button" class="more" data-op="toc">전체 목차 ' + icon('next', 15) + '</button></div>' +
       '<div class="grid">' + partCardsHtml + '</div>' +
 
-      '<div class="split section"><h2>빠른 인터랙티브 체험</h2><a class="more" href="#labs/lab-close-halt">8종 매칭 랩 모두 보기 ' + icon('next', 15) + '</a></div>' +
+      '<div class="split section"><h2>빠른 인터랙티브 체험</h2><a class="more" href="#labs/lab-orderbook">' + LAB_LIST.length + '종 매칭 랩 모두 보기 ' + icon('next', 15) + '</a></div>' +
       '<div class="demo" id="home-demo"></div>' +
 
-      '<div class="split section"><h2>매칭·라우팅 시각화 랩 (8종)</h2><a class="more" href="#labs/lab-close-halt">전용 랩 화면 ' + icon('next', 15) + '</a></div>' +
+      '<div class="split section"><h2>매칭·경매 시각화 랩 (' + LAB_LIST.length + '종 · 기초 → 심화)</h2><a class="more" href="#labs/lab-orderbook">LAB 01부터 시작 ' + icon('next', 15) + '</a></div>' +
       '<div class="lab-cards-grid">' + labCardsHtml + '</div>' +
 
       '<div class="home-split-banners">' +
@@ -681,7 +681,7 @@
               : '<a href="#overview"><small>← 홈</small>미국 자본시장 구조 개요</a>') +
             (next
               ? '<a href="#guide/' + esc(next.sec.id) + '"><small>다음 장 →</small>' + esc(next.sec.number + '. ' + next.sec.title) + '</a>'
-              : '<a href="#labs/lab-close-halt"><small>실습으로 →</small>매칭·충돌 시각화 랩 (8종)</a>') +
+              : '<a href="#labs/lab-orderbook"><small>실습으로 →</small>매칭·경매 시각화 랩 (' + LAB_LIST.length + '종)</a>') +
           '</nav>' +
         '</article>' +
       '</div>';
@@ -711,25 +711,39 @@
      ======================================================================== */
   function renderLabs(labId) {
     updateActiveNav('labs');
-    var active = LAB_LIST.find(function (l) { return l.id === labId; }) || LAB_LIST[0];
-    setPageTitle(active.title + ' · 매칭 랩 · Market Atlas');
+    var activeIdx = LAB_LIST.findIndex(function (l) { return l.id === labId; });
+    if (activeIdx < 0) activeIdx = 0;
+    var active = LAB_LIST[activeIdx];
+    var prevLab = activeIdx > 0 ? LAB_LIST[activeIdx - 1] : null;
+    var nextLab = activeIdx < LAB_LIST.length - 1 ? LAB_LIST[activeIdx + 1] : null;
+    setPageTitle('LAB ' + active.num + ' · ' + active.title + ' · 매칭 랩 · Market Atlas');
 
     var menuHtml = LAB_LIST.map(function (l) {
-      return '<a href="#labs/' + esc(l.id) + '" class="' + (l.id === active.id ? 'active' : '') + '">' + esc(l.title) + '</a>';
+      return '<a href="#labs/' + esc(l.id) + '" class="' + (l.id === active.id ? 'active' : '') + '">' +
+        '<span class="lab-pill-num">' + esc(l.num) + '</span>' + esc(l.title) +
+      '</a>';
     }).join('');
 
     mainEl.innerHTML =
       '<div class="head">' +
-        '<div class="eyebrow">INTERACTIVE MATCHING &amp; TRADING RULE LABS</div>' +
-        '<h1>매칭 · 경매 시각화 랩 (8종)</h1>' +
-        '<p><strong>LULD·MWCB × Closing Auction 충돌 트랙(2026.12.23 개정)</strong>을 포함해 Price Sliding, Retail 독성 평가, ISO 동시 격파, Speed Bump, Nasdaq Cross, NYSE D-Order/Parity를 직접 조작해 보세요.</p>' +
+        '<div class="eyebrow">INTERACTIVE MATCHING &amp; TRADING RULE LABS · 01 → ' + LAB_LIST.length + '</div>' +
+        '<h1>매칭 · 경매 시각화 랩 (' + LAB_LIST.length + '종)</h1>' +
+        '<p>미국 주식시장을 처음 접해도 쉽게 따라 할 수 있도록 <strong>LAB 01(연속매매 기초)</strong>부터 <strong>LAB 12(마감 직전 거래정지와 종가)</strong>까지 단계별로 구성했습니다. 버튼과 슬라이더를 직접 움직이며 체결 원리를 확인해 보세요.</p>' +
       '</div>' +
       '<div class="menu" role="navigation" aria-label="시각화 랩 선택">' + menuHtml + '</div>' +
       '<div id="active-lab-mount"></div>' +
-      '<div class="split" style="margin-top:16px">' +
-        '<small>' + esc(active.desc) + '</small>' +
+      '<div class="split" style="margin-top:16px;flex-wrap:wrap">' +
+        '<small><strong>' + esc(active.stage) + '</strong> · ' + esc(active.desc) + '</small>' +
         '<a href="#guide/' + esc(active.ref) + '" class="btn small">관련 본문 해설 보기 ' + icon('right', 15) + '</a>' +
-      '</div>';
+      '</div>' +
+      '<nav class="pagination" aria-label="이전/다음 실습">' +
+        (prevLab
+          ? '<a href="#labs/' + esc(prevLab.id) + '"><small>← 이전 실습 (LAB ' + esc(prevLab.num) + ')</small>' + esc(prevLab.title) + '</a>'
+          : '<a href="#overview"><small>← 홈</small>미국 자본시장 구조 개요</a>') +
+        (nextLab
+          ? '<a href="#labs/' + esc(nextLab.id) + '"><small>다음 실습 (LAB ' + esc(nextLab.num) + ') →</small>' + esc(nextLab.title) + '</a>'
+          : '<a href="#compare"><small>다음 단계 →</small>한·미 자본시장 제도 비교 (12개 축)</a>') +
+      '</nav>';
 
     var mount = document.getElementById('active-lab-mount');
     if (mount && active.render) active.render(mount);
@@ -960,7 +974,7 @@
   });
 
   function openSearchModal() {
-    openModal('통합 검색', '<input type="search" id="global-q" aria-label="통합 검색" placeholder="본문, 8종 매칭 랩, 한·미 비교, 120개 용어 통합 검색..." autocomplete="off"><div id="search-hits"></div>');
+    openModal('통합 검색', '<input type="search" id="global-q" aria-label="통합 검색" placeholder="본문, 12종 매칭 랩, 한·미 비교, 120개 용어 통합 검색..." autocomplete="off"><div id="search-hits"></div>');
     var input = document.getElementById('global-q');
     var hitsEl = document.getElementById('search-hits');
     var suggestions = ['LULD Closing Cross', '15:57', 'Rule 4121', 'Hybrid Closing', 'NBBO', 'ISO', 'D-Order', 'PFOF', 'T+1'];
@@ -1036,11 +1050,11 @@
   function openSourcesModal() {
     openModal('자료 기준 및 폐쇄망 사용 안내',
       '<h3>원문 기준 (2026.12.23 개정)</h3>' +
-      '<p>『미국 자본시장 구조_20261223_3.pdf』 앞부분 6쪽과 본문 102쪽(총 108쪽) 전체를 누락 없이 구조화했습니다. 2026년 12월 23일자 개정판에서 정정된 <strong>LULD · MWCB × Closing Auction 중복 처리 규칙</strong>(Nasdaq LULD Closing Cross <code>Rule 4754(b)(6)</code>, Hybrid Closing Cross <code>Rule 4754(b)(7)</code>, MWCB <code>Rule 4121</code>, NYSE 15:50 이후 Reopening 중단 및 16:00 Closing 진행)과 신규 시각화 랩(LAB 8)을 반영했습니다.</p>' +
+      '<p>『미국 자본시장 구조_20261223_3.pdf』 앞부분 6쪽과 본문 102쪽(총 108쪽) 전체를 누락 없이 구조화했습니다. 2026년 12월 23일자 개정판에서 정정된 <strong>LULD · MWCB × Closing Auction 중복 처리 규칙</strong>(Nasdaq LULD Closing Cross <code>Rule 4754(b)(6)</code>, Hybrid Closing Cross <code>Rule 4754(b)(7)</code>, MWCB <code>Rule 4121</code>, NYSE 15:50 이후 Reopening 중단 및 16:00 Closing 진행)과 <strong>기초~심화 12종 매칭·경매 실습 랩</strong>을 반영했습니다.</p>' +
       '<h3>폐쇄망(오프라인) 완벽 지원</h3>' +
-      '<p>본 웹페이지는 외부 CDN·웹폰트·외부 스크립트를 단 하나도 호출하지 않습니다(Zero External Network Requests). 온라인 GitHub Pages 버전과 완전히 동일한 모든 데이터·차트·8종 인터랙티브 랩이 단일 HTML 파일(<code>USCapital_YKT_Offline.html</code>)로 패키징되어 있어, 인터넷이 차단된 사내 폐쇄망 PC에서도 브라우저로 파일을 더블클릭해 즉시 열람할 수 있습니다.</p>' +
+      '<p>본 웹페이지는 외부 CDN·웹폰트·외부 스크립트를 단 하나도 호출하지 않습니다(Zero External Network Requests). 온라인 GitHub Pages 버전과 완전히 동일한 모든 데이터·차트·12종 인터랙티브 랩이 단일 HTML 파일(<code>USCapital_YKT_Offline.html</code>)로 패키징되어 있어, 인터넷이 차단된 사내 폐쇄망 PC에서도 브라우저로 파일을 더블클릭해 즉시 열람할 수 있습니다.</p>' +
       (isOfflineBundle
-        ? '<div class="callout tip"><div class="callout-title">현재 폐쇄망 오프라인 단일 파일로 실행 중입니다</div><p>외부 네트워크 연결 없이 모든 본문·차트·8종 시뮬레이터·검색·용어집이 정상 동작합니다.</p></div>'
+        ? '<div class="callout tip"><div class="callout-title">현재 폐쇄망 오프라인 단일 파일로 실행 중입니다</div><p>외부 네트워크 연결 없이 모든 본문·차트·12종 시뮬레이터·검색·용어집이 정상 동작합니다.</p></div>'
         : '<div class="flex" style="margin-bottom:16px"><a class="btn primary small" href="USCapital_YKT_Offline.html" download="USCapital_YKT_Offline.html">' + icon('download', 16) + ' USCapital_YKT_Offline.html 다운로드</a></div>') +
       '<h3>유의 사항</h3>' +
       '<p>미국 시각은 동부시간(ET), 한국 시각은 한국 표준시(KST) 기준입니다. 미국 본문은 원문(2026.12.23)을 충실히 유지하며(SEC Rule 611/610(e) 폐지안 심의 중 표기 포함), 한국 비교 영역은 2026년 12월 기준 최신 제도(KRX 2025.12~2026.2 한시 Maker-Taker 차등 수수료, KRX 2026.9.14 애프터마켓 개시·시간외단일가 폐지, KRX·NXT 중간가 호가, NXT 30%룰 비조치의견서 유예, 2028년 T+1 전환 로드맵, 2025.3.31 공매도 재개·NSDS 등)로 현행화했습니다.</p>'
@@ -1123,7 +1137,7 @@
     if (head === 'guide') {
       renderGuide(sub || 'p1-legal-system');
     } else if (head === 'labs') {
-      renderLabs(sub || 'lab-close-halt');
+      renderLabs(sub || 'lab-orderbook');
     } else if (head === 'compare') {
       renderCompare();
     } else if (head === 'glossary') {

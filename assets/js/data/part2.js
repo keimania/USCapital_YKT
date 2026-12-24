@@ -187,6 +187,7 @@ window.USCM.PARTS.push({
             '**Speed-Bump 필요성**: 급격한 시세변동 시 기관투자자가 기 제출 호가를 변경하기 전에 HFT가 빠르게 체결시키는 **역선택(Adverse Selection)** 위험을 막기 위해, IEX는 인위적 지연(350μs)과 **CQI(Crumbling Quote Indicator)**를 결합해 페깅 주문을 보호합니다.'
           ]
         },
+        { type: 'lab', labId: 'lab-orderbook' },
 
         { type: 'h3', text: '수익모델 3: 비거래 수익 (Non-Transaction Revenue)' },
         { type: 'p', text: '현대 대형 거래소 그룹(ICE/NYSE, Nasdaq, Cboe)의 영업이익에서 거래 수수료보다 더 큰 비중을 차지하는 핵심 캐시카우입니다.' },

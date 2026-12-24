@@ -166,6 +166,7 @@ window.USCM.PARTS.push({
             { title: 'Lit 거래소 분할 집행 — 어그레시브 스윕 (ISO)', desc: '각 거래소 최우선 매도호가 잔량만큼 정확히 쪼개 동시 병렬 전송. 거래소 간 레이턴시 차이로 인한 Race Condition을 막기 위해 데이터센터별 물리 지연을 계산해 발주 시점을 마이크로초 단위로 맞추는 **지연 동기화(Latency Floor / Pacing)** 적용.' }
           ]
         },
+        { type: 'lab', labId: 'lab-midpoint' },
 
         { type: 'h3', text: '참고: ISO (Intermarket Sweep Order) 완전 해부' },
         {
@@ -326,6 +327,7 @@ window.USCM.PARTS.push({
             '• **③ 직접 시세망(Direct Feeds)**: 레이턴시 민감 기관/SOR이 Nasdaq TotalView·NYSE Integrated Feed로 자체 **Synthetic NBBO** 연산 후 마이크로초 단위 Order Sweeping'
           ]
         },
+        { type: 'lab', labId: 'lab-nbbo-tie' },
         {
           type: 'callout',
           variant: 'note',

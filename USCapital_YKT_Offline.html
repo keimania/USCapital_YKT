@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="referrer" content="no-referrer">
   <title>미국 자본시장 구조 · Market Atlas (폐쇄망 오프라인)</title>
-  <meta name="description" content="미국 자본시장 구조(2026.12.23 개정 108쪽) 전권 해설, LULD·MWCB × Closing Auction 충돌 시각화, 8종 매칭 랩, 한·미 제도 12개 축 비교, 120개 한/영 용어집 — 온라인·폐쇄망 완벽 지원">
+  <meta name="description" content="미국 자본시장 구조(2026.12.23 개정 108쪽) 전권 해설, 12종 인터랙티브 매칭·경매 실습 랩, LULD·MWCB × Closing Auction 충돌 시각화, 한·미 제도 12개 축 비교, 120개 한/영 용어집 — 온라인·폐쇄망 완벽 지원">
   <meta name="theme-color" content="#ffffff">
   <style>
 /* Inlined from assets/css/styles.css for air-gapped offline viewing */
@@ -756,7 +756,8 @@ th, td { padding: 12px 14px; vertical-align: top; }
 th { background: var(--soft); font-size: 13.5px; font-weight: 750; color: var(--navy); }
 td { border-top: 1px solid var(--line-soft); }
 td:first-child { color: var(--ink); font-weight: 600; }
-.result th:first-child, .result td:first-child { min-width: 132px; }
+.result th:first-child, .result td:first-child { min-width: 120px; }
+.tablebox.num-table th, .tablebox.num-table td { white-space: nowrap; }
 tr.win td { color: var(--blue); font-weight: 700; background: var(--tint); }
 
 /* Charts (charts.js compatibility) */
@@ -792,9 +793,60 @@ tr.win td { color: var(--blue); font-weight: 700; background: var(--tint); }
   box-shadow: var(--shadow-card);
 }
 .controls { background: var(--soft); padding: 26px 24px; border-right: 1px solid var(--line-soft); }
-.controls h2 { font-size: 22px; margin: 10px 0 20px; }
-.controls label, .controls section { display: block; margin-bottom: 20px; }
-.controls b { font-size: 14.5px; display: flex; justify-content: space-between; gap: 10px; margin-bottom: 8px; color: var(--navy); }
+.controls h2 { font-size: 21px; margin: 10px 0 8px; }
+.lab-sub { font-size: 13.8px; color: var(--muted); line-height: 1.58; margin: 0 0 20px; }
+.controls label, .controls section { display: block; margin-bottom: 18px; }
+.controls b { font-size: 14.5px; display: flex; justify-content: space-between; gap: 10px; margin-bottom: 7px; color: var(--navy); }
+.ctrl-help { display: block; font-size: 12.4px; color: var(--muted); line-height: 1.48; margin-top: 5px; }
+.lab-ctrl-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line-soft); }
+.lab-guide {
+  padding: 13px 16px;
+  margin-bottom: 18px;
+  border-radius: 12px;
+  background: var(--soft);
+  border: 1px solid var(--line-soft);
+  font-size: 13.8px;
+  line-height: 1.62;
+  color: var(--body-ink);
+}
+.lab-guide strong { color: var(--navy); }
+.lab-guide-try { margin-top: 5px; color: var(--blue); font-weight: 600; font-size: 13.2px; }
+.lab-terms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--line);
+}
+.lab-term-chip {
+  font-size: 12.2px;
+  line-height: 1.45;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: var(--soft);
+  border: 1px solid var(--line-soft);
+  color: var(--muted);
+}
+.lab-term-chip b { color: var(--navy); margin-right: 4px; }
+.micro { width: 100%; background: var(--line-soft); margin-top: 5px; border-radius: 4px; overflow: hidden; }
+.micro i { display: block; height: 4px; border-radius: 4px; }
+.lab-pill-num {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 800;
+  opacity: 0.72;
+  margin-right: 5px;
+}
+.lab-stage-heading {
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  margin: 18px 0 8px;
+}
+.lab-stage-heading:first-child { margin-top: 0; }
 .options { display: flex; gap: 5px; flex-wrap: wrap; }
 .options button {
   flex: 1 1 auto;
@@ -1184,7 +1236,7 @@ footer strong { color: var(--navy); }
       <nav aria-label="주요 메뉴">
         <a href="#overview" data-nav="overview">홈</a>
         <a href="#guide/p1-legal-system" data-nav="guide">본문 해설</a>
-        <a href="#labs/lab-close-halt" data-nav="labs">매칭 랩</a>
+        <a href="#labs/lab-orderbook" data-nav="labs">매칭 랩</a>
         <a href="#compare" data-nav="compare">한·미 비교</a>
         <a href="#glossary" data-nav="glossary">용어집</a>
       </nav>
@@ -1216,7 +1268,7 @@ footer strong { color: var(--navy); }
       <div>
         <strong>미국 자본시장 구조 · Market Atlas</strong>
         <span class="footer-sep">·</span>
-        <span>『미국 자본시장 구조_20261223_3.pdf』 전 108쪽(본문 102쪽) 완역·구조화 · 8종 매칭 랩 · 12개 축 한·미 비교 · 120개 한/영 용어집</span>
+        <span>『미국 자본시장 구조_20261223_3.pdf』 전 108쪽(본문 102쪽) 완역·구조화 · 12종 매칭 랩 · 12개 축 한·미 비교 · 120개 한/영 용어집</span>
       </div>
       <div class="flex footer-links">
         <a id="footer-offline-dl" href="USCapital_YKT_Offline.html" download="USCapital_YKT_Offline.html">폐쇄망 단일 HTML 받기</a>
@@ -1952,6 +2004,7 @@ window.USCM.PARTS.push({
             '**Speed-Bump 필요성**: 급격한 시세변동 시 기관투자자가 기 제출 호가를 변경하기 전에 HFT가 빠르게 체결시키는 **역선택(Adverse Selection)** 위험을 막기 위해, IEX는 인위적 지연(350μs)과 **CQI(Crumbling Quote Indicator)**를 결합해 페깅 주문을 보호합니다.'
           ]
         },
+        { type: 'lab', labId: 'lab-orderbook' },
 
         { type: 'h3', text: '수익모델 3: 비거래 수익 (Non-Transaction Revenue)' },
         { type: 'p', text: '현대 대형 거래소 그룹(ICE/NYSE, Nasdaq, Cboe)의 영업이익에서 거래 수수료보다 더 큰 비중을 차지하는 핵심 캐시카우입니다.' },
@@ -2394,6 +2447,7 @@ window.USCM.PARTS.push({
             { title: 'Lit 거래소 분할 집행 — 어그레시브 스윕 (ISO)', desc: '각 거래소 최우선 매도호가 잔량만큼 정확히 쪼개 동시 병렬 전송. 거래소 간 레이턴시 차이로 인한 Race Condition을 막기 위해 데이터센터별 물리 지연을 계산해 발주 시점을 마이크로초 단위로 맞추는 **지연 동기화(Latency Floor / Pacing)** 적용.' }
           ]
         },
+        { type: 'lab', labId: 'lab-midpoint' },
 
         { type: 'h3', text: '참고: ISO (Intermarket Sweep Order) 완전 해부' },
         {
@@ -2554,6 +2608,7 @@ window.USCM.PARTS.push({
             '• **③ 직접 시세망(Direct Feeds)**: 레이턴시 민감 기관/SOR이 Nasdaq TotalView·NYSE Integrated Feed로 자체 **Synthetic NBBO** 연산 후 마이크로초 단위 Order Sweeping'
           ]
         },
+        { type: 'lab', labId: 'lab-nbbo-tie' },
         {
           type: 'callout',
           variant: 'note',
@@ -2806,6 +2861,7 @@ window.USCM.PARTS.push({
             'Step 4. Benchmark Reference Price 최단 거리 (Opening: `Previous Close`, Closing: `Last Sale Price`)'
           ]
         },
+        { type: 'lab', labId: 'lab-late-limit' },
         {
           type: 'callout',
           variant: 'note',
@@ -3691,9 +3747,10 @@ window.USCM = window.USCM || {};
 
 /* ===== assets/js/labs.js ===== */
 /* ==========================================================================
-   USCapital_YKT — 8 Interactive Matching & Trading-Rule Visualization Labs
-   MarketAtlas 2-column .labbox design (Controls Left / Live Canvas Right)
-   100% vanilla JS, zero external dependencies (works offline & GitHub Pages)
+   USCapital_YKT — 12 Harmonized, Beginner-Friendly Matching & Trading Labs
+   Logical Progression: LAB 01 (Order Book Basics) -> LAB 12 (Closing Halt)
+   Harmonizes MarketAtlas's interactive matching sims + USCapital_YKT depth
+   100% vanilla JS, zero external dependencies (online + air-gapped offline)
    ========================================================================== */
 window.USCM = window.USCM || {};
 
@@ -3712,193 +3769,1547 @@ window.USCM = window.USCM || {};
     return Number(n).toLocaleString('en-US');
   }
 
+  function sh(n) {
+    return fmtNum(n) + '주';
+  }
+
+  function money(n, d) {
+    var dec = d == null ? 2 : d;
+    if (n == null || isNaN(n)) return '—';
+    return (n < 0 ? '−$' : '$') + Math.abs(n).toFixed(dec);
+  }
+
   function boldify(s) {
-    return esc(s).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+    return esc(s)
+      .replace(/`([^`]+)`/g, '<code>$1</code>')
+      .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  }
+
+  function guideBox(what, tryTip) {
+    return '<div class="lab-guide">' +
+      '<div><strong>쉽게 이해하기:</strong> ' + boldify(what) + '</div>' +
+      (tryTip ? '<div class="lab-guide-try">해볼 거리: ' + boldify(tryTip) + '</div>' : '') +
+    '</div>';
+  }
+
+  function termStrip(pairs) {
+    if (!pairs || !pairs.length) return '';
+    return '<div class="lab-terms">' +
+      pairs.map(function (p) {
+        return '<span class="lab-term-chip"><b>' + esc(p[0]) + '</b>' + esc(p[1]) + '</span>';
+      }).join('') +
+    '</div>';
+  }
+
+  function scaleLine(pct, txt, leftLbl, rightLbl) {
+    var clamped = Math.max(7, Math.min(93, pct));
+    return '<div class="marketLine"><i data-price="' + esc(txt) + '" style="left:' + clamped.toFixed(1) + '%"></i></div>' +
+      '<div class="between scale"><span class="buy">' + esc(leftLbl) + '</span><span class="sell">' + esc(rightLbl) + '</span></div>';
+  }
+
+  function barRows(rows, max) {
+    var m = max || 1;
+    return '<div class="chart">' + rows.map(function (r) {
+      var name = r[0], total = r[1], fill = r[2], sub = r[3] || '', rightTxt = r[4] || (fmtNum(fill) + ' / ' + fmtNum(total));
+      return '<div class="barrow">' +
+        '<span>' + esc(name) + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</span>' +
+        '<div class="track"><i style="width:' + Math.min(100, (total / m) * 100).toFixed(1) + '%"></i><u style="width:' + Math.min(100, (fill / m) * 100).toFixed(1) + '%"></u></div>' +
+        '<span>' + esc(rightTxt) + '</span>' +
+      '</div>';
+    }).join('') + '</div>';
   }
 
   /* ========================================================================
-     LAB 8 (NEW STAR LAB): LULD · MWCB(CB) × Closing Auction 충돌·특수 트랙
-     Reflects 2026.12.23_3 PDF revisions & error corrections (p.73~75, 87~88, 101~102)
+     LAB 01 (NEW): 연속매매 기초 — 가격·시간 우선 체결 (Order Book)
+     ======================================================================== */
+  function renderOrderBookLab(el) {
+    var side = 0;   // 0: 매수, 1: 매도
+    var qty = 900;
+    var limit = 0;  // 0: 시장가(즉시체결), 1: 지정가 IOC, 2: 지정가 대기
+    var step = 4;   // 1..4
+
+    function calcResult() {
+      var isSell = side === 1;
+      var d = isSell ? -1 : 1;
+      var bestCents = 10000 + d; // Buy hits $100.01 asks; Sell hits $99.99 bids
+      var limitCents = bestCents + d; // $100.02 for buy, $99.98 for sell
+      var book = [
+        { name: '주문 A', cents: bestCents, size: 200, time: '09:30:00' },
+        { name: '주문 B', cents: bestCents, size: 300, time: '09:30:01' },
+        { name: '주문 C', cents: bestCents + d, size: 500, time: '09:30:02' },
+        { name: '주문 D', cents: bestCents + 2 * d, size: 400, time: '09:30:03' }
+      ];
+
+      var left = qty, value = 0;
+      var rows = book.map(function (b, idx) {
+        var priceOk = limit === 0 || (d * (b.cents - limitCents) <= 0);
+        var fill = (idx < step && priceOk) ? Math.min(left, b.size) : 0;
+        left -= fill;
+        value += fill * b.cents;
+        return { name: b.name, cents: b.cents, size: b.size, fill: fill, time: b.time, priceOk: priceOk };
+      });
+
+      var filled = qty - left;
+      var avg = filled > 0 ? (value / 100 / filled) : null;
+      var done = step === 4 || left === 0 || (limit > 0 && step >= 3);
+      var orderDesc = (isSell ? '매도 ' : '매수 ') + sh(qty) + ' · ' +
+        (limit === 0 ? '시장가 (가격 제한 없음)' : (limit === 1 ? '지정가 ' + money(limitCents / 100) + ' (남으면 즉시 취소)' : '지정가 ' + money(limitCents / 100) + ' (남으면 호가창 대기)'));
+
+      var explain = '';
+      if (left === 0) {
+        explain = '요청한 ' + sh(qty) + '가 모두 체결되었습니다! 주문 A와 주문 B는 가격이 ' + money(bestCents / 100) + '로 똑같지만, **1초 먼저 들어온 A가 먼저** 체결된 뒤 B로 넘어갔습니다.';
+      } else if (!done) {
+        explain = '현재 ' + step + '번째 대기 호가까지만 확인한 상태입니다. 왼쪽의 **다음 단계** 버튼을 눌러 다음 가격대 호가가 어떻게 채워지는지 이어서 보세요.';
+      } else if (limit === 2) {
+        explain = '설정한 지정가(' + money(limitCents / 100) + ')까지 체결할 수 있는 물량 ' + sh(filled) + '를 먼저 체결했고, 남은 **' + sh(left) + '**는 더 불리한 가격(' + money((bestCents + 2 * d) / 100) + ')으로 가지 않고 호가창에 **대기(Maker)**합니다.';
+      } else if (limit === 1) {
+        explain = '지정가(' + money(limitCents / 100) + ') 범위 안에서 ' + sh(filled) + '만 즉시 체결하고, 남은 **' + sh(left) + '**는 IOC 조건에 따라 **자동 취소**되었습니다.';
+      } else {
+        explain = '호가창에 남아 있던 상대 물량(총 1,400주)을 모두 사들인 뒤 ' + sh(left) + '가 남았습니다.';
+      }
+
+      return guideBox(
+        '주식시장의 가장 기본 규칙은 **가격 우선 → 시간 우선**입니다. 매수 주문은 가장 싼 매도 호가부터, 같은 가격이면 먼저 접수된 주문(A → B)부터 차례대로 체결됩니다.',
+        '주문 조건을 "지정가 대기"로 바꾸고 수량을 1,200주로 올려 보세요. 왜 주문 D는 건드리지 않고 호가창에 남는지 바로 보입니다.'
+      ) +
+        '<div class="split"><h3>' + (isSell ? '호가창의 매수 대기 주문' : '호가창의 매도 대기 주문') + '</h3><small>진한 파란 막대가 이번에 체결된 수량</small></div>' +
+        '<div class="hint">내 주문: <strong>' + esc(orderDesc) + '</strong></div>' +
+        barRows(rows.map(function (r) {
+          return [r.name + ' · ' + money(r.cents / 100), r.size, r.fill, r.time + (r.priceOk ? '' : ' (한도 초과)'), fmtNum(r.fill) + ' / ' + fmtNum(r.size) + '주'];
+        }), 500) +
+        '<div class="stats">' +
+          '<div><small>누적 체결</small><strong>' + sh(filled) + '</strong></div>' +
+          '<div><small>' + (limit === 2 ? '호가창 대기 잔량' : '미체결·취소 잔량') + '</small><strong>' + sh(left) + '</strong></div>' +
+          '<div><small>평균 체결가</small><strong>' + money(avg, 4) + '</strong></div>' +
+        '</div>' +
+        '<div class="note">' + boldify(explain) + '</div>' +
+        termStrip([
+          ['시장가', '가격을 따지지 않고 지금 대기 중인 유리한 호가부터 즉시 체결'],
+          ['지정가 IOC', '내가 정한 가격까지만 즉시 체결하고 못 산 수량은 바로 취소'],
+          ['지정가 대기', '못 산 수량을 취소하지 않고 호가창에 걸어두고 상대방 대기(Maker)']
+        ]);
+    }
+
+    function draw() {
+      el.innerHTML =
+        '<div class="labbox">' +
+          '<div class="controls">' +
+            '<div class="eyebrow">LAB 01 · 연속매매 기초</div>' +
+            '<h2>가격·시간 우선 체결</h2>' +
+            '<p class="lab-sub">단일 거래소 호가창에서 내 주문이 어떤 순서로 체결되는지 단계별로 체험합니다.</p>' +
+            '<section><b>주문 방향</b><div class="options">' +
+              '<button type="button" aria-pressed="' + (side === 0) + '" data-ob-s="0">매수 (사기)</button>' +
+              '<button type="button" aria-pressed="' + (side === 1) + '" data-ob-s="1">매도 (팔기)</button>' +
+            '</div></section>' +
+            '<label><b><span>주문 수량</span><output id="ob-qv">' + sh(qty) + '</output></b>' +
+              '<input type="range" id="ob-q" min="100" max="1800" step="100" value="' + qty + '">' +
+              '<span class="ctrl-help">호가창 총 대기 수량은 1,400주입니다.</span>' +
+            '</label>' +
+            '<section><b>주문 조건</b><div class="options" style="flex-direction:column;gap:6px">' +
+              '<button type="button" aria-pressed="' + (limit === 0) + '" data-ob-l="0">시장가 (끝까지 즉시 체결)</button>' +
+              '<button type="button" aria-pressed="' + (limit === 1) + '" data-ob-l="1">지정가 IOC (한도까지만 사고 잔량 취소)</button>' +
+              '<button type="button" aria-pressed="' + (limit === 2) + '" data-ob-l="2">지정가 대기 (한도까지만 사고 호가창 대기)</button>' +
+            '</div></section>' +
+            '<div class="lab-ctrl-actions">' +
+              '<button type="button" class="btn small primary" id="ob-step">' + (step === 4 ? '1단계부터 보기 →' : '다음 단계 (' + (step + 1) + '/4)') + '</button>' +
+              '<button type="button" class="btn small" id="ob-reset">초기화</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="result" id="ob-res">' + calcResult() + '</div>' +
+        '</div>';
+
+      el.querySelectorAll('[data-ob-s]').forEach(function (b) { b.addEventListener('click', function () { side = parseInt(b.getAttribute('data-ob-s'), 10); draw(); }); });
+      el.querySelectorAll('[data-ob-l]').forEach(function (b) { b.addEventListener('click', function () { limit = parseInt(b.getAttribute('data-ob-l'), 10); draw(); }); });
+      el.querySelector('#ob-step').addEventListener('click', function () { step = step === 4 ? 1 : step + 1; draw(); });
+      el.querySelector('#ob-reset').addEventListener('click', function () { side = 0; qty = 900; limit = 0; step = 4; draw(); });
+      var sl = el.querySelector('#ob-q');
+      sl.addEventListener('input', function () {
+        qty = parseInt(sl.value, 10);
+        el.querySelector('#ob-qv').textContent = sh(qty);
+        el.querySelector('#ob-res').innerHTML = calcResult();
+      });
+    }
+    draw();
+  }
+
+  /* ========================================================================
+     LAB 02 (NEW): 전국 최우선호가 — 동가일 때 NBBO 대표 시장 (Rule 600)
+     ======================================================================== */
+  function renderNbboTieLab(el) {
+    var nasdaqQty = 200;
+    var firstVenue = 0; // 0: Nasdaq 먼저, 1: NYSE 먼저
+
+    function calcResult() {
+      var names = ['Nasdaq', 'NYSE', 'Cboe BZX'];
+      var qs = [nasdaqQty, 300, 100];
+      var order = firstVenue === 1 ? [1, 0, 2] : [0, 1, 2];
+      // Rule 600 NBBO tie-break: Price -> Largest displayed size -> Earliest timestamp
+      var winner = order.reduce(function (best, cur) {
+        return qs[cur] > qs[best] ? cur : best;
+      }, order[0]);
+      var sum = qs[0] + qs[1] + qs[2];
+
+      var reason = qs[0] === qs[1]
+        ? 'Nasdaq과 NYSE 모두 최다 수량 **300주**로 같기 때문에, **더 먼저 도착한 ' + names[winner] + '**가 공식 NBBO 대표 시장이 됩니다.'
+        : '**' + names[winner] + '**의 표시 수량(' + sh(qs[winner]) + ')이 가장 많습니다. 도착 순서를 바꿔도 수량이 더 많은 시장이 대표로 선정됩니다.';
+
+      return guideBox(
+        '미국은 16개 넘는 거래소가 동시에 같은 주식을 거래합니다. 여러 거래소가 똑같이 `$100.00`에 매수 호가를 냈을 때, 공식 시세(SIP)는 **① 가격 → ② 표시 수량이 큰 곳 → ③ 먼저 도착한 곳** 순으로 대표 시장을 정합니다.',
+        'Nasdaq 수량을 **300주**로 맞춘 뒤 "먼저 도착한 호가"를 Nasdaq과 NYSE로 번갈아 눌러 보세요. 수량이 같아질 때만 도착 순서가 승부를 가릅니다.'
+      ) +
+        '<div class="split"><h3>세 거래소가 모두 $100.00 매수 제시</h3><small>진한 막대가 공식 NBBO 대표 시장</small></div>' +
+        barRows(names.map(function (k, i) {
+          return [k, qs[i], winner === i ? qs[i] : 0, '도착 ' + (order.indexOf(i) + 1) + '순위', sh(qs[i])];
+        }), 500) +
+        '<div class="tablebox"><table><thead><tr><th>도착 순서</th><th>거래소</th><th>매수 가격</th><th>표시 수량</th><th>NBBO 선정</th></tr></thead><tbody>' +
+          order.map(function (idx, rank) {
+            var isW = idx === winner;
+            return '<tr class="' + (isW ? 'win' : '') + '"><td>' + (rank + 1) + '순위</td><td>' + names[idx] + '</td><td>$100.00</td><td>' + sh(qs[idx]) + '</td><td>' + (isW ? '★ 공식 대표' : '일반 참여') + '</td></tr>';
+          }).join('') +
+        '</tbody></table></div>' +
+        '<div class="stats">' +
+          '<div><small>공식 NBBO 대표 시장</small><strong>' + names[winner] + '</strong></div>' +
+          '<div><small>대표 시장 수량</small><strong>' + sh(qs[winner]) + '</strong></div>' +
+          '<div><small>3개 시장 단순 합산</small><strong>' + sh(sum) + '</strong></div>' +
+        '</div>' +
+        '<div class="note">' + boldify(reason) + ' 주의할 점: 화면의 대표 수량(' + sh(qs[winner]) + ')과 실제 3개 거래소에 깔린 전체 물량(' + sh(sum) + ')은 다르므로, 증권사 라우터(SOR)는 개별 거래소 시세를 모두 합쳐서 판단합니다.</div>' +
+        termStrip([
+          ['NBBO', '미국 전체 거래소 중 가장 비싼 매수호가(NBB)와 가장 싼 매도호가(NBO)'],
+          ['SIP', '각 거래소 호가를 모아 미국 공식 시세(NBBO)를 방송하는 통합 시세망'],
+          ['대표 수량 vs 합산 수량', '공식 대표 시장 1곳의 수량과, 같은 가격에 깔린 전체 거래소 수량 합계']
+        ]);
+    }
+
+    function draw() {
+      el.innerHTML =
+        '<div class="labbox">' +
+          '<div class="controls">' +
+            '<div class="eyebrow">LAB 02 · 전국 최우선호가 (NBBO)</div>' +
+            '<h2>동가일 때 NBBO 대표 시장</h2>' +
+            '<p class="lab-sub">세 거래소가 같은 가격을 냈을 때 미국 공식 시세(SIP)가 대표를 고르는 기준을 확인합니다.</p>' +
+            '<label><b><span>Nasdaq 매수 수량</span><output id="tie-qv">' + sh(nasdaqQty) + '</output></b>' +
+              '<input type="range" id="tie-q" min="100" max="500" step="100" value="' + nasdaqQty + '">' +
+              '<span class="ctrl-help">NYSE는 300주, Cboe BZX는 100주로 고정되어 있습니다.</span>' +
+            '</label>' +
+            '<section><b>먼저 도착한 호가</b><div class="options">' +
+              '<button type="button" aria-pressed="' + (firstVenue === 0) + '" data-tie-f="0">Nasdaq 먼저</button>' +
+              '<button type="button" aria-pressed="' + (firstVenue === 1) + '" data-tie-f="1">NYSE 먼저</button>' +
+            '</div><span class="ctrl-help">최대 수량이 동률(300주 vs 300주)일 때 우선순위를 가릅니다.</span></section>' +
+            '<div class="lab-ctrl-actions"><button type="button" class="btn small" id="tie-reset">초기화</button></div>' +
+          '</div>' +
+          '<div class="result" id="tie-res">' + calcResult() + '</div>' +
+        '</div>';
+
+      el.querySelectorAll('[data-tie-f]').forEach(function (b) { b.addEventListener('click', function () { firstVenue = parseInt(b.getAttribute('data-tie-f'), 10); draw(); }); });
+      el.querySelector('#tie-reset').addEventListener('click', function () { nasdaqQty = 200; firstVenue = 0; draw(); });
+      var sl = el.querySelector('#tie-q');
+      sl.addEventListener('input', function () {
+        nasdaqQty = parseInt(sl.value, 10);
+        el.querySelector('#tie-qv').textContent = sh(nasdaqQty);
+        el.querySelector('#tie-res').innerHTML = calcResult();
+      });
+    }
+    draw();
+  }
+
+  /* ========================================================================
+     LAB 03: 호가 가격 조정 — 표시 가격과 내부 가격 (Price Display Sliding)
+     ======================================================================== */
+  function renderSlidingLab(el) {
+    var evt = 0;    // 0: 매도 주문 유입, 1: 타 시장 매도호가 상승
+    var sellQty = 300;
+    var step = 3;   // 1..3
+
+    function calcResult() {
+      var isFinal = step === 3;
+      var extAsk = (evt === 1 && isFinal) ? 100.01 : 100.00;
+      var filled = (evt === 0 && isFinal) ? Math.min(500, sellQty) : 0;
+      var remain = 500 - filled;
+      var displayTxt = step === 1 ? '게시 보류' : (filled === 500 ? '전량 체결' : (evt === 1 && isFinal ? '$100.00 (원상복구)' : '$99.99 (1센트 숨김)'));
+      var workTxt = filled === 500 ? '전량 체결' : '$100.00 유지';
+
+      var stages = [
+        [
+          '1단계 · 타 거래소 호가와 충돌 (Locked Market 위험)',
+          '현재 NYSE에 **$100.00 매도**가 떠 있습니다. 내가 Nasdaq에 **$100.00 매수(Post-Only)**를 그대로 공개하면 "사는 가격 = 파는 가격"으로 시장이 잠겨버려 규정(Rule 610(e)) 위반이 됩니다.'
+        ],
+        [
+          '2단계 · 겉으로 보이는 가격만 1센트 낮춤 (Display Sliding)',
+          '주문을 취소하지 않고 **실제 체결 가격(Working)은 `$100.00`** 그대로 두되, 외부 시세창에 보이는 **표시 가격(Display)만 `$99.99`**로 1센트 낮춰 게시합니다.'
+        ],
+        evt === 0
+          ? [
+              '3단계 · Nasdaq 안으로 $100.00 매도 유입 → 숨겨둔 가격으로 즉시 체결!',
+              'Nasdaq에 $100.00 매도 ' + sh(sellQty) + '가 들어오면, 겉으로는 $99.99로 보이던 내 주문이 **내부 가격 $100.00**으로 바로 맞물려 **' + sh(filled) + ' 체결**됩니다.'
+            ]
+          : [
+              '3단계 · 타 거래소(NYSE) 매도호가가 $100.01로 상승 → 원래 가격 공개!',
+              '더 이상 충돌할 매도 호가가 없어지자, Nasdaq 엔진이 자동으로 표시 가격을 **$99.99 → $100.00**으로 원상복구해 최우선 매수 호가로 공개합니다.'
+            ]
+      ];
+
+      return guideBox(
+        '미국에서는 다른 거래소의 매도 가격과 똑같은 가격으로 매수 호가를 걸어 **시장을 잠그는 것(Locked Market)**을 금지합니다. 그래서 거래소는 **겉으로 보이는 가격만 1센트 낮추고, 실제 체결은 원래 가격으로** 해 주는 영리한 장치를 씁니다.',
+        '"다음 사건"을 "매도 유입"과 "외부 호가 상승"으로 바꿔 보고, "1단계부터 보기"로 순서대로 눌러 보세요.'
+      ) +
+        '<div class="split"><h3>Nasdaq Post-Only 매수 500주 ($100.00 지정)</h3><small>Rule 610(e) 잠김 시장 방지</small></div>' +
+        '<div class="stats">' +
+          '<div><small>타 시장(NYSE) 매도</small><strong>' + money(extAsk) + '</strong></div>' +
+          '<div><small>실제 체결가 (Working)</small><strong>' + esc(workTxt) + '</strong></div>' +
+          '<div><small>시세창 표시가 (Display)</small><strong>' + esc(displayTxt) + '</strong></div>' +
+        '</div>' +
+        stages.map(function (st, i) {
+          var active = i < step;
+          return '<div class="stage ' + (active ? 'hit' : '') + '"><b>' + esc(st[0]) + '</b>' + (active ? boldify(st[1]) : '왼쪽의 "다음 단계" 버튼을 누르면 이 단계가 실행됩니다.') + '</div>';
+        }).join('') +
+        '<div class="note">' + (filled > 0
+          ? '결과: 숨겨둔 내부 가격($100.00) 덕분에 <strong>' + sh(filled) + ' 체결</strong> 완료! 내 매수 잔량은 ' + sh(remain) + (sellQty > 500 ? ', 상대 매도 잔량은 ' + sh(sellQty - 500) : '') + '입니다.'
+          : (evt === 1 && isFinal
+            ? '결과: 외부 충돌이 풀리자마자 추가 주문 없이 자동으로 $100.00 최우선 매수 호가로 복귀했습니다.'
+            : '현재 체결 수량은 0주입니다. 3단계까지 진행해 실제 체결 또는 원상복구를 확인해 보세요.')) +
+        '</div>' +
+        termStrip([
+          ['Locked Market (잠김 시장)', 'A거래소 매수 $100 = B거래소 매도 $100처럼 가격이 딱 맞물려 엉킨 상태'],
+          ['Post-Only', '즉시 체결하지 않고 무조건 호가창 대기(Maker)로만 들어가려는 주문 조건'],
+          ['Working vs Display', '거래소 안에서 실제로 체결되는 가격(Working)과 밖에 보이는 가격(Display)']
+        ]);
+    }
+
+    function draw() {
+      el.innerHTML =
+        '<div class="labbox">' +
+          '<div class="controls">' +
+            '<div class="eyebrow">LAB 03 · 호가 가격 조정 (SLIDING)</div>' +
+            '<h2>표시 가격과 내부 가격</h2>' +
+            '<p class="lab-sub">왜 호가창에는 $99.99로 보이는데 실제 체결은 $100.00에 이루어지는지 3단계로 살펴봅니다.</p>' +
+            '<section><b>3단계에서 일어날 사건</b><div class="options">' +
+              '<button type="button" aria-pressed="' + (evt === 0) + '" data-sl-e="0">매도 주문 유입</button>' +
+              '<button type="button" aria-pressed="' + (evt === 1) + '" data-sl-e="1">외부 호가 상승</button>' +
+            '</div></section>' +
+            (evt === 0
+              ? '<label><b><span>유입될 $100.00 매도 수량</span><output id="sl-qv">' + sh(sellQty) + '</output></b>' +
+                  '<input type="range" id="sl-q" min="100" max="900" step="100" value="' + sellQty + '">' +
+                  '<span class="ctrl-help">내 매수 주문은 총 500주입니다.</span>' +
+                '</label>'
+              : '<div class="hint">외부(NYSE)의 $100.00 매도 물량이 소진되어 최우선 매도가 $100.01로 올라가는 상황입니다.</div>') +
+            '<div class="lab-ctrl-actions">' +
+              '<button type="button" class="btn small primary" id="sl-step">' + (step === 3 ? '1단계부터 보기 →' : '다음 단계 (' + (step + 1) + '/3)') + '</button>' +
+              '<button type="button" class="btn small" id="sl-reset">초기화</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="result" id="sl-res">' + calcResult() + '</div>' +
+        '</div>';
+
+      el.querySelectorAll('[data-sl-e]').forEach(function (b) { b.addEventListener('click', function () { evt = parseInt(b.getAttribute('data-sl-e'), 10); draw(); }); });
+      el.querySelector('#sl-step').addEventListener('click', function () { step = step === 3 ? 1 : step + 1; draw(); });
+      el.querySelector('#sl-reset').addEventListener('click', function () { evt = 0; sellQty = 300; step = 3; draw(); });
+      var sl = el.querySelector('#sl-q');
+      if (sl) {
+        sl.addEventListener('input', function () {
+          sellQty = parseInt(sl.value, 10);
+          el.querySelector('#sl-qv').textContent = sh(sellQty);
+          el.querySelector('#sl-res').innerHTML = calcResult();
+        });
+      }
+    }
+    draw();
+  }
+
+  /* ========================================================================
+     LAB 04: 개인 주문 내부화 — 가격 개선 · PFOF · 독성 판별 (Retail Flow)
+     ======================================================================== */
+  function renderRetailLab(el) {
+    var flow = 'clean'; // 'clean' | 'toxic'
+    var qty = 100;
+    var execMilli = 25;   // $50.025 (20..40 -> $50.020..$50.040)
+    var hedgeMilli = 20;  // $50.020 (10..50 -> $50.010..$50.050)
+    var pfofPerShare = 0.0015;
+
+    function calcResult() {
+      var execPx = 50 + execMilli / 1000;
+      var hedgePx = 50 + hedgeMilli / 1000;
+      var priceImpPerShare = 50.04 - execPx;
+      var customerSave = priceImpPerShare * qty;
+      var pfofTotal = pfofPerShare * qty;
+      var spreadPerShare = execPx - hedgePx;
+      var netProfit = (spreadPerShare - pfofPerShare) * qty;
+
+      if (flow === 'toxic') {
+        return guideBox(
+          '미국 개인 투자자의 수수료가 "0원"인 비밀은 **도매 시장조성자(Wholesaler)**가 개인 주문을 거래소 대신 자기 돈으로 직접 체결(내부화)해 주고, 증권사에 **주문 전달 대가(PFOF)**를 주기 때문입니다.',
+          '지금은 "정보 우위·대량 주문(Toxic)" 상태입니다. 왼쪽에서 "일반 개인 소액(Clean)"으로 바꿔 고객 절감액과 도매상 수익을 비교해 보세요.'
+        ) +
+          '<div class="split"><h3>독성 주문 감지 → 내부화 거부 (외부 거래소 전송)</h3><small>역선택 방어 모드</small></div>' +
+          scaleLine(100, '$50.040+', '매수 $50.00', '매도 $50.04') +
+          '<div class="stage hit"><b>1단계 · 위험 신호 탐지 (수 마이크로초)</b>5,000주 이상의 대량 주문이거나, 선물 지수가 급등하는 순간 같은 방향으로 들어온 주문은 "곧 가격이 오를 정보"를 가진 <strong>독성 주문(Toxic Flow)</strong>으로 분류됩니다.</div>' +
+          '<div class="stage hit"><b>2단계 · 도매상 직접 체결 포기 → 외부 거래소(Lit)로 전달</b>도매상이 직접 팔아 주면 직후 주가가 급등해 큰 손실(역선택)을 입으므로, 자기 장부로 받지 않고 Nasdaq·NYSE 등 정규 거래소로 그대로 넘깁니다.</div>' +
+          '<div class="notice"><strong>결과:</strong> 가격 개선($0.015 절감) 없이 공개 매도호가($50.04) 이상에서 체결되며, 거래소 Taker 수수료 부담이 발생합니다. 한국은 이런 장외 내부화·PFOF가 금지되어 모든 개인 주문이 KRX·NXT 호가창에서 경합합니다.</div>' +
+          termStrip([
+            ['독성 주문 (Toxic Flow)', '체결 직후 가격이 한쪽으로 크게 튈 가능성이 높은 정보성 주문'],
+            ['역선택 위험', '정보가 빠른 상대방에게 싼 값에 팔아 주었다가 직후 손해를 보는 위험'],
+            ['외부화 (Externalization)', '도매상이 직접 받지 않고 외부 정규 거래소로 주문을 떠넘기는 것']
+          ]);
+      }
+
+      return guideBox(
+        '미국 개인 투자자의 수수료가 "0원"인 비밀은 **도매 시장조성자(Wholesaler)**가 거래소 대신 직접 상대방이 되어 주기 때문입니다. 고객은 공개 매도가(`$50.04`)보다 싸게 사고, 브로커는 PFOF를 받고, 도매상은 차익을 남깁니다.',
+        '"고객 체결가"와 "도매상 재매입가" 슬라이더를 움직여, 가격이 조금만 달라져도 고객 절감액과 도매상 손익이 어떻게 바뀌는지 확인해 보세요.'
+      ) +
+        '<div class="split"><h3>일반 개인 주문 내부화 (NBBO $50.00 ~ $50.04)</h3><small>중간가 $50.020 기준</small></div>' +
+        scaleLine(((execMilli - 0) / 40) * 100, money(execPx, 3), '매수 $50.00', '매도 $50.04') +
+        '<div class="stats">' +
+          '<div><small>고객 절감액 (가격 개선)</small><strong>' + money(customerSave, 2) + '</strong></div>' +
+          '<div><small>증권사 PFOF 수취</small><strong>' + money(pfofTotal, 2) + '</strong></div>' +
+          '<div><small>도매상 순손익</small><strong style="color:' + (netProfit >= 0 ? 'var(--kr-ink)' : 'var(--danger-ink)') + '">' + money(netProfit, 2) + '</strong></div>' +
+        '</div>' +
+        '<div class="tablebox"><table><thead><tr><th>분배 항목</th><th>주당 금액</th><th>' + sh(qty) + ' 합계</th></tr></thead><tbody>' +
+          '<tr class="win"><td>고객 가격 개선 ($50.04 − 체결가)</td><td>' + money(priceImpPerShare, 4) + '</td><td>' + money(customerSave, 2) + '</td></tr>' +
+          '<tr><td>도매상 재고 차익 (체결가 − 재매입가)</td><td>' + money(spreadPerShare, 4) + '</td><td>' + money(spreadPerShare * qty, 2) + '</td></tr>' +
+          '<tr><td>브로커 지급 대가 (PFOF, 고정 가정)</td><td>−$0.0015</td><td>−' + money(pfofTotal, 2) + '</td></tr>' +
+        '</tbody></table></div>' +
+        '<div class="note">공개 매도호가($50.04)보다 <strong>주당 ' + money(priceImpPerShare, 4) + ' 싸게</strong> 사서 고객은 ' + money(customerSave, 2) + '를 아꼈습니다. 도매상은 재고를 ' + money(hedgePx, 3) + '에 되사고 브로커에 PFOF를 준 뒤 <strong>' + money(Math.abs(netProfit), 2) + ' ' + (netProfit >= 0 ? '순이익' : '순손실') + '</strong>을 냈습니다.</div>' +
+        termStrip([
+          ['내부화 (Internalization)', '주문을 거래소에 보내지 않고 도매상이 자기 계좌로 직접 체결'],
+          ['가격 개선', '공개된 최우선 호가($50.04)보다 더 유리한 가격에 체결되어 아낀 돈'],
+          ['PFOF', '리테일 증권사가 주문을 넘겨준 대가로 도매상에게 받는 소액 리베이트']
+        ]);
+    }
+
+    function draw() {
+      el.innerHTML =
+        '<div class="labbox">' +
+          '<div class="controls">' +
+            '<div class="eyebrow">LAB 04 · 개인 주문 내부화 (RETAIL)</div>' +
+            '<h2>내부화와 가격 개선 · PFOF</h2>' +
+            '<p class="lab-sub">미국 개인 투자자가 수수료 0원에 더 싸게 사는 구조와 도매상의 손익 계산을 실험합니다.</p>' +
+            '<section><b>주문 성격 (독성 판별)</b><div class="options">' +
+              '<button type="button" aria-pressed="' + (flow === 'clean') + '" data-rt-f="clean">일반 개인 (Clean)</button>' +
+              '<button type="button" aria-pressed="' + (flow === 'toxic') + '" data-rt-f="toxic">정보·대량 (Toxic)</button>' +
+            '</div></section>' +
+            (flow === 'clean'
+              ? '<label><b><span>매수 수량</span><output id="rt-qv">' + sh(qty) + '</output></b>' +
+                  '<input type="range" id="rt-q" min="100" max="1000" step="100" value="' + qty + '">' +
+                '</label>' +
+                '<label><b><span>고객 체결가</span><output id="rt-ev">' + money(50 + execMilli / 1000, 3) + '</output></b>' +
+                  '<input type="range" id="rt-e" min="20" max="40" step="1" value="' + execMilli + '">' +
+                  '<span class="ctrl-help">$50.020(중간가)에 가까울수록 고객 절감액이 커집니다.</span>' +
+                '</label>' +
+                '<label><b><span>도매상 재매입가 (헤지)</span><output id="rt-hv">' + money(50 + hedgeMilli / 1000, 3) + '</output></b>' +
+                  '<input type="range" id="rt-h" min="10" max="50" step="1" value="' + hedgeMilli + '">' +
+                  '<span class="ctrl-help">도매상이 판 주식을 시장에서 되사 오는 평균 단가입니다.</span>' +
+                '</label>'
+              : '<div class="hint">독성 주문은 내부화되지 않고 정규 거래소로 외부 라우팅됩니다.</div>') +
+            '<div class="lab-ctrl-actions"><button type="button" class="btn small" id="rt-reset">초기화</button></div>' +
+          '</div>' +
+          '<div class="result" id="rt-res">' + calcResult() + '</div>' +
+        '</div>';
+
+      el.querySelectorAll('[data-rt-f]').forEach(function (b) { b.addEventListener('click', function () { flow = b.getAttribute('data-rt-f'); draw(); }); });
+      el.querySelector('#rt-reset').addEventListener('click', function () { flow = 'clean'; qty = 100; execMilli = 25; hedgeMilli = 20; draw(); });
+      var bindRange = function (id, outId, cb) {
+        var inp = el.querySelector(id);
+        if (!inp) return;
+        inp.addEventListener('input', function () {
+          cb(parseInt(inp.value, 10));
+          el.querySelector(outId).textContent = id === '#rt-q' ? sh(qty) : money(50 + parseInt(inp.value, 10) / 1000, 3);
+          el.querySelector('#rt-res').innerHTML = calcResult();
+        });
+      };
+      bindRange('#rt-q', '#rt-qv', function (v) { qty = v; });
+      bindRange('#rt-e', '#rt-ev', function (v) { execMilli = v; });
+      bindRange('#rt-h', '#rt-hv', function (v) { hedgeMilli = v; });
+    }
+    draw();
+  }
+
+  /* ========================================================================
+     LAB 05 (NEW): 다크풀 중간가 매칭 — 중간가와 최소 체결 수량 (Midpoint Peg)
+     ======================================================================== */
+  function renderMidpointLab(el) {
+    var avail = 600;
+    var minQty = 500;
+    var buyLimit = 1; // 0: $50.00, 1: $50.01
+
+    function calcResult() {
+      var limitOk = buyLimit === 1;
+      var minOk = avail >= minQty;
+      var fill = (limitOk && minOk) ? Math.min(1000, avail) : 0;
+      var remain = 1000 - fill;
+      var saved = fill * 0.005;
+
+      var msg = '';
+      if (!limitOk) {
+        msg = '내 매수 한도가 `$50.00`인데 현재 중간가는 **`$50.005`**여서 한도를 넘습니다. 그래서 체결되지 않고 대기합니다.';
+      } else if (!minOk) {
+        msg = '상대 매도 물량(' + sh(avail) + ')이 내가 정한 **최소 체결 수량(' + sh(minQty) + ')**보다 적습니다! 소량 정찰 주문(Ping Order)에 내 대량 주문이 들키지 않도록 일부러 체결을 거절했습니다.';
+      } else {
+        msg = '공개 매도호가(`$50.01`)보다 주당 **0.5센트($0.005) 싼 `$50.005`**에 **' + sh(fill) + '**를 조용히 체결해 총 **' + money(saved, 2) + '**를 아꼈습니다! 남은 ' + sh(remain) + '는 다른 다크풀이나 정규 거래소로 이어서 보냅니다.';
+      }
+
+      return guideBox(
+        '기관투자자가 큰 물량을 공개 호가창에 그대로 올리면 가격이 금세 올라가 손해를 봅니다. 그래서 호가가 보이지 않는 **다크풀(Dark Pool)**에서 매수·매도 1호가의 딱 절반 가격(**중간가 `$50.005`**)으로 조용히 거래합니다.',
+        '"매도 대기 수량"을 400주로 낮춰 보세요. 최소 체결 수량(500주)을 못 채우면 왜 체결을 안 하는지 바로 이해할 수 있습니다.'
+      ) +
+        '<div class="split"><h3>다크풀 비표시 중간가 매수 1,000주</h3><small>공개 시세 $50.00 ~ $50.01</small></div>' +
+        scaleLine(50, '$50.005 (중간가)', '매수 $50.00', '매도 $50.01') +
+        barRows([
+          ['내 매수 주문', 1000, fill, '최소 ' + sh(minQty) + ' 이상만', fmtNum(fill) + ' / 1,000주'],
+          ['상대 매도 잔량', avail, fill, '다크풀 숨은 물량', fmtNum(fill) + ' / ' + fmtNum(avail) + '주']
+        ], 1200) +
+        '<div class="stats">' +
+          '<div><small>중간가 체결</small><strong>' + sh(fill) + '</strong></div>' +
+          '<div><small>남은 매수 잔량</small><strong>' + sh(remain) + '</strong></div>' +
+          '<div><small>스프레드 절감액</small><strong>' + money(saved, 2) + '</strong></div>' +
+        '</div>' +
+        '<div class="note">' + boldify(msg) + '</div>' +
+        termStrip([
+          ['다크풀 (Dark Pool)', '호가창에 주문 수량과 가격을 미리 공개하지 않는 비공개 대체거래소'],
+          ['중간가 주문 (Midpoint Peg)', '현재 매수·매도 최우선 호가의 딱 중간($50.005)으로 자동 체결되는 주문'],
+          ['최소 체결 수량 (MinQty)', '초단타(HFT)의 100주짜리 정찰 주문을 막기 위해 걸어두는 최소 거래량 조건']
+        ]);
+    }
+
+    function draw() {
+      el.innerHTML =
+        '<div class="labbox">' +
+          '<div class="controls">' +
+            '<div class="eyebrow">LAB 05 · 다크풀 중간가 매칭</div>' +
+            '<h2>중간가와 최소 체결 수량</h2>' +
+            '<p class="lab-sub">기관이 호가창에 티 내지 않고 0.5센트 싸게 사고, 정찰 주문을 막는 원리를 체험합니다.</p>' +
+            '<label><b><span>상대 매도 대기 수량</span><output id="mid-av">' + sh(avail) + '</output></b>' +
+              '<input type="range" id="mid-a" min="100" max="1200" step="100" value="' + avail + '">' +
+              '<span class="ctrl-help">다크풀 안에 숨어 있는 매도 주문의 크기입니다.</span>' +
+            '</label>' +
+            '<label><b><span>최소 체결 수량 (MinQty)</span><output id="mid-mv">' + sh(minQty) + '</output></b>' +
+              '<input type="range" id="mid-m" min="100" max="1000" step="100" value="' + minQty + '">' +
+              '<span class="ctrl-help">이 수량보다 작은 상대방 주문과는 거래하지 않습니다.</span>' +
+            '</label>' +
+            '<section><b>내 매수 한도 가격</b><div class="options">' +
+              '<button type="button" aria-pressed="' + (buyLimit === 0) + '" data-mid-l="0">$50.00 이하만</button>' +
+              '<button type="button" aria-pressed="' + (buyLimit === 1) + '" data-mid-l="1">$50.01 이하만</button>' +
+            '</div></section>' +
+            '<div class="lab-ctrl-actions"><button type="button" class="btn small" id="mid-reset">초기화</button></div>' +
+          '</div>' +
+          '<div class="result" id="mid-res">' + calcResult() + '</div>' +
+        '</div>';
+
+      el.querySelectorAll('[data-mid-l]').forEach(function (b) { b.addEventListener('click', function () { buyLimit = parseInt(b.getAttribute('data-mid-l'), 10); draw(); }); });
+      el.querySelector('#mid-reset').addEventListener('click', function () { avail = 600; minQty = 500; buyLimit = 1; draw(); });
+      el.querySelector('#mid-a').addEventListener('input', function (e) {
+        avail = parseInt(e.target.value, 10);
+        el.querySelector('#mid-av').textContent = sh(avail);
+        el.querySelector('#mid-res').innerHTML = calcResult();
+      });
+      el.querySelector('#mid-m').addEventListener('input', function (e) {
+        minQty = parseInt(e.target.value, 10);
+        el.querySelector('#mid-mv').textContent = sh(minQty);
+        el.querySelector('#mid-res').innerHTML = calcResult();
+      });
+    }
+    draw();
+  }
+
+  /* ========================================================================
+     LAB 06: 다중 시장 동시 주문 — SOR · ISO 분할 체결 (ISO Sweep & Maker Score)
+     ======================================================================== */
+  function renderSorIsoLab(el) {
+    var tab = 'sweep'; // 'sweep' | 'display' | 'maker'
+    var qty = 3000;
+    var pxCap = 1;     // 0: $100.01, 1: $100.02
+    var mode = 1;      // 0: 한 시장만(일반 주문), 1: ISO 분할 동시 주문
+
+    function calcSweep() {
+      var book = [
+        { v: 'Nasdaq', p: 100.01, size: 500 },
+        { v: 'NYSE', p: 100.01, size: 300 },
+        { v: 'Cboe BZX', p: 100.01, size: 200 },
+        { v: 'Nasdaq', p: 100.02, size: 1000 },
+        { v: 'NYSE', p: 100.02, size: 2000 }
+      ];
+      var rem = qty, filled = 0, value = 0;
+      var detail = { Nasdaq: { p1: 0, p2: 0, max: 1500 }, NYSE: { p1: 0, p2: 0, max: 2300 }, 'Cboe BZX': { p1: 0, p2: 0, max: 200 } };
+
+      book.forEach(function (b, idx) {
+        var allowed = mode === 1 ? (pxCap === 1 || b.p === 100.01) : (idx === 0);
+        var take = allowed ? Math.min(rem, b.size) : 0;
+        if (b.p === 100.01) detail[b.v].p1 += take;
+        else detail[b.v].p2 += take;
+        rem -= take;
+        filled += take;
+        value += take * b.p;
+      });
+
+      var avg = filled > 0 ? value / filled : null;
+      var msg = '';
+      if (mode === 0) {
+        msg = '일반 주문으로 **한 시장(Nasdaq)에만** 보내면, 다른 거래소(NYSE·Cboe)에 더 싼 `$100.01` 매도가 남아 있기 때문에 규정(Rule 611)상 Nasdaq의 `$100.02` 물량을 건드리지 못하고 **500주만 체결 후 잔량(' + sh(rem) + ')이 막히거나 취소**됩니다.';
+      } else if (pxCap === 0) {
+        msg = '매수 한도를 `$100.01`로 제한했으므로 3개 시장의 `$100.01` 물량(500+300+200 = 1,000주)까지만 체결되었습니다.';
+      } else if (rem === 0) {
+        msg = '세 거래소에 **ISO 분할 주문을 동시에** 발사해 `$100.01`(1,000주)과 `$100.02` 물량을 한 번에 쓸어 담아 요청한 **' + sh(qty) + '를 전량 체결**(총 ' + money(value, 0) + ')했습니다!';
+      } else {
+        msg = '세 거래소에 깔린 총 매도 물량(4,000주)을 전부 사들였고, 초과 요청분 ' + sh(rem) + '가 남았습니다.';
+      }
+
+      return guideBox(
+        '여러 거래소에 물량이 흩어져 있을 때, 다른 거래소의 더 싼 가격을 건너뛰고 비싸게 사는 것은 금지(Trade-through 금지)입니다. 그래서 증권사 라우터(SOR)가 **세 거래소에 동시에 쪼개 보내는 특수 주문(ISO)**을 씁니다.',
+        '"전송 방식"을 **"한 시장만"**과 **"ISO 동시 분할"**로 번갈아 눌러 보세요. 왜 한 시장에만 보내면 500주에서 멈추는지 한눈에 보입니다.'
+      ) +
+        '<div class="split"><h3>거래소별 체결 수량</h3><small>총 대기 물량 4,000주 ($100.01~02)</small></div>' +
+        barRows(['Nasdaq', 'NYSE', 'Cboe BZX'].map(function (v) {
+          var d = detail[v];
+          return [v, d.max, d.p1 + d.p2, '', sh(d.p1 + d.p2)];
+        }), 2300) +
+        '<div class="tablebox"><table><thead><tr><th>거래소</th><th>$100.01 체결</th><th>$100.02 체결</th><th>합계</th></tr></thead><tbody>' +
+          ['Nasdaq', 'NYSE', 'Cboe BZX'].map(function (v) {
+            var d = detail[v];
+            return '<tr class="' + ((d.p1 + d.p2) > 0 ? 'win' : '') + '"><td>' + v + '</td><td>' + sh(d.p1) + '</td><td>' + sh(d.p2) + '</td><td>' + sh(d.p1 + d.p2) + '</td></tr>';
+          }).join('') +
+        '</tbody></table></div>' +
+        '<div class="stats">' +
+          '<div><small>총 체결 수량</small><strong>' + sh(filled) + '</strong></div>' +
+          '<div><small>미체결·취소 잔량</small><strong>' + sh(rem) + '</strong></div>' +
+          '<div><small>평균 체결가</small><strong>' + money(avg, 4) + '</strong></div>' +
+        '</div>' +
+        '<div class="note">' + boldify(msg) + '</div>' +
+        termStrip([
+          ['SOR (스마트 라우터)', '여러 거래소 시세와 수수료를 보고 주문을 자동 분배하는 프로그램'],
+          ['ISO (동시 격파 주문)', '"타 거래소 더 싼 호가도 내가 동시에 사들이고 있다"고 선언하는 특수 주문'],
+          ['Trade-through 금지', '다른 거래소에 더 싼 매도가 있는데 무시하고 비싸게 사는 것을 막는 규정']
+        ]);
+    }
+
+    function calcDisplayIso() {
+      return guideBox(
+        '타 거래소의 `$100.01` 매도를 막 사들이는 순간, 내 지정가 매수 주문을 **남들보다 0.001초라도 빨리 `$100.01` 맨 앞줄에 세우고 싶을 때** 쓰는 고급 주문이 **Display ISO**입니다.',
+        '아래 2단계 시퀀스를 따라가며 왜 일반 주문은 1센트 뒤로 밀리고(LAB 03), Display ISO는 곧바로 1등 자리에 서는지 비교해 보세요.'
+      ) +
+        '<div class="split"><h3>Display ISO — 1등 대기열 즉시 선점</h3><small>규정 면책 + 최우선 게시</small></div>' +
+        '<div class="stage hit"><b>1단계 · 동시 발사 (NYSE 소진 + Nasdaq 게시)</b>' + boldify('NYSE의 `$100.01` 매도 300주를 지우는 ISO 주문과 동시에, Nasdaq에 `$100.01` 매수 **Display ISO** 주문을 보냅니다.') + '</div>' +
+        '<div class="stage hit"><b>2단계 · 1센트 밀림 없이 곧바로 1등 대기열 등록</b>' + boldify('일반 주문이라면 SIP에 NYSE 매도가 사라졌다고 뜰 때까지 `$100.00`으로 밀렸겠지만(Sliding), Display ISO는 "내가 NYSE 물량을 방금 치웠다"고 선언해 곧바로 `$100.01` 1등으로 올라갑니다.') + '</div>' +
+        '<div class="notice"><strong>주의 (책임 전가):</strong> 만약 실제로 NYSE 물량을 소진하지 않고 Display ISO만 보냈다면, 미국 통합감시시스템(CAT)의 마이크로초 기록에 적발되어 거액의 과징금을 받습니다.</div>';
+    }
+
+    function calcMakerScore() {
+      var rows = [
+        { v: 'Nasdaq BX (Inverted)', q: '100주 (매우 짧음)', fee: '수수료 −$0.0015 부담', prob: '88% (매우 높음)', score: 86, win: true },
+        { v: 'IEX (Flat-Fee)', q: '400주 (중간)', fee: '수수료 −$0.0009 부담', prob: '64% (중간)', score: 72, win: false },
+        { v: 'Nasdaq XNAS (Maker-Taker)', q: '4,200주 (매우 김)', fee: '리베이트 +$0.0025 환급', prob: '22% (낮음)', score: 54, win: false }
+      ];
+      return guideBox(
+        '지정가 주문(Maker)을 걸어둘 때 미국 거래소마다 **수수료와 리베이트가 정반대**입니다. 리베이트를 주는 곳(Nasdaq)은 줄이 길어 체결이 느리고, 반대로 돈을 받는 곳(BX)은 줄이 짧아 체결이 빠릅니다.',
+        '거래소별 대기열 길이와 리베이트 트레이드오프를 아래 표에서 비교해 보세요.'
+      ) +
+        '<div class="split"><h3>지정가(Maker) 주문은 어느 거래소에 걸까?</h3><small>체결 확률 − 역선택 위험 − 수수료</small></div>' +
+        '<div class="tablebox"><table><thead><tr><th>거래소 (수수료 유형)</th><th>내 앞 대기열</th><th>수수료/리베이트</th><th>체결 확률</th><th>종합 점수</th></tr></thead><tbody>' +
+          rows.map(function (r) {
+            return '<tr class="' + (r.win ? 'win' : '') + '"><td>' + r.v + '</td><td>' + r.q + '</td><td>' + r.fee + '</td><td>' + r.prob + '</td><td>' + r.score + '점</td></tr>';
+          }).join('') +
+        '</tbody></table></div>' +
+        '<div class="note"><strong>쉽게 이해하기:</strong> 빨리 체결하는 게 급하면 수수료를 조금 내더라도 줄이 짧은 <strong>Inverted 거래소(BX)</strong>가 유리하고, 급하지 않고 리베이트를 챙기고 싶으면 <strong>Maker-Taker 거래소(XNAS)</strong>에 걸어둡니다.</div>';
+    }
+
+    function draw() {
+      var leftCtrls = '';
+      if (tab === 'sweep') {
+        leftCtrls =
+          '<label><b><span>매수 수량</span><output id="sor-qv">' + sh(qty) + '</output></b>' +
+            '<input type="range" id="sor-q" min="100" max="4500" step="100" value="' + qty + '">' +
+            '<span class="ctrl-help">3개 거래소의 매도 물량 합계는 4,000주입니다.</span>' +
+          '</label>' +
+          '<section><b>매수 한도 가격</b><div class="options">' +
+            '<button type="button" aria-pressed="' + (pxCap === 0) + '" data-sor-p="0">$100.01까지</button>' +
+            '<button type="button" aria-pressed="' + (pxCap === 1) + '" data-sor-p="1">$100.02까지</button>' +
+          '</div></section>' +
+          '<section><b>전송 방식</b><div class="options">' +
+            '<button type="button" aria-pressed="' + (mode === 0) + '" data-sor-m="0">한 시장만 (일반)</button>' +
+            '<button type="button" aria-pressed="' + (mode === 1) + '" data-sor-m="1">ISO 동시 분할</button>' +
+          '</div></section>';
+      } else {
+        leftCtrls = '<div class="hint">위 탭을 바꿔 <strong>ISO 동시 분할</strong>, <strong>1등 대기열 선점(Display ISO)</strong>, <strong>지정가 거래소 선택</strong>을 비교해 보세요.</div>';
+      }
+
+      el.innerHTML =
+        '<div class="labbox">' +
+          '<div class="controls">' +
+            '<div class="eyebrow">LAB 06 · 다중 시장 동시 주문 (SOR · ISO)</div>' +
+            '<h2>세 거래소 동시 주문과 라우팅</h2>' +
+            '<p class="lab-sub">여러 거래소에 흩어진 물량을 한 번에 사들이는 ISO와 지정가 거래소 선택 원리를 체험합니다.</p>' +
+            '<section><b>실습 주제</b><div class="options" style="flex-direction:column;gap:6px">' +
+              '<button type="button" aria-pressed="' + (tab === 'sweep') + '" data-sor-t="sweep">① 세 거래소 동시 주문 (ISO Sweep)</button>' +
+              '<button type="button" aria-pressed="' + (tab === 'display') + '" data-sor-t="display">② 1등 대기열 선점 (Display ISO)</button>' +
+              '<button type="button" aria-pressed="' + (tab === 'maker') + '" data-sor-t="maker">③ 지정가 거래소 고르기 (Maker Score)</button>' +
+            '</div></section>' +
+            leftCtrls +
+            '<div class="lab-ctrl-actions"><button type="button" class="btn small" id="sor-reset">초기화</button></div>' +
+          '</div>' +
+          '<div class="result" id="sor-res">' + (tab === 'sweep' ? calcSweep() : tab === 'display' ? calcDisplayIso() : calcMakerScore()) + '</div>' +
+        '</div>';
+
+      el.querySelectorAll('[data-sor-t]').forEach(function (b) { b.addEventListener('click', function () { tab = b.getAttribute('data-sor-t'); draw(); }); });
+      el.querySelectorAll('[data-sor-p]').forEach(function (b) { b.addEventListener('click', function () { pxCap = parseInt(b.getAttribute('data-sor-p'), 10); draw(); }); });
+      el.querySelectorAll('[data-sor-m]').forEach(function (b) { b.addEventListener('click', function () { mode = parseInt(b.getAttribute('data-sor-m'), 10); draw(); }); });
+      el.querySelector('#sor-reset').addEventListener('click', function () { tab = 'sweep'; qty = 3000; pxCap = 1; mode = 1; draw(); });
+      var sl = el.querySelector('#sor-q');
+      if (sl) {
+        sl.addEventListener('input', function () {
+          qty = parseInt(sl.value, 10);
+          el.querySelector('#sor-qv').textContent = sh(qty);
+          el.querySelector('#sor-res').innerHTML = calcSweep();
+        });
+      }
+    }
+    draw();
+  }
+
+  /* ========================================================================
+     LAB 07: 초단타 속도 경쟁과 방어 — SIP 지연 vs 감속 코일 (Latency & Speed Bump)
+     ======================================================================== */
+  function renderLatencyLab(el) {
+    var mode = 'attack'; // 'attack' | 'iex' | 'ic'
+
+    function calcResult() {
+      var data = {
+        attack: {
+          title: '일반 거래소 — 0.0004초 속도차로 "옛날 가격" 낚아채기',
+          badge: '방어 없음 (공격 성공)',
+          alert: 'notice',
+          summary: '초단타(HFT)는 비싼 직통선(Direct Feed)으로 주가가 오른 사실을 **0.00001초** 만에 알지만, 무료 공식 시세(SIP)를 쓰는 기관은 **0.0005초** 뒤에 알게 됩니다. 그 찰나에 초단타가 기관의 옛날 싼 매도 호가를 먼저 낚아채 갑니다.',
+          bars: [
+            ['초단타 직통선 (Direct)', 500, 15, '가장 빠름', '15 μs (도달)'],
+            ['공식 시세망 (SIP)', 500, 480, '약간 느림', '480 μs (지연)'],
+            ['기관의 취소 주문', 500, 500, '이미 체결 후 도착', '500 μs (실패)']
+          ],
+          steps: [
+            [true, '0.000015초 · 초단타가 주가 상승 신호 포착', '타 거래소 직통 피드에서 매수 폭증을 확인하고, 아직 가격이 안 바뀐 기관의 싼 매도 호가를 향해 즉시 매수 주문을 발사합니다.'],
+            [true, '0.000480초 · 기관이 공식 시세(SIP)를 보고 뒤늦게 취소 발송', '기관이 가격 변동을 확인하고 "방금 낸 매도 호가 취소할게요!"를 보냈지만, 이미 0.0004초 전에 초단타가 낚아채 간 뒤입니다.']
+          ]
+        },
+        iex: {
+          title: 'IEX 거래소 — 38마일 광섬유 코일(감속 구간)로 방어',
+          badge: '350μs 물리 감속 + 호가 붕괴 예측(CQI)',
+          alert: 'note',
+          summary: 'IEX는 모든 외부 주문이 **38마일(약 61km)로 감아 둔 광케이블 코일**을 통과하도록 해 정확히 **350μs(0.00035초)** 늦춥니다. 공격 주문이 코일을 통과하는 동안 거래소 내부에서 기관의 숨은 가격을 안전하게 피신시킵니다.',
+          bars: [
+            ['초단타 공격 (코일 통과)', 500, 365, '350μs 강제 감속', '365 μs'],
+            ['IEX 내부 위험 감지(CQI)', 500, 60, '코일 안 거침', '60 μs (선제 대피)'],
+            ['기관 호가 자동 보호', 500, 90, '체결 전 가격 이동', '90 μs (방어 성공)']
+          ],
+          steps: [
+            [true, '초단타 주문이 38마일 코일 안에서 350μs 동안 묶임', '아무리 빠른 초단타도 빛의 속도 한계 때문에 61km 케이블을 통과하는 350μs를 건너뛸 수 없습니다.'],
+            [true, '그 사이 IEX 엔진이 호가 붕괴(CQI) 감지 → 기관 호가 안전 대피', '공격이 도착했을 때는 이미 기관 주문 가격이 새 시세로 피신한 뒤여서, 시간차 공격이 원천 차단됩니다.']
+          ]
+        },
+        ic: {
+          title: 'IntelligentCross — AI 랜덤 짧은 대기(배치 매칭)로 방어',
+          badge: '취소는 즉시 · 체결은 랜덤 묶음',
+          alert: 'note',
+          summary: '매칭을 실시간으로 바로 하지 않고 **아주 짧은 랜덤 간격(수백 μs)**으로 모아서 한꺼번에 처리하되, **취소 주문만큼은 기다리지 않고 즉시 실행**해 줍니다. 그래서 조금 늦게 도착한 기관의 취소도 체결 전에 무사히 처리됩니다.',
+          bars: [
+            ['초단타 공격 주문', 500, 380, '랜덤 매칭 시점까지 대기', '대기 중'],
+            ['기관의 취소 주문', 500, 120, '대기 없이 즉시 취소!', '120 μs (우선 처리)'],
+            ['실제 체결 시점', 500, 420, '취소 완료 후 매칭', '공격 불발']
+          ],
+          steps: [
+            [true, '공격 주문이 도착해도 바로 체결하지 않고 대기열에 잠깐 보관', '매칭 시점이 매번 랜덤하게 바뀌므로 초단타가 정확한 타이밍을 맞출 수 없습니다.'],
+            [true, '취소 주문은 즉시 통과 → 기관 호가가 먼저 빠져나감', '시장조성자와 기관이 안심하고 큰 물량을 걸 수 있어 ATS 상위권 점유율을 확보했습니다.']
+          ]
+        }
+      }[mode];
+
+      return guideBox(
+        '1초의 100만분의 1(1 마이크로초, `μs`)을 다투는 미국 시장에서는 **공식 시세(SIP)보다 빠른 유료 직통선(Direct Feed)**을 쓰는 초단타(HFT)가 느린 주문을 노립니다. 이를 막기 위해 IEX 같은 거래소가 독특한 감속 장치를 만들었습니다.',
+        '왼쪽의 3가지 모드(방어 없음 / IEX 38마일 코일 / AI 랜덤 배치)를 차례로 눌러 막대 길이가 어떻게 역전되는지 비교해 보세요.'
+      ) +
+        '<div class="split"><h3>' + esc(data.title) + '</h3><small>' + esc(data.badge) + '</small></div>' +
+        barRows(data.bars, 500) +
+        data.steps.map(function (st) {
+          return '<div class="stage hit"><b>' + esc(st[1]) + '</b>' + boldify(st[2]) + '</div>';
+        }).join('') +
+        '<div class="' + data.alert + '">' + boldify(data.summary) + '</div>' +
+        termStrip([
+          ['Direct Feed', '거래소가 유료로 판매하는 초고속 직통 시세 (SIP보다 수백 μs 빠름)'],
+          ['Speed Bump', '모든 외부 주문에 인위적인 시간 지연(350μs)을 주는 IEX의 방어 장치'],
+          ['CQI', '주가가 곧 무너질(급변할) 신호를 거래소가 실시간 예측하는 지표']
+        ]);
+    }
+
+    function draw() {
+      el.innerHTML =
+        '<div class="labbox">' +
+          '<div class="controls">' +
+            '<div class="eyebrow">LAB 07 · 속도 경쟁과 방어 (HFT)</div>' +
+            '<h2>SIP 지연 vs 감속 코일 방어</h2>' +
+            '<p class="lab-sub">초단타의 "시간차 공격"이 일어나는 이유와 거래소들이 이를 막는 2가지 아이디어를 비교합니다.</p>' +
+            '<section><b>시나리오 선택</b><div class="options" style="flex-direction:column;gap:6px">' +
+              '<button type="button" aria-pressed="' + (mode === 'attack') + '" data-lt-m="attack">① 일반 거래소 (속도차 공격 발생)</button>' +
+              '<button type="button" aria-pressed="' + (mode === 'iex') + '" data-lt-m="iex">② IEX 38마일 코일 (350μs 물리 감속)</button>' +
+              '<button type="button" aria-pressed="' + (mode === 'ic') + '" data-lt-m="ic">③ IntelligentCross (취소 즉시·랜덤 배치)</button>' +
+            '</div></section>' +
+            '<div class="hint">1,000 μs(마이크로초) = 0.001초입니다. 눈 한 번 깜빡이는 시간(약 0.1초)의 100분의 1보다 짧은 세계입니다.</div>' +
+            '<div class="lab-ctrl-actions"><button type="button" class="btn small" id="lt-reset">초기화</button></div>' +
+          '</div>' +
+          '<div class="result" id="lt-res">' + calcResult() + '</div>' +
+        '</div>';
+
+      el.querySelectorAll('[data-lt-m]').forEach(function (b) { b.addEventListener('click', function () { mode = b.getAttribute('data-lt-m'); draw(); }); });
+      el.querySelector('#lt-reset').addEventListener('click', function () { mode = 'attack'; draw(); });
+    }
+    draw();
+  }
+
+  /* ========================================================================
+     LAB 08: 주가 급변동 제동 — LULD 15초 타이머와 5분 정지 (LULD Pause)
+     ======================================================================== */
+  function renderLuldLab(el) {
+    var sec = 15;       // 0..15초
+    var reopenPx = 105; // $101..$109
+    var lateMode = false; // true: 15:57 마감 직전 발동
+
+    function calcResult() {
+      var hit = sec === 15;
+      var inCollar = reopenPx >= 99 && reopenPx <= 107;
+
+      if (lateMode) {
+        return guideBox(
+          '미국 주식에는 한국 같은 "하루 ±30% 상·하한가"가 없습니다. 대신 최근 5분 평균 주가에서 ±5%(등) 범위를 벗어나 **15초 동안 버티면 5분간 전 시장 거래를 정지(LULD Pause)**시킵니다.',
+          '지금은 15:57(장 마감 3분 전) 발동 예시입니다. 왼쪽에서 "정규장 중간(10:00)"으로 바꿔 15초 타이머와 재개 예상가 슬라이더도 직접 움직여 보세요.'
+        ) +
+          '<div class="split"><h3>15:57 발동 → 16:00 종가 경매로 직행 (2026.12.23 개정)</h3><small>16:02까지 연장하지 않음!</small></div>' +
+          '<div class="hint">기준가 <strong>$100</strong> · 상한 밴드 <strong>$105</strong> · 발동 시각 <strong>15:57:00 ET</strong></div>' +
+          barRows([['제한 상태 지속', 15, 15, '15초 도달', '15 / 15초']], 15) +
+          '<div class="stage hit"><b>15:57:00 · LULD 5분 거래정지 발동 (원래 만료는 16:02)</b>' + boldify('마감 10분 전(`15:50~16:00`) 구간에서 정지가 걸렸습니다.') + '</div>' +
+          '<div class="stage hit"><b>16:00:00 · 장중 재개 생략 → 종가 경매로 바로 공식 종가 확정</b>' + boldify('원래 5분 만료(16:02)까지 기다려 주지 않습니다! Nasdaq은 **LULD Closing Cross(16:00 정각)**, NYSE도 **Reopening 생략 후 16:00 Closing**으로 처리합니다.') + '</div>' +
+          '<div class="notice"><strong>핵심 정정:</strong> 과거 잘못 알려진 "15:57 발동 시 16:02까지 연장"은 오류입니다. 더 자세한 거래소별 비교는 <strong>LAB 12 (장 마감 직전 거래정지와 종가)</strong>에서 직접 테스트할 수 있습니다.</div>' +
+          termStrip([
+            ['LULD 밴드', '직전 5분 평균 체결가 기준으로 실시간 움직이는 허용 가격 범위'],
+            ['15초 완충 (Limit State)', '밴드 끝에 닿자마자 멈추지 않고 15초 안에 되돌아오면 거래 유지'],
+            ['15:50~16:00 예외', '장 마감 10분 전 정지는 장중 재개 없이 16:00 종가 경매로 직행']
+          ]);
+      }
+
+      var stages = [
+        [true, '10:00:00 · 매수 호가가 상한선($105)에 도달', '최근 5분 평균 주가($100)보다 5% 높은 $105에 부딪혀 **제한 상태(Limit State)** 카운트다운이 시작됩니다.'],
+        [
+          hit,
+          hit ? '10:00:15 · 15초 초과 → 전 시장 5분 매매정지(Pause)!' : '10:00:' + String(sec).padStart(2, '0') + ' · 15초 안에 안쪽으로 복귀 (정지 없음)',
+          hit ? '미국 모든 거래소와 ATS에서 체결이 즉시 멈추고, 주상장 거래소만 재개 경매 호가를 받습니다.' : '15초가 다 지나기 전에 매도 물량이 들어와 가격이 안정되었으므로 거래가 끊기지 않고 계속됩니다.'
+        ],
+        [
+          hit,
+          '10:05:15 · 5분 뒤 재개 경매 검토 (허용 울타리 $99 ~ $107)',
+          !hit ? '거래가 멈추지 않았으므로 재개 경매가 필요 없습니다.' : (inCollar
+            ? '재개 예상가 **' + money(reopenPx, 0) + '**가 허용 범위($99~$107) 안쪽이므로 단일가 체결 후 정상 거래를 재개하고 새 LULD 밴드를 다시 계산합니다.'
+            : '재개 예상가 **' + money(reopenPx, 0) + '**가 허용 범위($99~$107)를 벗어났습니다! 급등락을 막기 위해 거래 정지를 **5분 더 연장**하고 울타리를 넓혀 다시 수렴을 시도합니다.')
+        ]
+      ];
+
+      return guideBox(
+        '미국에는 한국 같은 "하루 ±30% 상·하한가" 대신, 주가가 최근 5분 평균 대비 일정 폭(예: ±5%)을 벗어나 **15초간 버티면 5분간 거래를 멈추는 LULD 장치**가 작동합니다.',
+        '"지속 시간"을 10초와 15초로 바꿔 보고, 15초 정지 상태에서 "재개 예상가"를 $108 이상으로 올려 5분 추가 연장이 걸리는 순간을 확인해 보세요.'
+      ) +
+        '<div class="split"><h3>정규장 중 LULD 작동 흐름 (10:00 ET 기준)</h3><small>한국 VI(2분 단일가)에 대응</small></div>' +
+        '<div class="hint">하한 <strong>$95</strong> · 직전 5분 기준가 <strong>$100</strong> · 상한 <strong>$105</strong> (실습 재개 허용범위 $99~$107)</div>' +
+        barRows([['15초 카운트다운', 15, sec, hit ? '정지 발동!' : '완충 중', sec + ' / 15초']], 15) +
+        stages.map(function (st) {
+          return '<div class="stage ' + (st[0] ? 'hit' : '') + '"><b>' + esc(st[1]) + '</b>' + boldify(st[2]) + '</div>';
+        }).join('') +
+        '<div class="' + (hit && !inCollar ? 'notice' : 'note') + '">' +
+          (!hit
+            ? '15초를 채우지 않고 <strong>' + sec + '초 만에 복귀</strong>해 거래정지 없이 연속매매가 유지됩니다.'
+            : (inCollar
+              ? '5분 냉각 후 재개 예상가 <strong>' + money(reopenPx, 0) + '</strong>가 안전 울타리($99~$107) 안쪽이므로 거래가 정상 재개됩니다.'
+              : '재개 예상가 <strong>' + money(reopenPx, 0) + '</strong>가 안전 울타리($99~$107)를 벗어나 <strong>5분 추가 연장</strong>됩니다!')) +
+        '</div>' +
+        termStrip([
+          ['LULD 밴드', '직전 5분 평균가 ±5~10%로 실시간 이동하는 가격 안전선'],
+          ['5분 Trading Pause', '15초 연속 밴드 끝에 머물면 전 시장 체결을 5분 멈추는 냉각 조치'],
+          ['Auction Collar', '재개 경매 가격이 너무 튀지 않도록 막는 안전 울타리 (이탈 시 5분 연장)']
+        ]);
+    }
+
+    function draw() {
+      el.innerHTML =
+        '<div class="labbox">' +
+          '<div class="controls">' +
+            '<div class="eyebrow">LAB 08 · 주가 급변동 제동 (LULD)</div>' +
+            '<h2>LULD 15초 타이머와 5분 정지</h2>' +
+            '<p class="lab-sub">상·하한가가 없는 미국 시장이 급등락을 15초 완충과 5분 정지로 식히는 과정을 조작해 봅니다.</p>' +
+            '<section><b>발동 시각대</b><div class="options">' +
+              '<button type="button" aria-pressed="' + (!lateMode) + '" data-lu-m="mid">정규장 중간 (10:00)</button>' +
+              '<button type="button" aria-pressed="' + lateMode + '" data-lu-m="late">마감 직전 (15:57)</button>' +
+            '</div></section>' +
+            (!lateMode
+              ? '<label><b><span>상한선($105) 지속 시간</span><output id="lu-sv">' + sec + '초</output></b>' +
+                  '<input type="range" id="lu-s" min="0" max="15" step="1" value="' + sec + '">' +
+                  '<span class="ctrl-help">15초가 채워지면 5분 거래정지가 발동합니다.</span>' +
+                '</label>' +
+                '<label><b><span>5분 뒤 재개 예상 가격</span><output id="lu-pv">' + money(reopenPx, 0) + '</output></b>' +
+                  '<input type="range" id="lu-p" min="101" max="109" step="1" value="' + reopenPx + '">' +
+                  '<span class="ctrl-help">$107을 넘으면 안전 울타리(Collar)를 벗어나 5분 연장됩니다.</span>' +
+                '</label>'
+              : '<div class="hint">15:50~16:00 사이 정지 시에는 5분 만료(16:02)까지 연장하지 않고 16:00 종가 경매로 직행합니다.</div>') +
+            '<div class="lab-ctrl-actions"><button type="button" class="btn small" id="lu-reset">초기화</button></div>' +
+          '</div>' +
+          '<div class="result" id="lu-res">' + calcResult() + '</div>' +
+        '</div>';
+
+      el.querySelectorAll('[data-lu-m]').forEach(function (b) { b.addEventListener('click', function () { lateMode = b.getAttribute('data-lu-m') === 'late'; draw(); }); });
+      el.querySelector('#lu-reset').addEventListener('click', function () { sec = 15; reopenPx = 105; lateMode = false; draw(); });
+      var ss = el.querySelector('#lu-s');
+      if (ss) {
+        ss.addEventListener('input', function () {
+          sec = parseInt(ss.value, 10);
+          el.querySelector('#lu-sv').textContent = sec + '초';
+          el.querySelector('#lu-res').innerHTML = calcResult();
+        });
+      }
+      var sp = el.querySelector('#lu-p');
+      if (sp) {
+        sp.addEventListener('input', function () {
+          reopenPx = parseInt(sp.value, 10);
+          el.querySelector('#lu-pv').textContent = money(reopenPx, 0);
+          el.querySelector('#lu-res').innerHTML = calcResult();
+        });
+      }
+    }
+    draw();
+  }
+
+  /* ========================================================================
+     LAB 09: 단일가 경매 원리 — 균형가(EP) 결정 & 불균형 상쇄 (Nasdaq Cross)
+     ======================================================================== */
+  function renderNasdaqCrossLab(el) {
+    var tab = 'ep';      // 'ep' | 'cutoff'
+    var mktSide = 0;     // 0: 매수 시장가, 1: 매도 시장가
+    var mktQty = 300;
+    var offsetQty = 100; // 상쇄 주문(IO) 수량
+    var refIdx = 1;      // 0: $99.99, 1: $100.00, 2: $100.01
+    var step = 3;        // 1: 누적표만, 2: 균형가 결정, 3: IO 상쇄까지
+
+    function calcEp() {
+      var baseBuy = [400, 400, 300];   // at $99.99, $100.00, $100.01 (buy higher is willing to buy at lower too)
+      var baseSell = [300, 400, 400];  // at $99.99, $100.00, $100.01 (sell lower is willing to sell at higher too)
+      var rows = [0, 1, 2].map(function (i) {
+        var b = baseBuy.slice(i).reduce(function (a, c) { return a + c; }, 0) + (mktSide === 0 ? mktQty : 0);
+        var a = baseSell.slice(0, i + 1).reduce(function (acc, c) { return acc + c; }, 0) + (mktSide === 1 ? mktQty : 0);
+        return { p: 9999 + i, b: b, a: a, f: Math.min(a, b), imb: b - a };
+      });
+      var maxVol = Math.max.apply(null, rows.map(function (r) { return Math.max(r.b, r.a); })) || 1;
+
+      // 4-step EP rule
+      var maxFill = Math.max.apply(null, rows.map(function (r) { return r.f; }));
+      var best = rows.filter(function (r) { return r.f === maxFill; });
+      var why = '1순위 기준: **체결 가능 수량(' + sh(maxFill) + ')이 가장 많은 가격**이 선택되었습니다.';
+      if (best.length > 1) {
+        var minImb = Math.min.apply(null, best.map(function (r) { return Math.abs(r.imb); }));
+        best = best.filter(function (r) { return Math.abs(r.imb) === minImb; });
+        why = '2순위 기준: 최대 체결량이 같아 **남는 불균형 수량이 가장 작은 가격**을 골랐습니다.';
+      }
+      if (best.length > 1) {
+        var allBuy = best.every(function (r) { return r.imb > 0; });
+        var allSell = best.every(function (r) { return r.imb < 0; });
+        if (allBuy || allSell) {
+          best = [best[allBuy ? best.length - 1 : 0]];
+          why = '3순위 기준: 체결량과 불균형 크기가 모두 같아, **' + (allBuy ? '매수 초과이므로 더 높은 가격' : '매도 초과이므로 더 낮은 가격') + '**을 골랐습니다.';
+        } else {
+          var refP = 9999 + refIdx;
+          best.sort(function (x, y) { return Math.abs(x.p - refP) - Math.abs(y.p - refP) || y.p - x.p; });
+          why = '4순위 기준: 체결량·불균형 크기가 같고 방향이 반대여서 **기준가(' + money(refP / 100) + ')에 가장 가까운 가격**을 골랐습니다.';
+        }
+      }
+      var w = best[0];
+      var added = Math.min(offsetQty, Math.abs(w.imb));
+      var winIdx = step >= 2 ? rows.indexOf(w) : -1;
+
+      var explain = step === 1
+        ? '1단계: 각 가격에서 살 사람(매수 누적)과 팔 사람(매도 누적) 중 **적은 쪽 수량**이 그 가격의 최대 체결 수량입니다.'
+        : (step === 2
+          ? why + ' (상쇄 전용 주문 IO는 이 가격 결정에 참여하지 않습니다.)'
+          : why + ' ' + (w.imb !== 0
+            ? '이후 ' + (w.imb > 0 ? '매수' : '매도') + ' 초과분 ' + sh(Math.abs(w.imb)) + ' 중 반대 방향 상쇄 주문(IO) **' + sh(added) + '**를 추가로 체결해 불균형을 줄였습니다.'
+            : '매수·매도 수량이 딱 맞아 추가 상쇄가 필요 없습니다.'));
+
+      var barCell = function (q, color) {
+        return fmtNum(q) + '<div class="micro"><i style="width:' + ((q / maxVol) * 100).toFixed(1) + '%;background:' + color + '"></i></div>';
+      };
+
+      return guideBox(
+        '시가·종가를 정하는 **단일가 경매(Cross)**는 주문을 한꺼번에 모은 뒤 **① 가장 많이 체결되는 가격 → ② 남는 물량(불균형)이 적은 가격 → ③ 기준가에 가까운 가격** 순으로 딱 하나의 가격을 뽑습니다.',
+        '추가 시장가 매수를 **400주**로 맞춘 뒤 "동률 기준가"를 바꿔 보세요. 동률이 생길 때 기준가가 어떻게 최종 단일가를 결정하는지 바로 보입니다.'
+      ) +
+        '<div class="split"><h3>가격별 누적 수량과 균형가(EP) 결정</h3><small>지정가 원장: 매수 400/400/300 · 매도 300/400/400주</small></div>' +
+        '<div class="tablebox num-table"><table><thead><tr><th>후보 가격</th><th>매수 누적</th><th>매도 누적</th><th>체결 수량</th><th>불균형 (매수−매도)</th></tr></thead><tbody>' +
+          rows.map(function (r, idx) {
+            return '<tr class="' + (idx === winIdx ? 'win' : '') + '"><td>' + money(r.p / 100) + (idx === winIdx ? ' ★' : '') + '</td><td>' + barCell(r.b, 'var(--blue)') + '</td><td>' + barCell(r.a, '#d1434b') + '</td><td>' + fmtNum(r.f) + '주</td><td>' + (r.imb > 0 ? '+' : '') + fmtNum(r.imb) + '주</td></tr>';
+          }).join('') +
+        '</tbody></table></div>' +
+        '<div class="stats">' +
+          '<div><small>최종 단일가 (EP)</small><strong>' + (step >= 2 ? money(w.p / 100) : '계산 전') + '</strong></div>' +
+          '<div><small>총 체결 수량</small><strong>' + (step === 1 ? '—' : sh(w.f + (step === 3 ? added : 0))) + '</strong></div>' +
+          '<div><small>남은 불균형</small><strong>' + (step === 1 ? '—' : sh(Math.abs(w.imb) - (step === 3 ? added : 0))) + '</strong></div>' +
+        '</div>' +
+        '<div class="note">' + boldify(explain) + '</div>' +
+        termStrip([
+          ['균형가 (EP)', '경매에서 가장 많은 주식이 체결되는 단일 가격'],
+          ['불균형 (Imbalance)', '그 가격에서 사려는 수량과 팔려는 수량의 차이'],
+          ['상쇄 주문 (IO/CO)', '가격 결정에는 끼지 않고, 정해진 가격의 남는 물량만 받아주는 보조 주문']
+        ]);
+    }
+
+    function calcCutoff() {
+      return guideBox(
+        'Nasdaq은 장 시작(09:30)과 장 마감(16:00) 직전에 주문을 갑자기 취소해 가격을 흔드는 **허수 주문(Spoofing)**을 막기 위해, 시간대별로 취소와 신규 입력을 단계적으로 잠급니다.',
+        '특히 마감 10분 전(15:50)부터 취소 금지, 5분 전(15:55)부터 시장가(MOC) 금지 및 늦은 지정가 가격 제한(LAB 10)이 걸리는 흐름을 확인해 보세요.'
+      ) +
+        '<div class="split"><h3>Nasdaq 개장·마감 컷오프(잠금) 시간표</h3><small>미국 동부시간(ET)</small></div>' +
+        '<div class="tablebox"><table><thead><tr><th>종가 경매 시각</th><th>시장가 (MOC)</th><th>지정가 (LOC)</th><th>상쇄 주문 (CIO)</th><th>핵심 변화</th></tr></thead><tbody>' +
+          '<tr><td>04:00 ~ 15:50</td><td>신규·정정·취소</td><td>신규·정정·취소</td><td>신규·정정·취소</td><td>자유 접수 (불균형 비공개)</td></tr>' +
+          '<tr class="win"><td>15:50 ~ 15:55</td><td>신규만 (취소 금지)</td><td>신규만 (취소 금지)</td><td>신규만 (취소 금지)</td><td><strong>불균형(NOII) 1초마다 공개 + 취소 잠금</strong></td></tr>' +
+          '<tr><td>15:55 ~ 15:58</td><td>전면 금지</td><td>신규만 (가격 자동 조정)</td><td>신규만 (취소 금지)</td><td><strong>MOC 마감 + Late LOC 가격 제한</strong></td></tr>' +
+          '<tr><td>15:58 ~ 16:00</td><td>전면 금지</td><td>전면 금지</td><td>불균형 반대만 신규</td><td>최종 락다운 (상쇄 주문만 허용)</td></tr>' +
+          '<tr class="win"><td>16:00:00 정각</td><td colspan="3"><strong>Closing Cross 단일가 일괄 체결 (공식 종가 확정)</strong></td><td>정상 시 연장 없음</td></tr>' +
+        '</tbody></table></div>';
+    }
+
+    function draw() {
+      var leftCtrls = '';
+      if (tab === 'ep') {
+        leftCtrls =
+          '<section><b>추가 시장가 주문 방향</b><div class="options">' +
+            '<button type="button" aria-pressed="' + (mktSide === 0) + '" data-nc-s="0">매수 추가</button>' +
+            '<button type="button" aria-pressed="' + (mktSide === 1) + '" data-nc-s="1">매도 추가</button>' +
+          '</div></section>' +
+          '<label><b><span>추가 시장가 수량</span><output id="nc-mv">' + sh(mktQty) + '</output></b>' +
+            '<input type="range" id="nc-m" min="0" max="1400" step="100" value="' + mktQty + '">' +
+          '</label>' +
+          '<label><b><span>상쇄 주문(IO) 수량</span><output id="nc-ov">' + sh(offsetQty) + '</output></b>' +
+            '<input type="range" id="nc-o" min="0" max="1000" step="100" value="' + offsetQty + '">' +
+            '<span class="ctrl-help">가격이 정해진 뒤 남는 불균형만 반대쪽에서 받아줍니다.</span>' +
+          '</label>' +
+          '<section><b>동률일 때 기준가</b><div class="options">' +
+            '<button type="button" aria-pressed="' + (refIdx === 0) + '" data-nc-r="0">$99.99</button>' +
+            '<button type="button" aria-pressed="' + (refIdx === 1) + '" data-nc-r="1">$100.00</button>' +
+            '<button type="button" aria-pressed="' + (refIdx === 2) + '" data-nc-r="2">$100.01</button>' +
+          '</div></section>' +
+          '<div class="lab-ctrl-actions">' +
+            '<button type="button" class="btn small primary" id="nc-step">' + (step === 3 ? '1단계부터 보기 →' : '다음 단계 (' + (step + 1) + '/3)') + '</button>' +
+            '<button type="button" class="btn small" id="nc-reset">초기화</button>' +
+          '</div>';
+      } else {
+        leftCtrls = '<div class="hint">시가 경매(Opening Cross)도 똑같은 구조로 09:25 NOII 공개 → 09:28 1차 잠금 → 09:29:30 최종 잠금 → 09:30 체결 순으로 진행됩니다.</div>';
+      }
+
+      el.innerHTML =
+        '<div class="labbox">' +
+          '<div class="controls">' +
+            '<div class="eyebrow">LAB 09 · 단일가 경매 원리 (NASDAQ)</div>' +
+            '<h2>균형가(EP)와 불균형 상쇄</h2>' +
+            '<p class="lab-sub">시가·종가 단일가가 4단계 규칙으로 결정되고 상쇄 주문(IO)이 불균형을 줄이는 과정을 실험합니다.</p>' +
+            '<section><b>실습 모드</b><div class="options">' +
+              '<button type="button" aria-pressed="' + (tab === 'ep') + '" data-nc-t="ep">균형가 계산기</button>' +
+              '<button type="button" aria-pressed="' + (tab === 'cutoff') + '" data-nc-t="cutoff">마감 시간표</button>' +
+            '</div></section>' +
+            leftCtrls +
+          '</div>' +
+          '<div class="result" id="nc-res">' + (tab === 'ep' ? calcEp() : calcCutoff()) + '</div>' +
+        '</div>';
+
+      el.querySelectorAll('[data-nc-t]').forEach(function (b) { b.addEventListener('click', function () { tab = b.getAttribute('data-nc-t'); draw(); }); });
+      el.querySelectorAll('[data-nc-s]').forEach(function (b) { b.addEventListener('click', function () { mktSide = parseInt(b.getAttribute('data-nc-s'), 10); draw(); }); });
+      el.querySelectorAll('[data-nc-r]').forEach(function (b) { b.addEventListener('click', function () { refIdx = parseInt(b.getAttribute('data-nc-r'), 10); draw(); }); });
+      var stBtn = el.querySelector('#nc-step');
+      if (stBtn) stBtn.addEventListener('click', function () { step = step === 3 ? 1 : step + 1; draw(); });
+      var rsBtn = el.querySelector('#nc-reset');
+      if (rsBtn) rsBtn.addEventListener('click', function () { mktSide = 0; mktQty = 300; offsetQty = 100; refIdx = 1; step = 3; draw(); });
+
+      var sm = el.querySelector('#nc-m');
+      if (sm) {
+        sm.addEventListener('input', function () {
+          mktQty = parseInt(sm.value, 10);
+          el.querySelector('#nc-mv').textContent = sh(mktQty);
+          el.querySelector('#nc-res').innerHTML = calcEp();
+        });
+      }
+      var so = el.querySelector('#nc-o');
+      if (so) {
+        so.addEventListener('input', function () {
+          offsetQty = parseInt(so.value, 10);
+          el.querySelector('#nc-ov').textContent = sh(offsetQty);
+          el.querySelector('#nc-res').innerHTML = calcEp();
+        });
+      }
+    }
+    draw();
+  }
+
+  /* ========================================================================
+     LAB 10 (NEW): 마감 직전 늦은 지정가 — Late LOO · LOC 가격 제한
+     ======================================================================== */
+  function renderLateLimitLab(el) {
+    var isClose = 1;   // 0: 개장 LOO (09:29), 1: 종가 LOC (15:56)
+    var isSell = 0;    // 0: 매수, 1: 매도
+    var ref2 = 10015;  // $99.90..$100.30 (cents)
+    var price = 10025; // $99.80..$100.50 (cents)
+    var rejectOpt = 0; // 0: 자동 가격 조정(Sliding), 1: 거절(Reject)
+
+    function calcResult() {
+      var ref1 = 10010; // $100.10
+      var l1 = isClose ? '15:50 1차 기준가' : '전일 공식 종가';
+      var l2 = isClose ? '15:55 2차 기준가' : '09:28 기준가';
+      var cap = isSell ? Math.min(ref1, ref2) : Math.max(ref1, ref2);
+      var excess = isSell ? price < cap : price > cap;
+      var accepted = (excess && rejectOpt === 1) ? null : (excess ? cap : price);
+
+      return guideBox(
+        '개장 2분 전(`09:28~`)이나 마감 5분 전(`15:55~`)에 너무 공격적인 가격으로 지정가 주문을 넣으면 시가·종가가 급격히 튈 수 있습니다. Nasdaq은 이런 **늦은 지정가(Late LOO·LOC)**가 기준 가격을 넘기면 **자동으로 기준가까지 눌러서(Sliding) 접수**하거나 거절합니다.',
+        '"신청 지정가"를 기준가 밖으로 밀어 본 뒤, "제한 초과 시 처리"를 **가격 자동 조정**과 **주문 거절**로 바꿔 차이를 확인해 보세요.'
+      ) +
+        '<div class="split"><h3>' + (isClose ? '15:56 · 늦은 종가 지정가 (Late LOC)' : '09:29 · 늦은 개장 지정가 (Late LOO)') + '</h3><small>' + (isSell ? '매도 지정가' : '매수 지정가') + '</small></div>' +
+        '<div class="hint">' + l1 + ': <strong>' + money(ref1 / 100) + '</strong> &nbsp;·&nbsp; ' + l2 + ': <strong>' + money(ref2 / 100) + '</strong></div>' +
+        scaleLine(((cap - 9980) / 70) * 100, money(cap / 100) + (isSell ? ' 하한' : ' 상한'), '$99.80', '$100.50') +
+        '<div class="stage hit"><b>1단계 · 허용 한계선 계산</b>' + boldify(isSell ? '매도 주문이므로 두 기준가 중 **더 낮은 값(' + money(cap / 100) + ')**이 하한선이 됩니다.' : '매수 주문이므로 두 기준가 중 **더 높은 값(' + money(cap / 100) + ')**이 상한선이 됩니다.') + '</div>' +
+        '<div class="stage hit"><b>2단계 · 내 신청 가격과 비교</b>' + boldify('신청가 `' + money(price / 100) + '` ' + (excess ? (isSell ? '< ' : '> ') : (isSell ? '≥ ' : '≤ ')) + '`' + money(cap / 100) + '` → ' + (excess ? '**허용 한계를 벗어났습니다!**' : '허용 범위 안쪽입니다.')) + '</div>' +
+        '<div class="stage hit"><b>3단계 · 거래소 최종 접수 처리</b>' + boldify(accepted === null
+          ? '주문자가 "가격을 바꾸지 말라"고 설정했으므로 **주문이 거절(Reject)**됩니다.'
+          : (excess
+            ? '거래소가 가격을 **`' + money(accepted / 100) + '`**로 자동 조정(Sliding)해 경매 장부에 접수합니다.'
+            : '신청가 `' + money(accepted / 100) + '` 그대로 경매 장부에 접수합니다.')) + '</div>' +
+        '<div class="stats">' +
+          '<div><small>내가 낸 신청가</small><strong>' + money(price / 100) + '</strong></div>' +
+          '<div><small>' + (isSell ? '매도 허용 하한' : '매수 허용 상한') + '</small><strong>' + money(cap / 100) + '</strong></div>' +
+          '<div><small>최종 접수 가격</small><strong>' + (accepted === null ? '거절됨' : money(accepted / 100)) + '</strong></div>' +
+        '</div>' +
+        '<div class="note">' + (accepted === null
+          ? '주문이 거절되어 경매에 참여하지 못합니다.'
+          : '접수되었다고 무조건 체결되는 것은 아니며, 최종 ' + (isClose ? '종가' : '시가') + '가 <strong>' + money(accepted / 100) + (isSell ? ' 이상' : ' 이하') + '</strong>로 결정되어야 체결됩니다.') +
+        '</div>' +
+        termStrip([
+          ['LOO / LOC', '시가(Open)·종가(Close) 단일가 경매에만 참여하는 지정가 주문'],
+          ['Late Price Sliding', '마감 직전 과격한 가격 주문을 기준가 한도로 자동 눌러 주는 보호장치']
+        ]);
+    }
+
+    function draw() {
+      el.innerHTML =
+        '<div class="labbox">' +
+          '<div class="controls">' +
+            '<div class="eyebrow">LAB 10 · 마감 직전 늦은 지정가</div>' +
+            '<h2>늦은 LOO · LOC 가격 제한</h2>' +
+            '<p class="lab-sub">개장·마감 직전에 들어온 지정가 주문이 시세를 흔들지 못하도록 가격을 자동 조정하는 원리를 실험합니다.</p>' +
+            '<section><b>경매 종류</b><div class="options">' +
+              '<button type="button" aria-pressed="' + (isClose === 0) + '" data-ll-c="0">개장 (09:29 LOO)</button>' +
+              '<button type="button" aria-pressed="' + (isClose === 1) + '" data-ll-c="1">종가 (15:56 LOC)</button>' +
+            '</div></section>' +
+            '<section><b>주문 방향</b><div class="options">' +
+              '<button type="button" aria-pressed="' + (isSell === 0) + '" data-ll-s="0">매수</button>' +
+              '<button type="button" aria-pressed="' + (isSell === 1) + '" data-ll-s="1">매도</button>' +
+            '</div></section>' +
+            '<label><b><span>두 번째 기준가</span><output id="ll-rv">' + money(ref2 / 100) + '</output></b>' +
+              '<input type="range" id="ll-r" min="9990" max="10030" step="5" value="' + ref2 + '">' +
+              '<span class="ctrl-help">첫 번째 기준가는 $100.10으로 고정되어 있습니다.</span>' +
+            '</label>' +
+            '<label><b><span>내가 신청한 지정가</span><output id="ll-pv">' + money(price / 100) + '</output></b>' +
+              '<input type="range" id="ll-p" min="9980" max="10050" step="5" value="' + price + '">' +
+            '</label>' +
+            '<section><b>제한을 넘을 때 처리</b><div class="options">' +
+              '<button type="button" aria-pressed="' + (rejectOpt === 0) + '" data-ll-a="0">자동 가격 조정</button>' +
+              '<button type="button" aria-pressed="' + (rejectOpt === 1) + '" data-ll-a="1">주문 거절</button>' +
+            '</div></section>' +
+            '<div class="lab-ctrl-actions"><button type="button" class="btn small" id="ll-reset">초기화</button></div>' +
+          '</div>' +
+          '<div class="result" id="ll-res">' + calcResult() + '</div>' +
+        '</div>';
+
+      el.querySelectorAll('[data-ll-c]').forEach(function (b) { b.addEventListener('click', function () { isClose = parseInt(b.getAttribute('data-ll-c'), 10); draw(); }); });
+      el.querySelectorAll('[data-ll-s]').forEach(function (b) { b.addEventListener('click', function () { isSell = parseInt(b.getAttribute('data-ll-s'), 10); draw(); }); });
+      el.querySelectorAll('[data-ll-a]').forEach(function (b) { b.addEventListener('click', function () { rejectOpt = parseInt(b.getAttribute('data-ll-a'), 10); draw(); }); });
+      el.querySelector('#ll-reset').addEventListener('click', function () { isClose = 1; isSell = 0; ref2 = 10015; price = 10025; rejectOpt = 0; draw(); });
+      el.querySelector('#ll-r').addEventListener('input', function (e) {
+        ref2 = parseInt(e.target.value, 10);
+        el.querySelector('#ll-rv').textContent = money(ref2 / 100);
+        el.querySelector('#ll-res').innerHTML = calcResult();
+      });
+      el.querySelector('#ll-p').addEventListener('input', function (e) {
+        price = parseInt(e.target.value, 10);
+        el.querySelector('#ll-pv').textContent = money(price / 100);
+        el.querySelector('#ll-res').innerHTML = calcResult();
+      });
+    }
+    draw();
+  }
+
+  /* ========================================================================
+     LAB 11: NYSE 재량 주문과 균등 배분 — D-Order · Parity(1/N) · 한·미 비교
+     ======================================================================== */
+  function renderNyseAuctionLab(el) {
+    var tab = 'dorder'; // 'dorder' | 'parity' | 'conc'
+    // D-Order controls
+    var priceCents = 10000; // $99.00..$101.00
+    var imbSide = 0;        // 0: 매도 초과, 1: 매수 초과
+    var imbQty = 60000;
+    var dMode = 0;          // 0: 스텔스 상쇄 모형(15:50~15:59:50), 1: 마감 직전 전량 반영(15:59:50~)
+    // Parity controls
+    var parQty = 480;
+    var brokerACap = 60;
+    var byTime = 0;         // 0: NYSE 균등 재배분(1/N), 1: 한국식 도착 순서(시간 우선)
+
+    function calcDorder() {
+      var p = priceCents;
+      var activeQty = p > 10050 ? 0 : (p <= 9950 || dMode === 1 ? 100000 : (imbSide === 1 ? 0 : Math.min(imbQty, 100000)));
+      var before = imbQty * (imbSide === 1 ? 1 : -1);
+      var after = before + activeQty;
+      var imbTxt = function (n) { return n === 0 ? '균형 (0주)' : (n > 0 ? '매수 초과 ' : '매도 초과 ') + sh(Math.abs(n)); };
+
+      var explain = '';
+      if (p > 10050) {
+        explain = '경매 후보가(' + money(p / 100) + ')가 재량 상한(`$100.50`)보다 비싸서 **0주(참여 포기)**로 처리됩니다.';
+      } else if (p <= 9950) {
+        explain = '후보가(' + money(p / 100) + ')가 기본 지정가(`$99.50`) 이하로 충분히 싸므로, 불균형과 상관없이 **100,000주 전량**이 매수에 참여합니다.';
+      } else if (dMode === 1) {
+        explain = '마감 10초 전(`15:59:50`)이 지나면 스텔스 모드가 풀리고 **$100.50 확정 지정가 100,000주 전량**이 공개 장부에 반영됩니다. 기존 매도 초과가 매수 초과로 뒤집힐 수도 있습니다.';
+      } else {
+        explain = imbSide === 0
+          ? '스텔스 재량 구간(`$99.50 < P ≤ $100.50`)에서는 시장에 티 내지 않고 **매도 초과(' + sh(imbQty) + ')를 딱 메울 만큼만(' + sh(activeQty) + ')** 조용히 동원합니다.'
+          : '이미 매수 초과 상태이므로 스텔스 구간에서는 매수 쪽에 기름을 붓지 않고 **0주(잠복 유지)**합니다.';
+      }
+
+      return guideBox(
+        'NYSE 객장 브로커만 쓸 수 있는 **D-Order(재량 주문)**는 "기본가(`$99.50`)까지는 무조건 사고, `$100.50`까지는 눈치 봐서 살게"라고 두 개의 가격을 거는 특수 주문입니다.',
+        '후보가 슬라이더를 `$99.40 → $100.00 → $100.60`으로 옮겨 보고, "스텔스 구간"과 "마감 10초 전 확정"의 차이를 비교해 보세요.'
+      ) +
+        '<div class="split"><h3>매수 D-Order 100,000주 (기본가 $99.50 / 상한 $100.50)</h3><small>' + (dMode === 0 ? '15:50~15:59:50 스텔스 구간' : '15:59:50~ 마감 확정 구간') + '</small></div>' +
+        scaleLine((p - 9900) / 2, money(p / 100), '$99.00', '$101.00') +
+        '<div class="hint">기본 지정가 <strong>$99.50</strong> 이하: 전량 참여 &nbsp;·&nbsp; 재량 구간 <strong>$99.50~$100.50</strong> &nbsp;·&nbsp; 상한 <strong>$100.50</strong> 초과: 0주</div>' +
+        barRows([['실제 매수 참여 수량', 100000, activeQty, '', sh(activeQty)]], 100000) +
+        '<div class="tablebox"><table><thead><tr><th>단계</th><th>수량 / 상태</th></tr></thead><tbody>' +
+          '<tr><td>D-Order 투입 전 시장 불균형</td><td>' + imbTxt(before) + '</td></tr>' +
+          '<tr class="win"><td>이번에 반영된 D-Order 매수</td><td>+' + sh(activeQty) + '</td></tr>' +
+          '<tr><td>반영 후 시장 불균형</td><td>' + imbTxt(after) + '</td></tr>' +
+        '</tbody></table></div>' +
+        '<div class="note">' + boldify(explain) + '</div>' +
+        termStrip([
+          ['D-Order', 'NYSE 객장 브로커가 기본 가격 + 재량 가격 한도를 함께 거는 종가·시가 특수 주문'],
+          ['OIB 스텔스 구간', '마감 10초 전까지 불균형을 메울 만큼만 조용히 반영되는 구간']
+        ]);
+    }
+
+    function calcParity() {
+      var names = ['전자 주문장 (Book)', '객장 브로커 A', '객장 브로커 B', '지정 마켓메이커 (DMM)'];
+      var caps = [600, brokerACap, 300, 450];
+      var left = parQty;
+      var values = [0, 0, 0, 0];
+      var rounds = [];
+
+      if (byTime === 1) {
+        caps.forEach(function (c, i) {
+          values[i] = Math.min(left, c);
+          left -= values[i];
+        });
+        rounds.push(values.slice());
+      } else {
+        while (left > 0) {
+          var pool = [];
+          caps.forEach(function (c, i) { if (c - values[i] > 0) pool.push(i); });
+          if (!pool.length) break;
+          var unit = Math.floor(left / pool.length);
+          var extra = left % pool.length;
+          var rd = [0, 0, 0, 0];
+          pool.forEach(function (idx, j) {
+            var add = Math.min(caps[idx] - values[idx], unit + (j < extra ? 1 : 0));
+            values[idx] += add;
+            left -= add;
+            rd[idx] = add;
+          });
+          rounds.push(rd);
+        }
+      }
+
+      var totalFilled = parQty - left;
+      return guideBox(
+        '같은 가격에 주문이 몰려 일부만 체결될 때, **한국(KRX)과 Nasdaq은 먼저 온 순서(시간 우선)**로 주지만, **NYSE는 전자 주문장 전체·객장 브로커 각사·DMM을 동등한 1개 단위로 묶어 1/N 균등 배분(Parity)**합니다.',
+        '"배분 방식"을 **NYSE 균등 재배분(1/N)**과 **도착 순서(시간 우선)**로 바꿔 보세요. 브로커 B와 DMM이 받는 수량이 극적으로 달라집니다!'
+      ) +
+        '<div class="split"><h3>같은 체결가에서 수량 나눠 갖기</h3><small>배분할 총 체결량 ' + sh(parQty) + '</small></div>' +
+        barRows(names.map(function (n, i) { return [n, caps[i], values[i], '주문 ' + sh(caps[i]), sh(values[i]) + ' / ' + sh(caps[i])]; }), 600) +
+        '<div class="tablebox"><table><thead><tr><th>참여 단위</th>' +
+          rounds.map(function (_, i) { return '<th>' + (byTime === 1 ? '순차 배분' : (i + 1) + '차 (1/N)') + '</th>'; }).join('') +
+          '<th>최종 체결</th></tr></thead><tbody>' +
+          names.map(function (n, i) {
+            return '<tr class="' + (values[i] === caps[i] ? 'win' : '') + '"><td>' + n + '</td>' +
+              rounds.map(function (rd) { return '<td>' + fmtNum(rd[i]) + '주</td>'; }).join('') +
+              '<td><strong>' + sh(values[i]) + '</strong></td></tr>';
+          }).join('') +
+        '</tbody></table></div>' +
+        '<div class="note">' + (byTime === 1
+          ? '<strong>도착 순서(시간 우선):</strong> 맨 먼저 도착한 전자 주문장(600주)이 <strong>' + sh(values[0]) + '</strong>를 먼저 싹 채운 뒤에야 다음 참여자로 넘어갑니다.'
+          : '<strong>NYSE 균등 재배분(Parity):</strong> 4개 단위에 1/4씩 먼저 공평하게 나누고, 주문량이 적은 브로커 A(' + sh(brokerACap) + ')가 다 차고 남는 수량은 나머지 3개 단위가 다시 1/3씩 나눠 가집니다. 그래서 기관들이 객장 브로커의 D-Order를 선호합니다!') +
+        '</div>' +
+        termStrip([
+          ['Parity (1/N 배분)', '시간 순서 대신 참여 단위별로 똑같이 나눠 갖는 NYSE 고유 배분 규칙'],
+          ['DMM', 'NYSE 객장에서 특정 종목의 유동성과 시가·종가 경매를 책임지는 지정 시장조성자']
+        ]);
+    }
+
+    function calcConc() {
+      return guideBox(
+        '한국은 시가·종가 동시호가(단일가) 시간 동안 모든 실시간 거래를 딱 멈추지만, 미국은 **경매 주문을 모으는 동안에도 16:00 정각까지 실시간 거래(접속체결)를 계속 돌립니다.**',
+        '아래 양국 비교 카드에서 왜 미국이 실시간 거래를 멈추지 않는지 핵심 이유를 확인해 보세요.'
+      ) +
+        '<div class="split"><h3>한·미 시가·종가 경매 동시성 대조</h3><small>접속체결 병행 vs 전면 중단</small></div>' +
+        '<div class="twocol">' +
+          '<div><b>🇺🇸 미국 (15:50~16:00 종가 경매)</b><p>• 상장 거래소가 종가 주문을 모으는 동안에도 <strong>16:00까지 실시간 거래 계속 진행</strong><br>• 다른 정규 거래소와 ATS도 전혀 멈추지 않음<br>• 단, MWCB·LULD·규제적 거래정지 시에만 전 시장 중단</p></div>' +
+          '<div><b>🇰🇷 한국 (15:20~15:30 동시호가)</b><p>• KRX 종가 동시호가 중 <strong>KRX 실시간 거래 전면 중단</strong><br>• 대체거래소 <strong>NXT(ATS) 거래도 동시 중단</strong><br>• CB(14:50 이후 1·2단계 미발동·양 시장 연동)/VI 2분 단일가 적용, 장후 16:00~20:00 KRX·NXT 애프터마켓(실시간) 전환</p></div>' +
+        '</div>' +
+        '<div class="note"><strong>왜 미국은 안 멈출까요?</strong> 15:50에 "종가에 매수가 10만 주 몰렸다"고 공개되면, 시장조성자가 실시간 거래에서 주식을 미리 사 두고 종가 경매에 팔아 줄 수 있어 종가 가격 왜곡을 부드럽게 줄여 줍니다.</div>';
+    }
+
+    function draw() {
+      var leftCtrls = '';
+      if (tab === 'dorder') {
+        leftCtrls =
+          '<label><b><span>경매 후보 가격</span><output id="ny-pv">' + money(priceCents / 100) + '</output></b>' +
+            '<input type="range" id="ny-p" min="9900" max="10100" step="10" value="' + priceCents + '">' +
+            '<span class="ctrl-help">기본가 $99.50 / 재량 상한 $100.50 기준</span>' +
+          '</label>' +
+          '<section><b>기존 시장 불균형 방향</b><div class="options">' +
+            '<button type="button" aria-pressed="' + (imbSide === 0) + '" data-ny-i="0">매도 초과</button>' +
+            '<button type="button" aria-pressed="' + (imbSide === 1) + '" data-ny-i="1">매수 초과</button>' +
+          '</div></section>' +
+          '<label><b><span>기존 불균형 수량</span><output id="ny-iv">' + sh(imbQty) + '</output></b>' +
+            '<input type="range" id="ny-iq" min="10000" max="150000" step="10000" value="' + imbQty + '">' +
+          '</label>' +
+          '<section><b>시점 / 반영 모형</b><div class="options">' +
+            '<button type="button" aria-pressed="' + (dMode === 0) + '" data-ny-m="0">스텔스 상쇄</button>' +
+            '<button type="button" aria-pressed="' + (dMode === 1) + '" data-ny-m="1">마감 전량 확정</button>' +
+          '</div></section>';
+      } else if (tab === 'parity') {
+        leftCtrls =
+          '<section><b>체결량 배분 방식</b><div class="options">' +
+            '<button type="button" aria-pressed="' + (byTime === 0) + '" data-ny-bt="0">NYSE 균등(1/N)</button>' +
+            '<button type="button" aria-pressed="' + (byTime === 1) + '" data-ny-bt="1">한국식 도착순서</button>' +
+          '</div></section>' +
+          '<label><b><span>배분할 총 체결 수량</span><output id="par-qv">' + sh(parQty) + '</output></b>' +
+            '<input type="range" id="par-q" min="120" max="1200" step="120" value="' + parQty + '">' +
+          '</label>' +
+          '<label><b><span>객장 브로커 A 주문량</span><output id="par-cv">' + sh(brokerACap) + '</output></b>' +
+            '<input type="range" id="par-c" min="30" max="300" step="30" value="' + brokerACap + '">' +
+            '<span class="ctrl-help">브로커 A가 다 채우고 남는 몫이 다른 단위로 재분배됩니다.</span>' +
+          '</label>';
+      } else {
+        leftCtrls = '<div class="hint">한국(KRX·NXT)과 미국(Nasdaq·NYSE)의 단일가 경매 철학 차이를 한눈에 대조합니다.</div>';
+      }
+
+      el.innerHTML =
+        '<div class="labbox">' +
+          '<div class="controls">' +
+            '<div class="eyebrow">LAB 11 · NYSE 하이브리드 경매</div>' +
+            '<h2>D-Order · 균등 배분 · 한·미 비교</h2>' +
+            '<p class="lab-sub">NYSE 고유의 재량 주문(D-Order)과 1/N 균등 배분(Parity)이 시간 우선 방식과 어떻게 다른지 체험합니다.</p>' +
+            '<section><b>도구 선택</b><div class="options" style="flex-direction:column;gap:6px">' +
+              '<button type="button" aria-pressed="' + (tab === 'dorder') + '" data-ny-t="dorder">① D-Order 재량 가격 범위</button>' +
+              '<button type="button" aria-pressed="' + (tab === 'parity') + '" data-ny-t="parity">② 체결량 배분 (NYSE 1/N vs 시간 우선)</button>' +
+              '<button type="button" aria-pressed="' + (tab === 'conc') + '" data-ny-t="conc">③ 한·미 경매 동시성 비교</button>' +
+            '</div></section>' +
+            leftCtrls +
+            '<div class="lab-ctrl-actions"><button type="button" class="btn small" id="ny-reset">초기화</button></div>' +
+          '</div>' +
+          '<div class="result" id="ny-res">' + (tab === 'dorder' ? calcDorder() : tab === 'parity' ? calcParity() : calcConc()) + '</div>' +
+        '</div>';
+
+      el.querySelectorAll('[data-ny-t]').forEach(function (b) { b.addEventListener('click', function () { tab = b.getAttribute('data-ny-t'); draw(); }); });
+      el.querySelectorAll('[data-ny-i]').forEach(function (b) { b.addEventListener('click', function () { imbSide = parseInt(b.getAttribute('data-ny-i'), 10); draw(); }); });
+      el.querySelectorAll('[data-ny-m]').forEach(function (b) { b.addEventListener('click', function () { dMode = parseInt(b.getAttribute('data-ny-m'), 10); draw(); }); });
+      el.querySelectorAll('[data-ny-bt]').forEach(function (b) { b.addEventListener('click', function () { byTime = parseInt(b.getAttribute('data-ny-bt'), 10); draw(); }); });
+      el.querySelector('#ny-reset').addEventListener('click', function () {
+        priceCents = 10000; imbSide = 0; imbQty = 60000; dMode = 0; parQty = 480; brokerACap = 60; byTime = 0; draw();
+      });
+
+      var pSl = el.querySelector('#ny-p');
+      if (pSl) pSl.addEventListener('input', function () { priceCents = parseInt(pSl.value, 10); el.querySelector('#ny-pv').textContent = money(priceCents / 100); el.querySelector('#ny-res').innerHTML = calcDorder(); });
+      var iqSl = el.querySelector('#ny-iq');
+      if (iqSl) iqSl.addEventListener('input', function () { imbQty = parseInt(iqSl.value, 10); el.querySelector('#ny-iv').textContent = sh(imbQty); el.querySelector('#ny-res').innerHTML = calcDorder(); });
+      var pqSl = el.querySelector('#par-q');
+      if (pqSl) pqSl.addEventListener('input', function () { parQty = parseInt(pqSl.value, 10); el.querySelector('#par-qv').textContent = sh(parQty); el.querySelector('#ny-res').innerHTML = calcParity(); });
+      var pcSl = el.querySelector('#par-c');
+      if (pcSl) pcSl.addEventListener('input', function () { brokerACap = parseInt(pcSl.value, 10); el.querySelector('#par-cv').textContent = sh(brokerACap); el.querySelector('#ny-res').innerHTML = calcParity(); });
+    }
+    draw();
+  }
+
+  /* ========================================================================
+     LAB 12 (CAPSTONE · 2026.12.23 개정): 장 마감 직전 거래정지와 종가
+     LULD · MWCB(CB) × Closing Auction 충돌 + 주문 표시 기간(Display Only) + 적격 매도
      ======================================================================== */
   function renderCloseHaltLab(el) {
-    var venue = 'compare';   // 'nasdaq' | 'nyse' | 'compare'
+    var venue = 'compare';   // 'compare' | 'nasdaq' | 'nyse'
     var evt = 'luld';        // 'luld' | 'halt' | 'mwcb12' | 'mwcb3'
     var trig = '15:57';      // '15:24' | '15:30' | '15:48' | '15:52' | '15:57'
     var cond = 'normal';     // 'normal' | 'collar' | 'shortage'
+    var displayOpen = true;  // For 규제 Halt Hybrid Closing Cross (주문 표시 기간 개시 여부)
+    var sellMatch = 400;     // 예시 적격 매도 수량 (적격 매수 600주 대비)
 
-    var timeMins = { '15:24': 15 * 60 + 24, '15:30': 15 * 60 + 30, '15:48': 15 * 60 + 48, '15:52': 15 * 60 + 52, '15:57': 15 * 60 + 57 };
+    var timeMins = { '15:24': 924, '15:30': 930, '15:48': 948, '15:52': 952, '15:57': 957 };
 
     function evaluate() {
       var m = timeMins[trig];
-      var isAfter1525 = m >= 15 * 60 + 25;
-      var isAfter1550 = m >= 15 * 60 + 50;
-      var isAfter1555 = m >= 15 * 60 + 55;
+      var isAfter1525 = m >= 925;
+      var isAfter1550 = m >= 950;
+      var isAfter1555 = m >= 955;
 
-      // MWCB Level 3
       if (evt === 'mwcb3') {
         return {
-          nasdaqTrack: '당일 잔여 거래 전면 중단',
-          nyseTrack: '당일 잔여 거래 전면 중단',
-          execTime: '종가 경매 미실시 (당일 종료)',
-          collarRule: 'S&P 500 −20% 도달 즉시 정규장 종료',
-          lateLoc: '접수 및 종가 경매 없음',
+          nasdaqTrack: '당일 거래 전면 종료',
+          nyseTrack: '당일 거래 전면 종료',
+          execTime: '종가 경매 미실시 (조기 폐장)',
+          lateLoc: '종가 경매 없음',
           extendGhost: false,
           reopenSkipped: true,
+          showBars: false,
           stages: [
-            { hit: true, title: 'MWCB Level 3 (−20%) 발동 (' + trig + ' ET)', body: '정규장(`09:30~16:00`) 중 시각과 무관하게 발동되며 당일 잔여 거래시간 전체 동안 전 시장 거래가 중단됩니다.' },
-            { hit: false, title: 'Closing Cross / Closing Auction', body: '당일 재개 및 정규 종가 경매 없이 시장이 종료됩니다.' }
+            { hit: true, title: '1단계 · 전 시장 서킷브레이커 3단계(−20%) 발동 (' + trig + ')', body: 'S&P 500 지수가 전일 대비 **20% 이상 급락**하면 시각과 무관하게 즉시 당일 장이 종료됩니다.' },
+            { hit: false, title: '2단계 · 종가 경매 없음', body: '장 마감 경매나 당일 거래 재개 없이 모든 시장이 문을 닫습니다.' }
           ],
           alertType: 'notice',
-          summary: 'MWCB Level 3(−20%)는 15:25 이후에도 발동 가능하며, 발동 즉시 당일 모든 거래가 종료됩니다.'
+          summary: 'MWCB 3단계(−20%)는 15:25 이후에도 발동할 수 있으며, 발동 즉시 당일 모든 거래가 종료됩니다.'
         };
       }
 
-      // MWCB Level 1 / 2
       if (evt === 'mwcb12') {
         if (isAfter1525) {
           return {
-            nasdaqTrack: 'MWCB 1·2 미발동 (정상 연속매매)',
-            nyseTrack: 'MWCB 1·2 미발동 (정상 연속매매)',
+            nasdaqTrack: '서킷브레이커 미발동 (정상 매매)',
+            nyseTrack: '서킷브레이커 미발동 (정상 매매)',
             execTime: '16:00:00 정상 종가 경매',
-            collarRule: '15:25 이후 MWCB 1·2단계 미발동 → 개별 LULD 및 종가 경매로 관리',
-            lateLoc: '평소 Closing 규칙 그대로 적용',
+            lateLoc: '평소 종가 규칙 그대로 적용',
             extendGhost: false,
             reopenSkipped: false,
+            showBars: false,
             stages: [
-              { hit: true, title: '15:25 이후 MWCB Level 1·2 미발동 원칙', body: '선택 시각(`' + trig + '`)은 `15:25` 이후이므로 S&P 500이 −7% 또는 −13% 하락해도 MWCB 1·2단계는 발동하지 않습니다(Level 3 −20%만 발동 가능).' },
-              { hit: true, title: '이유: 종가 경매 및 마감 델타 헤징 마비 방지', body: '장 마감 직전 15분 전 시장 정지 시 패시브 ETF·파생상품 마감 헤징이 연쇄 마비될 위험이 크므로 개별 종목 LULD와 종가 경매에 가격 발견을 맡깁니다.' }
+              { hit: true, title: '1단계 · 15:25 이후에는 MWCB 1·2단계가 걸리지 않습니다', body: '선택하신 `' + trig + '`은 `15:25` 이후이므로 S&P 500이 −7%나 −13% 빠져도 전 시장 서킷브레이커(1·2단계)는 발동하지 않습니다.' },
+              { hit: true, title: '2단계 · 왜 15:25 이후엔 안 걸까요?', body: '마감 직전 15분 동안 전 시장이 멈추면 종가 경매와 ETF·파생 헤징이 한꺼번에 마비되기 때문입니다. 대신 개별 종목 LULD와 종가 경매가 가격을 관리합니다.' }
             ],
             alertType: 'note',
-            summary: '15:25 이후에는 MWCB 1·2단계가 발동되지 않으며 정상 Closing Cross / Closing Auction으로 진행됩니다.'
+            summary: '15:25 이후에는 MWCB 1·2단계가 발동되지 않으며 정상 16:00 종가 경매로 진행됩니다.'
           };
         }
-        // 15:24 MWCB Level 1/2
         return {
-          nasdaqTrack: 'MWCB Halt Cross (Rule 4121)',
-          nyseTrack: 'MWCB Reopening → (15:50 미재개 시) 16:00 Closing',
+          nasdaqTrack: 'MWCB 재개 경매 (Rule 4121)',
+          nyseTrack: '재개 경매 → (15:50 미재개 시) 16:00 종가',
           execTime: cond === 'normal' ? '15:39 재개 → 16:00 정상 종가' : '15:39 → 15:44 → 15:49 (5분 연장)',
-          collarRule: 'Nasdaq Rule 4121: 불균형 쪽 Collar 5%($3 이하 $0.15)씩 확대 / NYSE: 15:50 이후 Reopening 중단',
-          lateLoc: '15:39 재개 시 정상 Closing 진행 / 15:50 초과 연장 시 특이 Case 주의',
+          lateLoc: '15:39 재개 시 정상 / 15:50 초과 시 별도 확인',
           extendGhost: false,
           reopenSkipped: false,
+          showBars: false,
           stages: [
-            { hit: true, title: '15:24 MWCB Level 1/2 발동 → 15분 전 시장 정지', body: '전 시장 접속체결 중단. `15:39:00`에 주상장거래소에서 첫 재개 판단을 수행합니다.' },
-            { hit: cond !== 'normal', title: 'Nasdaq Rule 4121: 5분 단위 연장 & Collar 5% 확대', body: '재개 시 불균형이 있으면 Display Only Period를 **5분 단위 연장**하며 불균형 쪽 Collar를 기준가의 **5%(주가 `$3` 이하 `$0.15`)**씩 넓힙니다.' },
-            { hit: cond !== 'normal', title: '특이 Case: MWCB 재개가 15:50 이후까지 지속된다면?', body: '**Nasdaq**: MWCB 정지 종목은 **Hybrid Closing Cross(Rule 4754(b)(7)) 적용 대상이 아니며**, `Rule 4121`에도 `15:50` 기한이 명시되어 있지 않습니다(발생 가능성은 희박하나 규정 미명시 특이 케이스). **NYSE**: `15:50` 이후에는 Reopening Auction을 실시하지 않고 정지 유지 상태로 `16:00` Closing Auction을 진행합니다.' }
+            { hit: true, title: '1단계 · 15:24 서킷브레이커 발동 → 15분 전 시장 중단', body: '모든 거래가 15분간 멈추고 `15:39:00`에 주상장 거래소에서 첫 거래 재개 여부를 판단합니다.' },
+            { hit: cond !== 'normal', title: '2단계 · 불균형이 남으면 5분씩 연장 (Nasdaq Rule 4121)', body: '재개 시 수급이 안 맞으면 주문 표시 기간(Display Only Period)을 **5분씩 연장**하며 안전 울타리(Collar)를 불균형 쪽으로 **5%($3 이하 $0.15)**씩 넓힙니다.' },
+            { hit: cond !== 'normal', title: '3단계 · 특이 사례: 15:50 넘어서까지 계속 연장된다면?', body: '**Nasdaq**: MWCB 정지 종목은 **Hybrid Closing Cross 대상이 아니며**, `Rule 4121`에도 `15:50` 마감선이 명시돼 있지 않아(규정 미명시 특이 사례) 거래소 별도 공지를 확인해야 합니다. **NYSE**: `15:50` 이후에는 재개 경매를 멈추고 정지 상태로 `16:00` 종가 경매에 들어갑니다.' }
           ],
           alertType: 'notice',
-          summary: '15:24 MWCB 발동 시 15:39 재개 판단 후 불균형이 지속되면 Rule 4121로 5분 연장됩니다. Nasdaq에서 MWCB는 Hybrid Closing Cross 대상이 아니라는 점이 LULD·일반 Halt와의 결정적 차이입니다.'
+          summary: '15:24 MWCB 발동 후 15:39 재개가 계속 미뤄질 때, Nasdaq에서는 Hybrid Closing Cross를 그대로 대입할 수 없다는 점이 핵심 차이입니다.'
         };
       }
 
-      // LULD or General Regulatory Halt BEFORE 15:50 (15:24 / 15:30 -> normal reopen before 15:50)
       if (trig === '15:24' || trig === '15:30') {
         var reopenStr = trig === '15:24' ? '15:29' : '15:35';
         return {
-          nasdaqTrack: evt === 'luld' ? '장중 LULD Halt Cross (' + reopenStr + ' 재개)' : '장중 일반 Trading Halt Cross',
-          nyseTrack: '장중 Reopening Auction (' + reopenStr + ' 재개)',
+          nasdaqTrack: evt === 'luld' ? '장중 LULD 재개 경매 (' + reopenStr + ')' : '장중 일반 재개 경매',
+          nyseTrack: '장중 재개 경매 (' + reopenStr + ')',
           execTime: reopenStr + ' 장중 재개 → 16:00 정상 종가',
-          collarRule: '재개 시 Collar 이탈 시 5분 단위 연장(Display Only Period), 15:50 이전 재개되면 정상 Closing',
-          lateLoc: '15:50 이전 거래 재개 완료 → 정상 Closing 규칙 적용',
+          lateLoc: '15:50 전 재개 완료 → 평소 종가 규칙 적용',
           extendGhost: false,
           reopenSkipped: false,
+          showBars: false,
           stages: [
-            { hit: true, title: trig + ' 정지 발동 → 5분 정지 후 ' + reopenStr + ' 재개 경매', body: '15:50 이전이므로 상장거래소가 독점적으로 Reopening Auction(Halt Cross)을 진행해 장중 연속매매로 복귀합니다.' },
-            { hit: true, title: '재개 후 LULD 신규 밴드 공표 → 정상 16:00 종가 경매', body: '공식 재개 체결가를 새 기준가로 LULD 밴드를 재설정하고, 15:50부터 평소와 동일하게 Closing Cross / Closing Auction이 진행됩니다.' }
+            { hit: true, title: '1단계 · ' + trig + ' 정지 → 5분 뒤 ' + reopenStr + ' 장중 재개', body: '마감 10분 전(`15:50`)보다 이른 시각이므로 상장 거래소가 장중 재개 경매(Reopening Auction)를 열어 실시간 매매로 복귀시킵니다.' },
+            { hit: true, title: '2단계 · 정상 16:00 종가 경매 진행', body: '장중 거래가 재개되었으므로 15:50부터 평소와 똑같이 정상 종가 경매를 진행합니다.' }
           ],
           alertType: 'note',
-          summary: trig + ' 발동 건은 15:50 이전에 장중 재개가 완료되므로 특수 종가 트랙을 타지 않고 정상 16:00 Closing으로 이어집니다.'
+          summary: trig + ' 발동 건은 15:50 이전에 장중 재개가 끝나므로 특수 종가 트랙을 타지 않습니다.'
         };
       }
 
-      // 15:48 (started before 15:50, still halted past 15:50) or 15:52 or 15:57
+      // 15:48 / 15:52 / 15:57 (Overlaps with 15:50~16:00 closing window)
       var isLuld = evt === 'luld';
+      var hybridBlocked = !isLuld && !displayOpen;
       var lateLocStatus = !isAfter1550
-        ? '15:50 이전 시작 → Late LOC 접수 불가 (Reject)'
+        ? '15:50 전 정지 시작 → 늦은 LOC 접수 불가 (거절)'
         : (!isAfter1555
-          ? '15:50~15:55 시작 → First Reference Price 존재 시 접수 (Nasdaq BBO 미참조)'
-          : '15:55 이후 시작 → First 또는 Second Reference Price 존재 시 접수 (Nasdaq BBO 미참조)');
+          ? '15:50~15:55 시작 → 1차 기준가 있으면 접수 (BBO 미참조)'
+          : '15:55 이후 시작 → 1차·2차 기준가 있으면 접수 (BBO 미참조)');
 
-      var nasdaqPriceNote = '';
-      if (cond === 'normal') {
-        nasdaqPriceNote = isLuld
-          ? '최근 Auction Collar 또는 정지 시점 LULD 밴드 + 임계치(**Benchmark Price 범위**) 안에서 균형가 체결.'
-          : '마지막 공표 Auction Collar ± `max($1, 최초 Ref × 비율)`(`$1` 이하는 `$0.50`)의 **Threshold Price 범위** 안에서 체결.';
-      } else if (cond === 'collar') {
-        nasdaqPriceNote = isLuld
-          ? 'Benchmark 범위 이탈 & 불균형 존재 → **Benchmark 경계 가격**으로 체결 (불균형 없으면 가장 가까운 공표 밴드 가격). **연장하지 않음!**'
-          : 'Threshold 범위 이탈 & 불균형 존재 → **상/하한 Threshold Price**로 체결 (불균형 없으면 Auction Reference Price). **연장하지 않음!**';
-      } else {
-        nasdaqPriceNote = '체결 가능 수량 부족 → **Cross 미실행, Nasdaq 마지막 체결가**를 공식 종가로 확정.';
-      }
+      var nasdaqPriceNote = hybridBlocked
+        ? '주문 표시 기간(Display Only Period)이 아직 **개시되지 않아** Hybrid Closing Cross 요건을 충족하지 못하므로 **정지 상태가 계속 유지**됩니다.'
+        : (cond === 'normal'
+          ? (isLuld
+            ? '정지 시점 LULD 밴드 + 임계치(**Benchmark 가격 범위**) 안에서 단일가 체결합니다.'
+            : '마지막 공표 Collar ± `max($1, 최초 기준가 × 비율)`(`$1` 이하는 `$0.50`)인 **Threshold 가격 범위** 안에서 체결합니다.')
+          : (cond === 'collar'
+            ? (isLuld
+              ? '허용 범위를 벗어나고 불균형이 있으면 **Benchmark 경계 가격**으로 확정합니다(불균형 없으면 가장 가까운 공표 밴드가). **16:00을 넘겨 연장하지 않습니다!**'
+              : '허용 범위를 벗어나고 불균형이 있으면 **Threshold 상·하한가**로 확정합니다(불균형 없으면 기준가). **연장하지 않습니다!**')
+            : '체결할 수 있는 상대 물량이 부족하면 크로스를 건너뛰고 **Nasdaq 마지막 체결가**를 공식 종가로 확정합니다.'));
 
       var nysePriceNote = cond === 'shortage'
-        ? 'Direct Close 요건 미충족 또는 DMM 판단 시 **DMM Manual Close**로 전환되어 수십 초~1~2분 지연 체결 가능(단, LULD 만료 시각 16:02 때문이 아닌 DMM Manual Close 절차!).'
-        : '평상시 Closing Collar 대신 **Reopening Auction에서 가장 최근에 넓혀진 Auction Collar** 적용 후 `16:00` Closing Auction 체결.';
+        ? '자동 종가(Direct Close) 조건이 안 맞으면 **DMM 수동 마감(Manual Close)**으로 전환되어 수십 초~1~2분 지연될 수 있습니다(LULD 만료 16:02 때문이 아닌 DMM 수동 절차!).'
+        : '평소 Closing Collar 대신 **재개 경매에서 가장 최근에 넓혀 놓은 Collar**를 적용해 `16:00` 종가 경매를 체결합니다.';
 
       return {
-        nasdaqTrack: isLuld ? 'LULD Closing Cross (Rule 4754(b)(6))' : 'Hybrid Closing Cross (Rule 4754(b)(7))',
-        nyseTrack: 'Reopening 생략 → 정지 유지 16:00 Closing',
-        execTime: venue === 'nasdaq'
-          ? '16:00:00 정각 (연장 없음!)'
-          : (venue === 'nyse'
-            ? (cond === 'shortage' ? '16:00 (DMM Manual Close 지연 가능)' : '16:00 (만료 16:02 연장 없음!)')
-            : '양사 모두 16:00 실행 (LULD 만료 연장 없음)'),
-        collarRule: isLuld
-          ? 'Nasdaq: Benchmark Price 범위 / NYSE: 최근 넓혀진 Reopening Collar'
-          : 'Nasdaq: Threshold Price (±max($1, Ref×비율)) / NYSE: 최근 넓혀진 Reopening Collar',
+        nasdaqTrack: isLuld ? 'LULD Closing Cross (Rule 4754(b)(6))' : (hybridBlocked ? '정지 계속 (표시 기간 미개시)' : 'Hybrid Closing Cross (Rule 4754(b)(7))'),
+        nyseTrack: '장중 재개 생략 → 16:00 종가 경매 직행',
+        execTime: hybridBlocked && venue === 'nasdaq'
+          ? '경매 체결 없음 (정지 유지)'
+          : (venue === 'nasdaq'
+            ? '16:00:00 정각 (연장 없음!)'
+            : (venue === 'nyse'
+              ? (cond === 'shortage' ? '16:00 (DMM 수동 지연 가능)' : '16:00 (16:02 연장 없음!)')
+              : '양사 모두 16:00 실행 (16:02 연장 없음)')),
         lateLoc: lateLocStatus,
         extendGhost: trig === '15:57',
         reopenSkipped: true,
+        showBars: !hybridBlocked,
         stages: [
           {
             hit: true,
-            title: '1단계: 장중 Reopening Auction 생략 (15:50~16:00 정지 유지)',
+            title: '1단계 · 장중 재개 경매 생략 (15:50~16:00 정지 유지)',
             body: (trig === '15:48'
-              ? '`15:48`에 정지가 시작되어 `15:50`까지 재개되지 못한 상태입니다.'
-              : '`' + trig + '`에 정지가 발동되었습니다' + (trig === '15:57' ? '(원래 5분 만료 시각은 `16:02`이나 **16:02까지 연장하지 않음!**)' : '') + '.') +
-              ' 장중 연속매매 재개 없이 **정지 상태 그대로 `16:00` 종가 경매**로 진입합니다.'
+              ? '`15:48`에 멈춘 뒤 `15:50`까지 풀리지 못한 상태입니다.'
+              : '`' + trig + '`에 거래가 멈췄습니다' + (trig === '15:57' ? '(원래 5분 만료는 `16:02`이지만 **16:02까지 종가 경매를 미루지 않습니다!**)' : '') + '.') +
+              ' 장중 거래를 다시 열지 않고 정지 상태 그대로 `16:00` 종가 경매 절차로 넘어갑니다.'
           },
           {
             hit: venue !== 'nyse',
-            title: '2단계 [Nasdaq XNAS]: ' + (isLuld ? 'LULD Closing Cross (Rule 4754(b)(6))' : 'Hybrid Closing Cross (Rule 4754(b)(7))'),
-            body: nasdaqPriceNote + ' 체결 우선순위는 **`가격 → 표시(Display) → 시간`** 순. **Late LOC**: ' + lateLocStatus + ' (주문자 옵션별 Sliding 또는 거부).'
+            title: '2단계 [Nasdaq] · ' + (isLuld ? 'LULD Closing Cross' : (hybridBlocked ? 'Hybrid 요건 미충족 (표시 기간 미개시)' : 'Hybrid Closing Cross')),
+            body: nasdaqPriceNote + (hybridBlocked ? '' : ' 우선순위는 **`가격 → 표시 → 시간`** 순이며, **늦은 LOC**: ' + lateLocStatus + '.')
           },
           {
             hit: venue !== 'nasdaq',
-            title: '3단계 [NYSE XNYS]: Reopening 호가 취소 & 평소 Closing 규칙 유지',
-            body: '**Reopening Auction용 호가는 전면 취소**되며, **MOC / LOC / Closing D-Order의 입력·취소는 평소 Closing Auction 규칙을 그대로 따릅니다.** ' + nysePriceNote
+            title: '3단계 [NYSE] · 재개 호가 취소 & 평소 종가 주문 규칙 유지',
+            body: '**재개 경매용으로 들어온 호가는 전면 취소**되고, **MOC / LOC / Closing D-Order의 입력·취소는 평소 종가 경매 규칙 그대로** 따릅니다. ' + nysePriceNote
           }
         ],
-        alertType: trig === '15:57' ? 'notice' : 'note',
-        summary: trig === '15:57'
-          ? '[기존 오류 교정 핵심] 15:57에 LULD Pause가 걸려도 16:02까지 종가 경매를 연장하지 않습니다! Nasdaq은 16:00 정각 LULD Closing Cross로, NYSE도 만료시각 연장 없이 16:00 Closing Auction으로(DMM Manual Close 지연만 별도 예외) 종가를 결정합니다.'
-          : '15:50~16:00 정지 종목은 장중 Reopening 없이 정지 상태로 16:00 종가 경매 특수 절차를 따릅니다.'
+        alertType: trig === '15:57' || hybridBlocked ? 'notice' : 'note',
+        summary: hybridBlocked
+          ? '일반 규제적 거래정지(Halt)가 Nasdaq Hybrid Closing Cross로 넘어가려면 주문 표시 기간(Display Only Period) 개시 등 자격 요건이 필요합니다. 왼쪽에서 "개시됨"으로 바꿔 비교해 보세요.'
+          : (trig === '15:57'
+            ? '[2026.12.23 오류 교정 핵심] 15:57에 LULD 정지가 걸려도 16:02까지 종가 경매를 연장하지 않습니다! Nasdaq은 16:00 정각 LULD Closing Cross로, NYSE도 만료 연장 없이 16:00 종가 경매(DMM 수동 지연만 예외)로 종가를 결정합니다.'
+            : '15:50~16:00 정지 종목은 장중 재개 없이 정지 상태에서 16:00 종가 경매 특수 절차로 공식 종가를 확정합니다.')
       };
     }
 
     function drawTimelineSvg(res) {
-      // Scale: 15:20 (920) -> 16:05 (965), total 45 mins across x=32..648
-      var minStart = 920;
-      var minSpan = 45;
+      var minStart = 920, minSpan = 45;
       var xOf = function (mins) { return 32 + ((mins - minStart) / minSpan) * 616; };
       var m = timeMins[trig];
-      var tx = xOf(m);
-      var x1525 = xOf(925);
-      var x1550 = xOf(950);
-      var x1555 = xOf(955);
-      var x1600 = xOf(960);
-      var x1602 = xOf(962);
-
+      var tx = xOf(m), x1525 = xOf(925), x1550 = xOf(950), x1600 = xOf(960), x1602 = xOf(962);
       var haltEnd = evt === 'mwcb3' ? xOf(965) : (evt === 'mwcb12' && m < 925 ? xOf(m + 15) : (m >= 948 ? x1600 : xOf(m + 5)));
       var svg = '';
 
-      // Background zones
       svg += '<rect x="32" y="24" width="' + (x1525 - 32).toFixed(1) + '" height="84" fill="var(--tint)" opacity="0.55" rx="4" />';
       svg += '<rect x="' + x1550.toFixed(1) + '" y="24" width="' + (x1600 - x1550).toFixed(1) + '" height="84" fill="var(--warn-bg)" opacity="0.92" rx="4" />';
       svg += '<rect x="' + x1600.toFixed(1) + '" y="24" width="' + (648 - x1600).toFixed(1) + '" height="84" fill="var(--soft)" opacity="0.7" rx="4" />';
 
-      // Key vertical rules
       [
         [920, '15:20', 0, false],
         [925, '15:25 MWCB마감', 16, false],
@@ -3914,11 +5325,9 @@ window.USCM = window.USCM || {};
         svg += '<text x="' + (px + pt[2]).toFixed(1) + '" y="129" text-anchor="middle" fill="' + (strong ? 'var(--navy)' : 'var(--muted)') + '" font-size="' + (strong ? '10' : '9') + '" font-weight="' + (strong ? '700' : '500') + '">' + pt[1] + '</text>';
       });
 
-      // Zone labels (clean upper lane at y=36)
       svg += '<text x="' + ((32 + x1525) / 2).toFixed(1) + '" y="36" text-anchor="middle" fill="var(--blue)" font-size="9" font-weight="700">MWCB 1·2</text>';
       svg += '<text x="' + ((x1550 + x1600) / 2).toFixed(1) + '" y="36" text-anchor="middle" fill="var(--warn-ink)" font-size="9.5" font-weight="700">15:50~16:00 특수 트랙 구간</text>';
 
-      // Event bar (lowered to y=60 so narrow-bar label at y=53 has clear separation below y=36)
       if (!(evt === 'mwcb12' && m >= 925)) {
         var bw = Math.max(8, haltEnd - tx);
         svg += '<rect x="' + tx.toFixed(1) + '" y="60" width="' + bw.toFixed(1) + '" height="24" rx="6" fill="' + (evt === 'mwcb3' ? '#c92a2a' : 'var(--blue)') + '" />';
@@ -3933,20 +5342,17 @@ window.USCM = window.USCM || {};
         svg += '<text x="' + (tx + 10).toFixed(1) + '" y="76" fill="#098677" font-size="10" font-weight="700">MWCB 1·2 미발동 (정상 매매)</text>';
       }
 
-      // Ghost crossed-out extension if 15:57 LULD/Halt
       if (res.extendGhost) {
         svg += '<rect x="' + x1600.toFixed(1) + '" y="60" width="' + (x1602 - x1600 + 22).toFixed(1) + '" height="24" rx="5" fill="var(--danger-bg)" stroke="#dc2626" stroke-dasharray="3 2" />';
         svg += '<line x1="' + x1600.toFixed(1) + '" y1="60" x2="' + (x1602 + 22).toFixed(1) + '" y2="84" stroke="#dc2626" stroke-width="2" />';
         svg += '<text x="' + (x1602 + 12).toFixed(1) + '" y="100" text-anchor="middle" fill="var(--danger-ink)" font-size="9.5" font-weight="700">✗ 16:02 연장 안 함</text>';
       }
 
-      // Execution pin at 16:00 (unless mwcb3)
       if (evt !== 'mwcb3') {
         svg += '<circle cx="' + x1600.toFixed(1) + '" cy="72" r="7" fill="#098677" stroke="var(--surface)" stroke-width="2" />';
         svg += '<text x="' + x1600.toFixed(1) + '" y="16" text-anchor="middle" fill="#098677" font-size="10.5" font-weight="800">★ 16:00 종가 경매</text>';
       }
 
-      // Trigger pin
       svg += '<circle cx="' + tx.toFixed(1) + '" cy="72" r="5" fill="#cc5a12" stroke="var(--surface)" stroke-width="1.5" />';
       svg += '<text x="' + Math.min(tx, x1600 - 36).toFixed(1) + '" y="100" text-anchor="middle" fill="#cc5a12" font-size="9.5" font-weight="700">발동 ' + trig + '</text>';
 
@@ -3955,67 +5361,114 @@ window.USCM = window.USCM || {};
       '</div>';
     }
 
-    function draw() {
+    function calcResult() {
       var res = evaluate();
+      var matched = Math.min(600, sellMatch);
+      var matchBars = res.showBars
+        ? '<div style="margin:14px 0 6px"><div class="split"><strong>종가 경매 예시 매칭 (적격 매수 600주 vs 매도 ' + sh(sellMatch) + ')</strong><small>체결 ' + sh(matched) + '</small></div>' +
+          barRows([['적격 매수', 600, matched, '', sh(matched) + ' / 600주'], ['적격 매도', sellMatch, matched, '', sh(matched) + ' / ' + sh(sellMatch)]], 1000) + '</div>'
+        : '';
+
       var compareTable =
         '<div class="tablebox" style="margin-top:16px"><table><thead><tr><th>정지 사유 (15:50~16:00)</th><th>Nasdaq (XNAS)</th><th>NYSE (XNYS)</th></tr></thead><tbody>' +
-          '<tr class="' + (evt === 'luld' ? 'win' : '') + '"><td>LULD Trading Pause</td><td><strong>LULD Closing Cross</strong> (Rule 4754(b)(6)) · Benchmark 범위 · <strong>16:00 정각(연장 없음)</strong></td><td>15:50 이후 Reopening 중단 · Reopening 호가 취소 · <strong>16:00 Closing(만료 연장 없음)</strong> · 평소 MOC/LOC/D-Order 유지 · 최근 넓혀진 Collar · DMM Manual Close 지연만 가능</td></tr>' +
-          '<tr class="' + (evt === 'halt' ? 'win' : '') + '"><td>일반 규제적 Trading Halt</td><td><strong>Hybrid Closing Cross</strong> (Rule 4754(b)(7)) · Threshold 범위(±max($1, Ref×비율)) · <strong>16:00 정각(연장 없음)</strong></td><td>동일: 15:50 이후 Reopening 중단 → 정지 유지 상태로 16:00 Closing Auction 진행</td></tr>' +
-          '<tr class="' + (evt === 'mwcb12' ? 'win' : '') + '"><td>MWCB Level 1·2 (15:25 이전 발동)</td><td>15:39 재개 판단 → <strong>Rule 4121</strong> 5분 연장(Collar 5% 확대). <strong>Hybrid Closing 대상 제외</strong>, 15:50 초과 시 규정 미명시</td><td>15:25 이전 발동·15분 정지 → 15:50까지 미재개 시 Reopening 중단 후 16:00 Closing Auction 진행</td></tr>' +
+          '<tr class="' + (evt === 'luld' ? 'win' : '') + '"><td>LULD 급변동 정지</td><td><strong>LULD Closing Cross</strong> (Rule 4754(b)(6)) · Benchmark 범위 · <strong>16:00 정각(연장 없음)</strong></td><td>15:50 이후 재개 중단 · 재개 호가 취소 · <strong>16:00 종가(16:02 연장 없음)</strong> · 평소 MOC/LOC/D-Order 유지 · 최근 넓혀진 Collar · DMM 수동 지연만 가능</td></tr>' +
+          '<tr class="' + (evt === 'halt' ? 'win' : '') + '"><td>일반 규제 정지 (Halt)</td><td><strong>Hybrid Closing Cross</strong> (Rule 4754(b)(7), 표시 기간 개시 필요) · Threshold 범위 · <strong>16:00 정각</strong></td><td>동일: 15:50 이후 재개 중단 → 정지 유지 상태로 <strong>16:00 종가 경매</strong> 진행</td></tr>' +
+          '<tr class="' + (evt === 'mwcb12' ? 'win' : '') + '"><td>MWCB 1·2단계</td><td>15:25 이후 미발동. 15:24 발동 → 15:39 재개·5분 연장(Rule 4121). <strong>Hybrid 대상 제외</strong></td><td>15:25 이후 미발동. 15:50까지 미재개 시 정지 유지 상태로 16:00 종가 경매</td></tr>' +
+          '<tr class="' + (evt === 'mwcb3' ? 'win' : '') + '"><td>MWCB 3단계 (−20%)</td><td>시각 무관 당일 장 즉시 종료 (종가 경매 없음)</td><td>시각 무관 당일 장 즉시 종료 (종가 경매 없음)</td></tr>' +
         '</tbody></table></div>';
+
+      return guideBox(
+        '장 마감 10분 전(`15:50~16:00`)에 주가가 급변해 거래가 멈추면, 장중 거래를 다시 열지 않고 **정지 상태에서 16:00 종가 경매로 종가를 확정**합니다. 특히 `15:57`에 5분 정지가 걸려도 `16:02`까지 미루지 않습니다.',
+        '"정지 사유"를 **LULD → 규제 Halt → MWCB 1·2**로 바꿔 보고, 발동 시각을 **15:24 / 15:52 / 15:57**로 옮기며 타임라인 변화를 살펴보세요.'
+      ) +
+        '<div class="split"><h3>' + esc(evt === 'luld' ? 'LULD 개별 종목 정지' : evt === 'halt' ? '일반 규제 정지 (Halt)' : evt === 'mwcb12' ? '전 시장 서킷브레이커 1·2단계' : '전 시장 서킷브레이커 3단계') + ' (' + trig + ' ET)</h3><small>' + (venue === 'compare' ? 'Nasdaq vs NYSE' : venue === 'nasdaq' ? 'Nasdaq' : 'NYSE') + '</small></div>' +
+        drawTimelineSvg(res) +
+        '<div class="stats">' +
+          '<div><small>적용 경매 방식</small><strong>' + esc(venue === 'nyse' ? res.nyseTrack : res.nasdaqTrack) + '</strong></div>' +
+          '<div><small>종가 확정 시각</small><strong>' + esc(res.execTime) + '</strong></div>' +
+          '<div><small>늦은 LOC / 호가 규칙</small><strong style="font-size:13px;line-height:1.35">' + esc(res.lateLoc) + '</strong></div>' +
+        '</div>' +
+        matchBars +
+        res.stages.map(function (st) {
+          return '<div class="stage ' + (st.hit ? 'hit' : '') + '"><b>' + esc(st.title) + '</b>' + boldify(st.body) + '</div>';
+        }).join('') +
+        '<div class="' + res.alertType + '">' + boldify(res.summary) + '</div>' +
+        (venue === 'compare' ? compareTable : '') +
+        termStrip([
+          ['LULD Closing Cross', '15:50~16:00 LULD 정지 종목을 16:00 정각에 처리하는 Nasdaq 특수 경매'],
+          ['Hybrid Closing Cross', '일반 규제 정지(MWCB 제외) 종목의 Nasdaq 특수 종가 경매 (표시 기간 개시 필요)'],
+          ['DMM Manual Close', 'NYSE 지정 마켓메이커가 16:00 직후 수동으로 종가를 확정하는 절차']
+        ]);
+    }
+
+    function draw() {
+      var showHybridCtrl = evt === 'halt' && timeMins[trig] >= 948;
+      var showMatchSlider = (evt === 'luld' || (evt === 'halt' && displayOpen)) && timeMins[trig] >= 948;
 
       el.innerHTML =
         '<div class="labbox">' +
           '<div class="controls">' +
-            '<div class="eyebrow">LAB 08 · 2026.12.23 개정 핵심</div>' +
-            '<h2>LULD · MWCB × Closing Auction</h2>' +
-            '<section><b>거래소 선택</b><div class="options">' +
+            '<div class="eyebrow">LAB 12 · 2026.12.23 개정 핵심</div>' +
+            '<h2>마감 직전 거래정지와 종가</h2>' +
+            '<p class="lab-sub">15:50~16:00 사이 거래가 멈췄을 때 Nasdaq과 NYSE가 16:00 종가를 확정하는 특수 절차를 비교합니다.</p>' +
+            '<section><b>거래소 보기</b><div class="options">' +
               '<button type="button" aria-pressed="' + (venue === 'compare') + '" data-ch-v="compare">양사 비교</button>' +
               '<button type="button" aria-pressed="' + (venue === 'nasdaq') + '" data-ch-v="nasdaq">Nasdaq</button>' +
               '<button type="button" aria-pressed="' + (venue === 'nyse') + '" data-ch-v="nyse">NYSE</button>' +
             '</div></section>' +
-            '<section><b>정지 사유 (Event)</b><div class="options" style="flex-wrap:wrap">' +
-              '<button type="button" aria-pressed="' + (evt === 'luld') + '" data-ch-e="luld">LULD Pause</button>' +
+            '<section><b>거래정지 사유</b><div class="options">' +
+              '<button type="button" aria-pressed="' + (evt === 'luld') + '" data-ch-e="luld">LULD 정지</button>' +
               '<button type="button" aria-pressed="' + (evt === 'halt') + '" data-ch-e="halt">규제 Halt</button>' +
               '<button type="button" aria-pressed="' + (evt === 'mwcb12') + '" data-ch-e="mwcb12">MWCB 1·2</button>' +
               '<button type="button" aria-pressed="' + (evt === 'mwcb3') + '" data-ch-e="mwcb3">MWCB 3</button>' +
             '</div></section>' +
-            '<section><b>발동 시각 (ET)</b><div class="options" style="flex-wrap:wrap">' +
+            '<section><b>정지 발동 시각 (미 동부시간)</b><div class="options">' +
               ['15:24', '15:30', '15:48', '15:52', '15:57'].map(function (t) {
                 return '<button type="button" aria-pressed="' + (trig === t) + '" data-ch-t="' + t + '">' + t + '</button>';
               }).join('') +
             '</div></section>' +
-            '<section><b>체결·수급 조건</b><div class="options" style="flex-wrap:wrap">' +
+            (showHybridCtrl
+              ? '<section><b>Nasdaq 주문 표시 기간 (Display Only)</b><div class="options">' +
+                  '<button type="button" aria-pressed="' + (!displayOpen) + '" data-ch-d="0">미개시</button>' +
+                  '<button type="button" aria-pressed="' + displayOpen + '" data-ch-d="1">개시됨</button>' +
+                '</div><span class="ctrl-help">개시되어야 Hybrid Closing Cross 자격이 생깁니다.</span></section>'
+              : '') +
+            '<section><b>가격·수급 상황</b><div class="options">' +
               '<button type="button" aria-pressed="' + (cond === 'normal') + '" data-ch-c="normal">범위 내 수렴</button>' +
-              '<button type="button" aria-pressed="' + (cond === 'collar') + '" data-ch-c="collar">Collar 이탈</button>' +
-              '<button type="button" aria-pressed="' + (cond === 'shortage') + '" data-ch-c="shortage">수량부족/DMM</button>' +
+              '<button type="button" aria-pressed="' + (cond === 'collar') + '" data-ch-c="collar">범위 이탈</button>' +
+              '<button type="button" aria-pressed="' + (cond === 'shortage') + '" data-ch-c="shortage">물량부족/DMM</button>' +
             '</div></section>' +
-            '<div class="notice" style="margin-top:6px"><b>2026.12.23 오류 교정 요약</b><p>기존 "15:57 LULD → 16:02 연장 / NYSE MOC·LOC 제한 일부 해제" 서술은 오류였습니다. 실제 양 거래소는 <strong>만료 시각(16:02)까지 종가 경매를 연장하지 않습니다.</strong></p></div>' +
+            (showMatchSlider
+              ? '<label><b><span>예시 적격 매도 수량</span><output id="ch-sv">' + sh(sellMatch) + '</output></b>' +
+                  '<input type="range" id="ch-s" min="0" max="1000" step="100" value="' + sellMatch + '">' +
+                  '<span class="ctrl-help">적격 매수 600주와 비교해 종가 경매 예시 체결량을 봅니다.</span>' +
+                '</label>'
+              : '') +
+            '<div class="lab-ctrl-actions"><button type="button" class="btn small" id="ch-reset">초기화</button></div>' +
           '</div>' +
-          '<div class="result">' +
-            '<div class="split"><h3>' + esc(evt === 'luld' ? 'LULD Trading Pause' : evt === 'halt' ? '일반 규제적 Halt' : evt === 'mwcb12' ? 'MWCB Level 1·2' : 'MWCB Level 3') + ' (' + trig + ' ET 발동)</h3><small>' + (venue === 'compare' ? 'Nasdaq(XNAS) vs NYSE(XNYS)' : venue === 'nasdaq' ? 'Nasdaq(XNAS)' : 'NYSE(XNYS)') + '</small></div>' +
-            drawTimelineSvg(res) +
-            '<div class="stats">' +
-              '<div><small>적용 트랙</small><strong>' + esc(venue === 'nyse' ? res.nyseTrack : res.nasdaqTrack) + '</strong></div>' +
-              '<div><small>종가 체결 시각</small><strong>' + esc(res.execTime) + '</strong></div>' +
-              '<div><small>Late LOC / 호가 규칙</small><strong style="font-size:13.5px;line-height:1.35">' + esc(res.lateLoc) + '</strong></div>' +
-            '</div>' +
-            res.stages.map(function (st) {
-              return '<div class="stage ' + (st.hit ? 'hit' : '') + '"><b>' + esc(st.title) + '</b>' + boldify(st.body) + '</div>';
-            }).join('') +
-            '<div class="' + res.alertType + '">' + boldify(res.summary) + '</div>' +
-            (venue === 'compare' ? compareTable : '') +
-          '</div>' +
+          '<div class="result" id="ch-res">' + calcResult() + '</div>' +
         '</div>';
 
       el.querySelectorAll('[data-ch-v]').forEach(function (b) { b.addEventListener('click', function () { venue = b.getAttribute('data-ch-v'); draw(); }); });
       el.querySelectorAll('[data-ch-e]').forEach(function (b) { b.addEventListener('click', function () { evt = b.getAttribute('data-ch-e'); draw(); }); });
       el.querySelectorAll('[data-ch-t]').forEach(function (b) { b.addEventListener('click', function () { trig = b.getAttribute('data-ch-t'); draw(); }); });
       el.querySelectorAll('[data-ch-c]').forEach(function (b) { b.addEventListener('click', function () { cond = b.getAttribute('data-ch-c'); draw(); }); });
+      el.querySelectorAll('[data-ch-d]').forEach(function (b) { b.addEventListener('click', function () { displayOpen = b.getAttribute('data-ch-d') === '1'; draw(); }); });
+      el.querySelector('#ch-reset').addEventListener('click', function () {
+        venue = 'compare'; evt = 'luld'; trig = '15:57'; cond = 'normal'; displayOpen = true; sellMatch = 400; draw();
+      });
 
-      // On narrow mobile screens, keep the 15:50~16:02 action region scrolled into view
+      var sl = el.querySelector('#ch-s');
+      if (sl) {
+        sl.addEventListener('input', function () {
+          sellMatch = parseInt(sl.value, 10);
+          el.querySelector('#ch-sv').textContent = sh(sellMatch);
+          el.querySelector('#ch-res').innerHTML = calcResult();
+        });
+      }
+
       var svgWrap = el.querySelector('.chart-svg-wrap');
-      if (svgWrap && svgWrap.scrollWidth > svgWrap.clientWidth && timeMins[trig] >= 15 * 60 + 48) {
+      if (svgWrap && svgWrap.scrollWidth > svgWrap.clientWidth && timeMins[trig] >= 948) {
         svgWrap.scrollLeft = svgWrap.scrollWidth - svgWrap.clientWidth;
       }
     }
@@ -4023,767 +5476,21 @@ window.USCM = window.USCM || {};
   }
 
   /* ========================================================================
-     LAB 1: Price Display Sliding (Nasdaq Price to Comply)
+     Strict Pedagogical Progression: LAB 01 (Basics) -> LAB 12 (Capstone)
      ======================================================================== */
-  function renderSlidingLab(el) {
-    var step = 1;
-    var states = {
-      1: {
-        badge: 'STEP 1 · 초기 슬라이딩',
-        nbo: '$100.00 (타 거래소 NYSE)',
-        working: '$100.00',
-        display: '$99.99',
-        sip: 'NBB $99.99 × NBO $100.00',
-        cls: 'notice',
-        msg: '전국 NBO가 `$100.00`일 때 자사(Nasdaq)에 **Post-Only 매수 `$100.00`** 주문이 유입되었습니다. 그대로 `$100.00`으로 공개하면 Locked Market(Rule 610(e)) 위반이므로 **실제 매칭가(Working)는 `$100.00`으로 유지**하고 **외부 공개가(Display)만 `$99.99`로 1틱 밀어(Slide-Down)** SIP에 전송합니다.'
-      },
-      2: {
-        badge: 'STEP 2-A · 자사 $100.00 매도 유입',
-        nbo: '$100.00 (타 거래소 NYSE)',
-        working: '$100.00 → 즉시 체결!',
-        display: '체결 후 소멸',
-        sip: '체결 테이프: $100.00 (Nasdaq)',
-        cls: 'note',
-        msg: '외부에는 `$99.99`로 보이지만 자사(Nasdaq) 내부 매칭 엔진은 Working Price를 **`$100.00`**으로 관리합니다. 자사에 **`$100.00` 매도 주문**이 들어오면 Slid 상태였던 Post-Only 매수 `$100.00` 주문과 **즉시 `$100.00`에 체결**됩니다.'
-      },
-      3: {
-        badge: 'STEP 2-B · 원상복구 (Unsliding)',
-        nbo: '$100.01 (상승 갱신)',
-        working: '$100.00',
-        display: '$100.00 (재게시)',
-        sip: 'NBB $100.00 × NBO $100.01',
-        cls: 'note',
-        msg: '타 거래소 NBO가 **`$100.01`**로 올라가 잠김(Lock) 위험이 해소되자, Nasdaq 엔진은 Slide-Down 처리했던 매수 주문의 외부 공개가를 **다시 `$100.00`으로 원상복구(Unsliding / Re-pricing)**해 SIP에 수정 전송합니다.'
-      }
-    };
-
-    function draw() {
-      var st = states[step];
-      el.innerHTML =
-        '<div class="labbox">' +
-          '<div class="controls">' +
-            '<div class="eyebrow">LAB 01 · RULE 610(e) &amp; 611</div>' +
-            '<h2>Price Display Sliding</h2>' +
-            '<section><b>시나리오 단계 선택</b><div class="options" style="flex-direction:column;gap:8px">' +
-              '<button type="button" aria-pressed="' + (step === 1) + '" data-sl-step="1">1. 초기 슬라이딩 ($100→$99.99)</button>' +
-              '<button type="button" aria-pressed="' + (step === 2) + '" data-sl-step="2">2-A. 자사 $100.00 매도 유입</button>' +
-              '<button type="button" aria-pressed="' + (step === 3) + '" data-sl-step="3">2-B. NBO $100.01 원상복구</button>' +
-            '</div></section>' +
-            '<div class="hint">NYSE <code>ALO Sliding</code>, Nasdaq <code>Price to Comply</code>, Cboe <code>Hide Not Slide</code>가 동일한 Working/Display 이원화 원리로 작동합니다.</div>' +
-          '</div>' +
-          '<div class="result">' +
-            '<div class="split"><h3>Nasdaq Price to Comply 상태</h3><small>' + esc(st.badge) + '</small></div>' +
-            '<div class="stats">' +
-              '<div><small>타 시장 NBO</small><strong>' + esc(st.nbo.split(' ')[0]) + '</strong><small>' + esc(st.nbo.slice(st.nbo.indexOf(' ') + 1)) + '</small></div>' +
-              '<div><small>내부 Working 가격</small><strong>' + esc(st.working) + '</strong><small>실제 매칭 우선순위</small></div>' +
-              '<div><small>SIP Display 가격</small><strong>' + esc(st.display) + '</strong><small>' + esc(st.sip) + '</small></div>' +
-            '</div>' +
-            '<div class="stage ' + (step === 1 ? 'hit' : '') + '"><b>Step 1 · 초기 슬라이딩</b>Post-Only 매수 $100.00 유입 시 SIP 표시가만 $99.99로 1틱 후퇴</div>' +
-            '<div class="stage ' + (step === 2 ? 'hit' : '') + '"><b>Step 2-A · 자사 매도 체결</b>자사 $100.00 매도 유입 시 내부 Working Price($100.00)로 즉시 체결</div>' +
-            '<div class="stage ' + (step === 3 ? 'hit' : '') + '"><b>Step 2-B · 원상복구</b>NBO가 $100.01로 상승하면 SIP 표시가를 $100.00으로 자동 복구</div>' +
-            '<div class="' + st.cls + '">' + boldify(st.msg) + '</div>' +
-          '</div>' +
-        '</div>';
-
-      el.querySelectorAll('[data-sl-step]').forEach(function (btn) {
-        btn.addEventListener('click', function () { step = Number(btn.getAttribute('data-sl-step')); draw(); });
-      });
-    }
-    draw();
-  }
-
-  /* ========================================================================
-     LAB 2: Retail Flow Toxicity Scoring & Spread Sharing Visualizer
-     ======================================================================== */
-  function renderRetailLab(el) {
-    var scenario = 'clean';
-    var execPrice = 50.025;
-
-    function calcMarkup() {
-      var isClean = scenario === 'clean';
-      var nbo = 50.04;
-      var mid = 50.02;
-      var pi = +(nbo - execPrice).toFixed(4);
-      var edge = +(execPrice - mid).toFixed(4);
-      var pfof = +(Math.min(Math.max(edge * 0.30, 0), edge)).toFixed(4);
-      var net = +(edge - pfof).toFixed(4);
-      var effSpread = +(2 * (execPrice - mid)).toFixed(4);
-      var total = 0.02;
-      var piPct = Math.max(0, Math.min(100, (pi / total) * 100));
-      var pfofPct = Math.max(0, Math.min(100, (pfof / total) * 100));
-      var netPct = Math.max(0, 100 - piPct - pfofPct);
-      var toxScore = isClean ? 18 : 89;
-
-      if (!isClean) {
-        return '<div class="split"><h3>독성 평가 결과: Toxic Flow → 외부화</h3><small>Toxicity Score 89 / 100</small></div>' +
-          '<div class="chart"><div class="barrow"><span>독성 점수</span><div class="track"><u style="width:89%;background:#bf4b52"></u></div><span>89 / 100</span></div></div>' +
-          '<div class="stage hit"><b>Wholesaler 조치: 주문 거부 또는 Lit 거래소 라우팅</b>5,000주 이상 대형 주문 + CME E-mini 선물 급등 동조 → 정보성/알고리즘 파편으로 판별해 역선택 손실 회피.</div>' +
-          '<div class="stage hit"><b>Lit 거래소 호가장의 독성 오염 딜레마</b>Clean Flow(35~38%)는 장외 내부화되고 Toxic Flow가 Lit 오더북으로 유입되면 Lit MM이 스프레드를 방어적으로 벌리고 호가 깊이를 축소합니다.</div>' +
-          '<div class="notice"><b>한국 제도 비교</b><p>한국은 Wholesaler 내부화와 PFOF가 불허되므로 모든 개인 주문이 KRX·NXT 공개 호가장에서 투명하게 단일 경합합니다.</p></div>';
-      }
-
-      return '<div class="split"><h3>Spread Sharing 분배 (NBBO $50.00 × $50.04)</h3><small>Toxicity Score ' + toxScore + ' / 100 · 안전</small></div>' +
-        '<div class="chart">' +
-          '<div class="barrow"><span>고객 절감(PI)</span><div class="track"><u style="width:' + piPct.toFixed(1) + '%;background:#098677"></u></div><span>$' + pi.toFixed(4) + '</span></div>' +
-          '<div class="barrow"><span>브로커 PFOF</span><div class="track"><u style="width:' + pfofPct.toFixed(1) + '%;background:#cc5a12"></u></div><span>$' + pfof.toFixed(4) + '</span></div>' +
-          '<div class="barrow"><span>도매상 순마진</span><div class="track"><u style="width:' + netPct.toFixed(1) + '%;background:#2459de"></u></div><span>$' + net.toFixed(4) + '</span></div>' +
-        '</div>' +
-        '<div class="stats">' +
-          '<div><small>고객 가격개선 (PI)</small><strong>$' + pi.toFixed(4) + '</strong><small>유효 스프레드 $' + effSpread.toFixed(4) + '</small></div>' +
-          '<div><small>브로커 PFOF</small><strong>$' + pfof.toFixed(4) + '</strong><small>Zero Commission 원천</small></div>' +
-          '<div><small>Wholesaler 순마진</small><strong>$' + net.toFixed(4) + '</strong><small>중간가 대비 엣지 $' + edge.toFixed(4) + '</small></div>' +
-        '</div>' +
-        '<div class="note"><strong>체결 후 3단계 처리:</strong> ① <strong>FINRA TRF</strong> 보고(법정 10초, 실제 1~2ms, Venue Code <code>D</code>) → ② <strong>SIP 배포</strong>: <code>$' + execPrice.toFixed(3) + ' (거래소: D)</code> → ③ 별도 경로로 <strong>NSCC</strong> 청산/결제(T+1).</div>';
-    }
-
-    function draw() {
-      var isClean = scenario === 'clean';
-      el.innerHTML =
-        '<div class="labbox">' +
-          '<div class="controls">' +
-            '<div class="eyebrow">LAB 02 · RETAIL FLOW</div>' +
-            '<h2>독성 평가 &amp; Spread Sharing</h2>' +
-            '<section><b>주문 성격 선택</b><div class="options">' +
-              '<button type="button" aria-pressed="' + isClean + '" data-rt-sc="clean">Clean (100주)</button>' +
-              '<button type="button" aria-pressed="' + (!isClean) + '" data-rt-sc="toxic">Toxic (5,000주+선물)</button>' +
-            '</div></section>' +
-            (isClean ?
-              '<label><b><span>체결 가격 (PDF 예시 $50.025)</span><output id="rt-val">$' + execPrice.toFixed(3) + '</output></b>' +
-              '<input type="range" id="rt-price-slider" min="50.020" max="50.039" step="0.001" value="' + execPrice.toFixed(3) + '">' +
-              '<div class="between"><small>$50.020 중간가</small><small>$50.039 NBO직전</small></div></label>' : '') +
-            '<div class="hint">NBBO 매수 $50.00 × 매도 $50.04 (스프레드 4센트, 이론 중간가 $50.02) 기준의 반쪽 스프레드($0.020) 분배 모형입니다.</div>' +
-          '</div>' +
-          '<div class="result" id="rt-res">' + calcMarkup() + '</div>' +
-        '</div>';
-
-      el.querySelectorAll('[data-rt-sc]').forEach(function (btn) {
-        btn.addEventListener('click', function () { scenario = btn.getAttribute('data-rt-sc'); draw(); });
-      });
-      var slider = el.querySelector('#rt-price-slider');
-      if (slider) {
-        slider.addEventListener('input', function () {
-          execPrice = parseFloat(slider.value);
-          var out = el.querySelector('#rt-val');
-          if (out) out.textContent = '$' + execPrice.toFixed(3);
-          var resEl = el.querySelector('#rt-res');
-          if (resEl) resEl.innerHTML = calcMarkup();
-        });
-      }
-    }
-    draw();
-  }
-
-  /* ========================================================================
-     LAB 3: SOR Waterfall + ISO Simultaneous Sweep (3,000주) + Maker Score
-     ======================================================================== */
-  function renderSorIsoLab(el) {
-    var tab = 'taker';
-    var takerMode = 'iso-ioc';
-    var qty = 3000;
-    var makerCase = 'same';
-
-    function calcTaker() {
-      var isNormal = takerMode === 'normal';
-      var isDisplay = takerMode === 'display-iso';
-      // Allocate qty across Nasdaq(500@100.01, 1000@100.02), NYSE(300@100.01, 2000@100.02), Cboe(200@100.01)
-      var rem = qty;
-      var n1 = Math.min(rem, 500); rem -= n1;
-      var y1 = isNormal ? 0 : Math.min(rem, 300); if (!isNormal) rem -= y1;
-      var c1 = isNormal ? 0 : Math.min(rem, 200); if (!isNormal) rem -= c1;
-      var n2 = isNormal ? 0 : Math.min(rem, 1000); if (!isNormal) rem -= n2;
-      var y2 = isNormal ? 0 : Math.min(rem, 2000); if (!isNormal) rem -= y2;
-      var filled = n1 + y1 + c1 + n2 + y2;
-      var left = qty - filled;
-      var cost = (n1 + y1 + c1) * 100.01 + (n2 + y2) * 100.02;
-      var avg = filled > 0 ? cost / filled : 0;
-
-      return '<div class="split"><h3>' + (isNormal ? '일반 주문 (Rule 611 병목)' : isDisplay ? 'Display ISO (Locked 우회 게시)' : 'ISO IOC 동시 격파 (Latency Pacing)') + '</h3><small>목표 매수 ' + fmtNum(qty) + '주 @ $100.02 한도</small></div>' +
-        '<div class="chart">' +
-          '<div class="barrow"><span>Nasdaq<small>1,500주 대기</small></span><div class="track"><i style="width:65%"></i><u style="width:' + (((n1 + n2) / 2300) * 100).toFixed(1) + '%"></u></div><span>' + fmtNum(n1 + n2) + '주 체결</span></div>' +
-          '<div class="barrow"><span>NYSE<small>2,300주 대기</small></span><div class="track"><i style="width:100%"></i><u style="width:' + (((y1 + y2) / 2300) * 100).toFixed(1) + '%"></u></div><span>' + fmtNum(y1 + y2) + '주 체결</span></div>' +
-          '<div class="barrow"><span>Cboe BZX<small>200주 대기</small></span><div class="track"><i style="width:9%"></i><u style="width:' + ((c1 / 2300) * 100).toFixed(1) + '%"></u></div><span>' + fmtNum(c1) + '주 체결</span></div>' +
-        '</div>' +
-        '<div class="stats">' +
-          '<div><small>즉시 체결 수량</small><strong>' + fmtNum(filled) + '주</strong></div>' +
-          '<div><small>미체결 / 대기</small><strong>' + fmtNum(left) + '주</strong></div>' +
-          '<div><small>평균 체결가</small><strong>' + (filled ? '$' + avg.toFixed(4) : '—') + '</strong></div>' +
-        '</div>' +
-        '<div class="' + (isNormal ? 'notice' : 'note') + '">' +
-          (isNormal
-            ? '<b>일반 주문 병목:</b> Nasdaq에서 $100.01 500주 체결 후 남은 수량을 바로 $100.02에 체결하면 NYSE($100.01 300주)·Cboe($100.01 200주) <strong>Trade-through 위반</strong>이 됩니다. 라우팅/리프라이싱 대기 중 타 거래소 호가가 도망갈 위험이 큽니다.'
-            : isDisplay
-              ? '<b>Display ISO (ISO Day / Post-Only ISO):</b> 타 거래소 동일 가격대($100.01) 보호호가를 소진시키는 ISO를 쏘는 동시에 대상 거래소에 <strong>$100.02 지정가를 Rule 610(e) 잠김 규제 없이 최우선 큐로 즉시 게시</strong>합니다.'
-              : '<b>ISO IOC 동시 격파:</b> SOR이 데이터센터별 물리 지연을 계산(Latency Floor / Pacing)해 세 거래소에 동시 도달하도록 분할 발송합니다. Trade-through 책임은 발주 증권사 100% 귀속(FINRA CAT 마이크로초 대조 검증).') +
-        '</div>' +
-        '<div class="hint"><strong>Lit Sweep 비용 순위:</strong> 1순위 인버티드(Taker 리베이트 수취) → 2순위 플랫 피(IEX $0.0009) → 3순위 메이커-테이커(Take Fee ~$0.0030)</div>';
-    }
-
-    function calcMaker() {
-      var cases = {
-        same: {
-          note: '자방 NBBO와 동일 가격: **큐 포지션(대기 수량)**이 핵심입니다. 인버티드 거래소는 Maker 수수료 때문에 대기열이 얇고 Taker 유입 확률이 높아 Routing Score가 높게 산출됩니다.',
-          venues: [
-            { name: 'Nasdaq BX (Inverted)', queue: 20, fill: 88, adv: 18, fee: 22 },
-            { name: 'IEX (Flat-Fee)', queue: 45, fill: 68, adv: 10, fee: 12 },
-            { name: 'Nasdaq (Maker-Taker)', queue: 92, fill: 42, adv: 25, fee: -18 }
-          ]
-        },
-        better: {
-          note: '자방 NBBO보다 우선 가격(새 단독 NBBO 형성): **큐 포지션 고려 불필요**. 신규 호가 유입속도·수수료·기회비용으로 최적 거래소를 선택합니다.',
-          venues: [
-            { name: 'Nasdaq BX (Inverted)', queue: 0, fill: 94, adv: 20, fee: 22 },
-            { name: 'IEX (Flat-Fee)', queue: 0, fill: 78, adv: 8, fee: 10 },
-            { name: 'Nasdaq (Maker-Taker)', queue: 0, fill: 75, adv: 16, fee: -18 }
-          ]
-        },
-        worse: {
-          note: '자방 NBBO보다 열위 가격: 단기 체결 가능성이 낮으므로 **체결 시 리베이트를 가장 많이 주는 Maker-Taker 거래소**에 거치하는 전략을 주로 사용합니다.',
-          venues: [
-            { name: 'Nasdaq (Maker-Taker)', queue: 65, fill: 28, adv: 8, fee: -26 },
-            { name: 'IEX (Flat-Fee)', queue: 30, fill: 18, adv: 6, fee: 9 },
-            { name: 'Nasdaq BX (Inverted)', queue: 10, fill: 22, adv: 10, fee: 20 }
-          ]
-        }
-      };
-      var c = cases[makerCase];
-      var bestScore = Math.max.apply(null, c.venues.map(function (v) { return Math.round(v.fill - v.adv - v.fee); }));
-      return '<div class="split"><h3>Maker Routing Score 거래소 비교</h3><small>Score = 체결확률 − 역선택 − 비용</small></div>' +
-        '<div class="tablebox"><table><thead><tr><th>거래소 유형</th><th>대기열</th><th>체결확률</th><th>역선택</th><th>수수료/리베이트</th><th>Score</th></tr></thead><tbody>' +
-          c.venues.map(function (v) {
-            var sc = Math.round(v.fill - v.adv - v.fee);
-            return '<tr class="' + (sc === bestScore ? 'win' : '') + '"><td>' + esc(v.name) + '</td><td>' + (v.queue === 0 ? '단독 NBBO' : v.queue + '%') + '</td><td>+' + v.fill + '</td><td>−' + v.adv + '</td><td>' + (v.fee > 0 ? '비용 −' + v.fee : '리베이트 +' + Math.abs(v.fee)) + '</td><td>' + sc + (sc === bestScore ? ' ★' : '') + '</td></tr>';
-          }).join('') +
-        '</tbody></table></div>' +
-        '<div class="note">' + boldify(c.note) + '</div>';
-    }
-
-    function draw() {
-      el.innerHTML =
-        '<div class="labbox">' +
-          '<div class="controls">' +
-            '<div class="eyebrow">LAB 03 · SOR &amp; ISO</div>' +
-            '<h2>ISO 동시 격파 &amp; Maker Score</h2>' +
-            '<section><b>주문 유형</b><div class="options">' +
-              '<button type="button" aria-pressed="' + (tab === 'taker') + '" data-sor-tab="taker">Taker (ISO)</button>' +
-              '<button type="button" aria-pressed="' + (tab === 'maker') + '" data-sor-tab="maker">Maker Score</button>' +
-            '</div></section>' +
-            (tab === 'taker' ?
-              '<section><b>실행 방식</b><div class="options" style="flex-direction:column;gap:7px">' +
-                '<button type="button" aria-pressed="' + (takerMode === 'normal') + '" data-tk="normal">일반 주문 (Rule 611 병목)</button>' +
-                '<button type="button" aria-pressed="' + (takerMode === 'iso-ioc') + '" data-tk="iso-ioc">ISO IOC (동시 격파)</button>' +
-                '<button type="button" aria-pressed="' + (takerMode === 'display-iso') + '" data-tk="display-iso">Display ISO (Locked 우회)</button>' +
-              '</div></section>' +
-              '<label><b><span>매수 목표 수량</span><output id="iso-qv">' + fmtNum(qty) + '주</output></b>' +
-              '<input type="range" id="iso-qty" min="500" max="4000" step="100" value="' + qty + '">' +
-              '<div class="between"><small>500주</small><small>3,000주 (PDF 예시)</small><small>4,000주</small></div></label>'
-              :
-              '<section><b>제출 가격 위치</b><div class="options" style="flex-direction:column;gap:7px">' +
-                '<button type="button" aria-pressed="' + (makerCase === 'same') + '" data-mk="same">자방 NBBO와 동일 가격</button>' +
-                '<button type="button" aria-pressed="' + (makerCase === 'better') + '" data-mk="better">자방 NBBO보다 우선 가격</button>' +
-                '<button type="button" aria-pressed="' + (makerCase === 'worse') + '" data-mk="worse">자방 NBBO보다 열위 가격</button>' +
-              '</div></section>'
-            ) +
-          '</div>' +
-          '<div class="result" id="sor-res">' + (tab === 'taker' ? calcTaker() : calcMaker()) + '</div>' +
-        '</div>';
-
-      el.querySelectorAll('[data-sor-tab]').forEach(function (b) { b.addEventListener('click', function () { tab = b.getAttribute('data-sor-tab'); draw(); }); });
-      el.querySelectorAll('[data-tk]').forEach(function (b) { b.addEventListener('click', function () { takerMode = b.getAttribute('data-tk'); draw(); }); });
-      el.querySelectorAll('[data-mk]').forEach(function (b) { b.addEventListener('click', function () { makerCase = b.getAttribute('data-mk'); draw(); }); });
-      var qInp = el.querySelector('#iso-qty');
-      if (qInp) {
-        qInp.addEventListener('input', function () {
-          qty = parseInt(qInp.value, 10);
-          var qv = el.querySelector('#iso-qv');
-          if (qv) qv.textContent = fmtNum(qty) + '주';
-          var rEl = el.querySelector('#sor-res');
-          if (rEl) rEl.innerHTML = calcTaker();
-        });
-      }
-    }
-    draw();
-  }
-
-  /* ========================================================================
-     LAB 4: SIP vs. Direct Feed Latency Arbitrage & Defense
-     ======================================================================== */
-  function renderLatencyLab(el) {
-    var mode = 'attack';
-    var data = {
-      attack: {
-        title: '공격: SIP vs. Direct Feed 지연시간 차익거래',
-        sub: 'Carteret(Nasdaq) → Mahwah(NYSE) 마이크로웨이브',
-        lanes: [
-          { name: 'HFT FPGA', sub: 'Direct ITCH + 마이크로웨이브', time: '~수 μs', pct: 22, color: '#bf4b52' },
-          { name: '공적 SIP', sub: '17개 거래소 취합·배포', time: '수백 μs~ms', pct: 95, color: '#8a99ad' }
-        ],
-        cls: 'notice',
-        note: '<strong>결과:</strong> HFT가 SIP 시차로 NYSE(Mahwah)에 남아 있던 느린 참여자의 <strong>$100.00 매도 호가(Stale Quote)</strong>를 먼저 낚아채고 Nasdaq에 $101.00에 되팔아 무위험 차익을 확정합니다.'
-      },
-      iex: {
-        title: '방어 1: IEX 350μs Speed Bump + CQI',
-        sub: '38마일 광섬유 코일 인입구 물리 지연',
-        lanes: [
-          { name: 'IEX CQI 재조정', sub: 'Midpoint Peg 1틱 피신', time: '< 50μs', pct: 24, color: '#098677' },
-          { name: 'HFT 공격 주문', sub: '350μs 코일 통과 대기', time: '350μs', pct: 86, color: '#bf4b52' }
-        ],
-        cls: 'note',
-        note: '<strong>결과:</strong> HFT 주문이 350μs 코일을 통과해 도착했을 때 이미 기관 Midpoint Peg 주문이 안전한 가격으로 피신 완료되어 <strong>역선택 공격을 무력화</strong>합니다.'
-      },
-      ic: {
-        title: '방어 2: IntelligentCross 랜덤 주기 지연 매칭',
-        sub: '취소 즉시 처리 + AI 랜덤 배치 주기',
-        lanes: [
-          { name: 'MM 취소 호가', sub: '도달 즉시 매칭엔진 취소', time: '즉시 처리', pct: 28, color: '#098677' },
-          { name: 'HFT 공격 주문', sub: '다음 랜덤 주기까지 대기', time: '수 ms 랜덤', pct: 82, color: '#cc5a12' }
-        ],
-        cls: 'note',
-        note: '<strong>결과:</strong> 가격 급변 시 HFT 주문이 MM 취소보다 조금 먼저 도착해도 <strong>체결 실행 전 취소 호가가 먼저 처리</strong>되어 MM 역선택 손실을 차단합니다.'
-      }
-    };
-
-    function draw() {
-      var d = data[mode];
-      el.innerHTML =
-        '<div class="labbox">' +
-          '<div class="controls">' +
-            '<div class="eyebrow">LAB 04 · HFT &amp; SPEED BUMP</div>' +
-            '<h2>지연시간 차익 &amp; 방어</h2>' +
-            '<section><b>시나리오 선택</b><div class="options" style="flex-direction:column;gap:8px">' +
-              '<button type="button" aria-pressed="' + (mode === 'attack') + '" data-lt="attack">공격: Latency Arbitrage</button>' +
-              '<button type="button" aria-pressed="' + (mode === 'iex') + '" data-lt="iex">방어 1: IEX Speed Bump + CQI</button>' +
-              '<button type="button" aria-pressed="' + (mode === 'ic') + '" data-lt="ic">방어 2: IntelligentCross 랜덤 배치</button>' +
-            '</div></section>' +
-            '<div class="hint">시카고 CME 선물 ↔ 뉴저지 현물(1,200km) 간 마이크로웨이브 편도 지연은 약 4.0~4.1ms입니다.</div>' +
-          '</div>' +
-          '<div class="result">' +
-            '<div class="split"><h3>' + esc(d.title) + '</h3><small>' + esc(d.sub) + '</small></div>' +
-            '<div class="chart">' +
-              d.lanes.map(function (l) {
-                return '<div class="barrow"><span>' + esc(l.name) + '<small>' + esc(l.sub) + '</small></span><div class="track"><u style="width:' + l.pct + '%;background:' + l.color + '"></u></div><span>' + esc(l.time) + '</span></div>';
-              }).join('') +
-            '</div>' +
-            '<div class="' + d.cls + '">' + d.note + '</div>' +
-          '</div>' +
-        '</div>';
-
-      el.querySelectorAll('[data-lt]').forEach(function (b) {
-        b.addEventListener('click', function () { mode = b.getAttribute('data-lt'); draw(); });
-      });
-    }
-    draw();
-  }
-
-  /* ========================================================================
-     LAB 5: LULD Dynamic Band & 15s Limit State -> 5m Pause (2026.12.23 Corrected!)
-     ======================================================================== */
-  function renderLuldLab(el) {
-    var sc = 'recover';
-    var scenarios = {
-      recover: {
-        label: '15초 내 정상 복귀',
-        pts: '20,115 95,112 165,98 220,56 290,56 350,82 430,96 540,104 650,100',
-        badge: 'Trading Pause 미발동',
-        primary: '연속매매 정상 지속',
-        away: '연속매매 정상 지속',
-        cls: 'note',
-        note: 'NBB가 상한 밴드($105.00)에 도달해 <strong>Limit State</strong>에 진입했으나 <strong>15초 이내(9초 시점)</strong>에 반대 호가 유입으로 밴드 안쪽 복귀 → Pause 없이 정상 거래 지속.'
-      },
-      pause: {
-        label: '15초 지속 → 5분 Pause',
-        pts: '20,115 95,110 155,56 260,56 390,56 510,56 600,48 660,50',
-        badge: '5분 Trading Pause 발동',
-        primary: 'Reopening Auction (5분)',
-        away: '거래 전면 중단 (취소만 허용)',
-        cls: 'notice',
-        note: 'Limit State가 <strong>15초 연속 지속</strong>되어 주상장거래소가 전 시장에 <strong>5분간 Trading Pause</strong> 선언. 공식 재개 체결가($106.50) 확정 및 신규 LULD 밴드 SIP 공표 후 전 시장 재개.'
-      },
-      extend: {
-        label: 'Collar 이탈 → 5분 연장',
-        pts: '20,118 90,115 140,164 250,164 380,164 510,164 620,175 660,172',
-        badge: 'Display Only 5분 연장',
-        primary: 'Auction Collar 이탈 → 5분 연장',
-        away: '연장 기간 동안 계속 거래 중단',
-        cls: 'notice',
-        note: '5분 경과 시점의 잠정 재개 가격이 <strong>Auction Collar</strong>를 벗어나거나 불균형이 해소되지 않으면 상장거래소가 <strong>5분 단위로 Display Only Period를 연장하며 Collar를 확대</strong>합니다.'
-      },
-      close: {
-        label: '15:57 발동 → 16:00 종가 경매 [개정]',
-        pts: '20,112 100,108 180,56 310,56 460,56 590,56 650,52',
-        badge: '16:00 종가 경매 직행 (연장 없음)',
-        primary: '장중 재개 생략 → 16:00 Closing 진행',
-        away: '정지 유지 후 애프터마켓 전환',
-        cls: 'notice',
-        note: '<strong>[2026.12.23 개정 정정]</strong> 15:50~16:00 구간(예: 15:57)에 LULD Pause가 발동해도 <strong>16:02까지 연장하지 않습니다!</strong> 장중 재개 없이 정지 상태에서 <strong>16:00 주상장거래소 종가 경매</strong>(Nasdaq <code>Rule 4754(b)(6)</code> / NYSE 16:00 Closing)로 공식 종가를 결정합니다.'
-      }
-    };
-
-    function draw() {
-      var s = scenarios[sc];
-      el.innerHTML =
-        '<div class="labbox">' +
-          '<div class="controls">' +
-            '<div class="eyebrow">LAB 05 · LULD BAND</div>' +
-            '<h2>LULD 동적 밴드 &amp; Pause</h2>' +
-            '<section><b>시나리오 선택</b><div class="options" style="flex-direction:column;gap:8px">' +
-              Object.keys(scenarios).map(function (k) {
-                return '<button type="button" aria-pressed="' + (sc === k) + '" data-lu="' + k + '">' + esc(scenarios[k].label) + '</button>';
-              }).join('') +
-            '</div></section>' +
-            '<div class="hint">직전 5분 적격 체결 평균 기준가 <strong>$100.00</strong> · 상한 <strong>$105.00</strong> · 하한 <strong>$95.00</strong> (Tier 1 5% 예시).</div>' +
-          '</div>' +
-          '<div class="result">' +
-            '<div class="split"><h3>LULD 가격 경로 시뮬레이션</h3><small>' + esc(s.badge) + '</small></div>' +
-            '<div class="chart-svg-wrap" style="border:1px solid var(--line);border-radius:12px;padding:8px;background:var(--soft);margin-bottom:14px">' +
-              '<svg viewBox="0 0 680 198" role="img" aria-label="LULD 가격 밴드 시뮬레이션">' +
-                '<rect x="20" y="56" width="640" height="108" fill="var(--tint)" opacity="0.55" />' +
-                '<line x1="20" y1="56" x2="660" y2="56" stroke="#bf4b52" stroke-width="2" stroke-dasharray="6 4" />' +
-                '<text x="24" y="48" fill="#bf4b52" font-size="11" font-weight="700">Upper Band $105.00 (Limit-Up)</text>' +
-                '<line x1="20" y1="110" x2="660" y2="110" stroke="var(--muted)" stroke-width="1" stroke-dasharray="3 3" />' +
-                '<text x="24" y="105" fill="var(--muted)" font-size="10.5">Reference Price $100.00</text>' +
-                '<line x1="20" y1="164" x2="660" y2="164" stroke="#bf4b52" stroke-width="2" stroke-dasharray="6 4" />' +
-                '<text x="24" y="180" fill="#bf4b52" font-size="11" font-weight="700">Lower Band $95.00 (Limit-Down)</text>' +
-                '<polyline fill="none" stroke="var(--blue)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="' + s.pts + '" />' +
-              '</svg>' +
-            '</div>' +
-            '<div class="stats" style="grid-template-columns:repeat(2,minmax(0,1fr))">' +
-              '<div><small>주상장 거래소 (Primary)</small><strong style="font-size:15px">' + esc(s.primary) + '</strong></div>' +
-              '<div><small>비상장 정규거래소 &amp; ATS</small><strong style="font-size:15px">' + esc(s.away) + '</strong></div>' +
-            '</div>' +
-            '<div class="' + s.cls + '">' + s.note + '</div>' +
-          '</div>' +
-        '</div>';
-
-      el.querySelectorAll('[data-lu]').forEach(function (b) {
-        b.addEventListener('click', function () { sc = b.getAttribute('data-lu'); draw(); });
-      });
-    }
-    draw();
-  }
-
-  /* ========================================================================
-     LAB 6: Nasdaq Cross (EP 4-Step + IO, Late LOO/LOC Sliding, Cutoff Matrix)
-     ======================================================================== */
-  function renderNasdaqCrossLab(el) {
-    var tab = 'ep';
-    var epStep = 1;
-    var slideMode = 'close';
-    var slideSide = 'buy';
-    var slidePrice = 101.20;
-    var slideBid = 99.90;
-    var slideAsk = 100.10;
-    var slideRef = 100.00;
-    var timeIdx = 2;
-
-    var epRows = [
-      { p: '$100.10', cumBuy: 50000, cumSell: 145000, match: 50000, imb: 'S 95,000' },
-      { p: '$100.05', cumBuy: 70000, cumSell: 125000, match: 70000, imb: 'S 55,000' },
-      { p: '$100.00', cumBuy: 90000, cumSell: 110000, match: 90000, imb: 'S 20,000' },
-      { p: '$99.95', cumBuy: 105000, cumSell: 80000, match: 80000, imb: 'B 25,000' },
-      { p: '$99.90', cumBuy: 120000, cumSell: 55000, match: 55000, imb: 'B 65,000' }
-    ];
-
-    var timeSlots = [
-      { t: '04:00~', open: '사전 호가 접수 (NOII 미공개)', close: '사전 호가 접수 (NOII 미공개)', m: '허용', l: '허용', io: '허용' },
-      { t: '15:50', open: '09:25 NOII 송출 개시 (정정/취소 허용)', close: 'NOII 송출 + 정정/취소 Lock-in', m: '신규만', l: '신규만', io: '신규만' },
-      { t: '15:55', open: '09:28 MOO 차단 + Late LOO Sliding', close: 'MOC 차단 + Late LOC Sliding', m: '전면금지', l: 'Sliding 신규', io: '신규만' },
-      { t: '15:58', open: '09:29:30 LOO 차단 + OIO 반대만', close: 'LOC 차단 + CIO 반대방향만', m: '전면금지', l: '전면금지', io: '상쇄 방향만' },
-      { t: '16:00', open: '09:30 Opening Cross (NOOP)', close: '16:00 Closing Cross (NOCP)', m: '일괄 체결', l: '일괄 체결', io: '불균형 상쇄' }
-    ];
-
-    function draw() {
-      var leftCtrl = '';
-      var rightRes = '';
-
-      if (tab === 'ep') {
-        var epMsgs = {
-          1: '<strong>Step 1 (최대 체결 가능 수량):</strong> 후보 가격 중 <code>$100.00</code>이 체결 가능 수량 <strong>90,000주</strong>로 최대치입니다.',
-          2: '<strong>Step 2 (불균형 최소화):</strong> 체결 후 남는 불균형은 매도 우위(Sell Imbalance) <strong>20,000주</strong>입니다.',
-          3: '<strong>Step 3~4 (방향 / Benchmark 최단거리):</strong> 매수 우위는 높은 가격, 매도 우위는 낮은 가격 → 여전히 복수면 Benchmark(Opening: Prev Close / Closing: Last Sale) 최단 거리 → <strong>EP = $100.00</strong>.',
-          4: '<strong>Step 5 (IO 체결 — PDF p.83 예시):</strong> EP 결정에 미참여했던 매수 IO 중 지정가 <code>≥ $100.00</code>만 선별해 가격-시간순 정렬 → <strong>Sell Imbalance 20,000주 범위 내 체결</strong>(잔량 자동 취소).'
-        };
-        leftCtrl = '<section><b>결정 단계 선택</b><div class="options" style="flex-direction:column;gap:7px">' +
-          '<button type="button" aria-pressed="' + (epStep === 1) + '" data-ep="1">Step 1: 최대 체결 수량</button>' +
-          '<button type="button" aria-pressed="' + (epStep === 2) + '" data-ep="2">Step 2: 불균형 최소화</button>' +
-          '<button type="button" aria-pressed="' + (epStep === 3) + '" data-ep="3">Step 3~4: EP 확정</button>' +
-          '<button type="button" aria-pressed="' + (epStep === 4) + '" data-ep="4">Step 5: IO 20,000주 상쇄</button>' +
-        '</div></section>';
-        rightRes =
-          '<div class="split"><h3>EP 4단계 결정 &amp; IO 처리</h3><small>단조 누적 오더북 예시</small></div>' +
-          '<div class="tablebox"><table><thead><tr><th>후보가</th><th>누적 매수</th><th>누적 매도</th><th>체결 가능</th><th>불균형</th></tr></thead><tbody>' +
-            epRows.map(function (r) {
-              var hi = r.p === '$100.00';
-              return '<tr class="' + (hi ? 'win' : '') + '"><td>' + r.p + (hi && epStep >= 3 ? ' ★' : '') + '</td><td>' + fmtNum(r.cumBuy) + '</td><td>' + fmtNum(r.cumSell) + '</td><td>' + fmtNum(r.match) + '</td><td>' + r.imb + (hi && epStep === 4 ? ' → IO상쇄 0' : '') + '</td></tr>';
-            }).join('') +
-          '</tbody></table></div>' +
-          '<div class="note">' + epMsgs[epStep] + '</div>';
-      } else if (tab === 'slide') {
-        var cap = Math.max(slideAsk, slideRef);
-        var floor = Math.min(slideBid, slideRef);
-        var resultPrice = slideSide === 'buy' ? Math.min(slidePrice, cap) : Math.max(slidePrice, floor);
-        var wasSlid = Math.abs(resultPrice - slidePrice) > 0.0001;
-
-        leftCtrl =
-          '<section><b>세션 / 방향</b><div class="options">' +
-            '<button type="button" aria-pressed="' + (slideMode === 'open') + '" data-sm="open">Late LOO</button>' +
-            '<button type="button" aria-pressed="' + (slideMode === 'close') + '" data-sm="close">Late LOC</button>' +
-            '<button type="button" aria-pressed="' + (slideSide === 'buy') + '" data-ss="buy">매수</button>' +
-            '<button type="button" aria-pressed="' + (slideSide === 'sell') + '" data-ss="sell">매도</button>' +
-          '</div></section>' +
-          '<div class="input-grid">' +
-            '<div class="field-group"><label>주문 가격 ($)</label><input type="number" step="0.05" id="nc-ord" value="' + slidePrice.toFixed(2) + '"></div>' +
-            '<div class="field-group"><label>Best Bid ($)</label><input type="number" step="0.05" id="nc-bid" value="' + slideBid.toFixed(2) + '"></div>' +
-            '<div class="field-group"><label>Best Offer ($)</label><input type="number" step="0.05" id="nc-ask" value="' + slideAsk.toFixed(2) + '"></div>' +
-            '<div class="field-group"><label>' + (slideMode === 'open' ? 'Prev Close ($)' : 'Last Sale ($)') + '</label><input type="number" step="0.05" id="nc-ref" value="' + slideRef.toFixed(2) + '"></div>' +
-          '</div>';
-        rightRes =
-          '<div class="split"><h3>Late LOO / LOC Price Sliding 결과</h3><small>' + (wasSlid ? '강제 재조정 적용' : '원 가격 유지') + '</small></div>' +
-          '<div class="stats">' +
-            '<div><small>' + (slideSide === 'buy' ? '상한 Max[BO,Ref]' : '하한 Min[BB,Ref]') + '</small><strong>$' + (slideSide === 'buy' ? cap : floor).toFixed(2) + '</strong></div>' +
-            '<div><small>원 주문 가격</small><strong>$' + slidePrice.toFixed(2) + '</strong></div>' +
-            '<div><small>최종 인정 가격</small><strong>$' + resultPrice.toFixed(2) + '</strong></div>' +
-          '</div>' +
-          '<div class="' + (wasSlid ? 'notice' : 'note') + '">' +
-            (wasSlid
-              ? '공격적 주문가($' + slidePrice.toFixed(2) + ')가 기준 Reference Price를 넘어 <strong>$' + resultPrice.toFixed(2) + '으로 강제 재조정(Price Sliding)</strong>되었습니다.'
-              : '주문가가 Reference Price 범위 이내이므로 원 주문 가격($' + resultPrice.toFixed(2) + ')을 그대로 유지합니다.') +
-          '</div>';
-      } else {
-        var slot = timeSlots[timeIdx];
-        leftCtrl = '<section><b>시각 구간 (Closing 기준)</b><div class="options" style="flex-wrap:wrap">' +
-          timeSlots.map(function (s, idx) {
-            return '<button type="button" aria-pressed="' + (timeIdx === idx) + '" data-ts="' + idx + '">' + esc(s.t) + '</button>';
-          }).join('') +
-        '</div></section>';
-        rightRes =
-          '<div class="split"><h3>Nasdaq 컷오프 상태 (' + esc(slot.t) + ')</h3><small>단계적 락다운</small></div>' +
-          '<div class="stats">' +
-            '<div><small>MOC / MOO</small><strong>' + esc(slot.m) + '</strong></div>' +
-            '<div><small>LOC / LOO</small><strong>' + esc(slot.l) + '</strong></div>' +
-            '<div><small>CIO / OIO</small><strong>' + esc(slot.io) + '</strong></div>' +
-          '</div>' +
-          '<div class="stage hit"><b>Closing Cross</b>' + esc(slot.close) + '</div>' +
-          '<div class="stage"><b>Opening Cross</b>' + esc(slot.open) + '</div>';
-      }
-
-      el.innerHTML =
-        '<div class="labbox">' +
-          '<div class="controls">' +
-            '<div class="eyebrow">LAB 06 · NASDAQ (XNAS)</div>' +
-            '<h2>Nasdaq Cross 시뮬레이터</h2>' +
-            '<section><b>도구 선택</b><div class="options">' +
-              '<button type="button" aria-pressed="' + (tab === 'ep') + '" data-nc-tab="ep">EP·IO</button>' +
-              '<button type="button" aria-pressed="' + (tab === 'slide') + '" data-nc-tab="slide">Sliding</button>' +
-              '<button type="button" aria-pressed="' + (tab === 'time') + '" data-nc-tab="time">컷오프</button>' +
-            '</div></section>' +
-            leftCtrl +
-          '</div>' +
-          '<div class="result">' + rightRes + '</div>' +
-        '</div>';
-
-      el.querySelectorAll('[data-nc-tab]').forEach(function (b) { b.addEventListener('click', function () { tab = b.getAttribute('data-nc-tab'); draw(); }); });
-      el.querySelectorAll('[data-ep]').forEach(function (b) { b.addEventListener('click', function () { epStep = Number(b.getAttribute('data-ep')); draw(); }); });
-      el.querySelectorAll('[data-sm]').forEach(function (b) { b.addEventListener('click', function () { slideMode = b.getAttribute('data-sm'); draw(); }); });
-      el.querySelectorAll('[data-ss]').forEach(function (b) { b.addEventListener('click', function () { slideSide = b.getAttribute('data-ss'); draw(); }); });
-      el.querySelectorAll('[data-ts]').forEach(function (b) { b.addEventListener('click', function () { timeIdx = Number(b.getAttribute('data-ts')); draw(); }); });
-
-      var bindNum = function (id, setter) {
-        var inp = el.querySelector(id);
-        if (inp) inp.addEventListener('change', function () { var v = parseFloat(inp.value); if (!isNaN(v)) { setter(v); draw(); } });
-      };
-      bindNum('#nc-ord', function (v) { slidePrice = v; });
-      bindNum('#nc-bid', function (v) { slideBid = v; });
-      bindNum('#nc-ask', function (v) { slideAsk = v; });
-      bindNum('#nc-ref', function (v) { slideRef = v; });
-    }
-    draw();
-  }
-
-  /* ========================================================================
-     LAB 7: NYSE D-Order Stealth + Parity (1/N) Allocation + US vs KR Track
-     ======================================================================== */
-  function renderNyseAuctionLab(el) {
-    var tab = 'dorder';
-    var simPrice = 100.00;
-    var imbSide = 'sell';
-    var phase = 'stealth';
-    var totalShares = 4000;
-    var includeDmm = true;
-
-    function calcDorder() {
-      var active = 0;
-      var zoneText = '';
-      var cls = 'note';
-      if (phase === 'stealth') {
-        if (simPrice > 100.50) {
-          active = 0;
-          zoneText = '재량 상한($100.50) 초과 → 체결 풀 및 OIB 집계에서 완전 제외(0주).';
-          cls = 'notice';
-        } else if (simPrice <= 99.50) {
-          active = 100000;
-          zoneText = '기본 지정가($99.50) 이하 → 일반 매수 LOC처럼 100,000주 전량 무조건 참여.';
-        } else if (imbSide === 'sell') {
-          active = 60000;
-          zoneText = '재량 범위($99.50 < P ≤ $100.50) + 매도 초과 60,000주 → 초과 물량 60,000주만 스텔스 동원해 Imbalance = 0 해소!';
-        } else {
-          active = 0;
-          zoneText = '재량 범위 내이나 이미 매수 초과(Buy Imbalance) → 가격을 더 밀어 올리지 않도록 0주 취급!';
-          cls = 'notice';
-        }
-      } else if (phase === 'lockin') {
-        active = simPrice <= 100.50 ? 100000 : 0;
-        zoneText = '15:59:50 Lock-in! 취소/정정 Reject → 한도 $100.50짜리 확정 지정가(Firm Limit Buy 100,000주)로 승격되어 OIB에 투명 공개(Unmasked)!';
-        cls = 'notice';
-      } else {
-        active = simPrice <= 100.50 ? 100000 : 0;
-        zoneText = simPrice <= 100.50
-          ? '최종 체결가 $' + simPrice.toFixed(2) + ' ≤ 한도($100.50) → 전량(또는 Parity 배분 수량) 체결 완료!'
-          : '최종 체결가 $' + simPrice.toFixed(2) + ' > 한도($100.50) → 미체결 처리 및 즉시 자동 취소(Killed)!';
-        cls = simPrice <= 100.50 ? 'note' : 'notice';
-      }
-      var markerPct = Math.max(0, Math.min(100, ((simPrice - 98.50) / 3.00) * 100));
-      return '<div class="split"><h3>D-Order 3구간 스텔스 시뮬레이션</h3><small>Buy 100,000주 · Floor $99.50 · Cap $100.50</small></div>' +
-        '<div class="marketLine"><i style="left:' + markerPct.toFixed(1) + '%" data-price="$' + simPrice.toFixed(2) + '"></i></div>' +
-        '<div class="between scale"><span class="buy">$98.50 ~ $99.50 전량</span><span>재량 구간 $99.50~$100.50</span><span class="sell">&gt;$100.50 제외</span></div>' +
-        '<div class="stats" style="grid-template-columns:repeat(2,minmax(0,1fr))">' +
-          '<div><small>동원 / 참여 수량</small><strong>' + fmtNum(active) + '주</strong></div>' +
-          '<div><small>현재 시장 불균형</small><strong>' + (imbSide === 'sell' ? 'Sell 60,000주' : 'Buy 40,000주') + '</strong></div>' +
-        '</div>' +
-        '<div class="' + cls + '">' + esc(zoneText) + '</div>';
-    }
-
-    function calcParity() {
-      var units = [
-        { name: 'Book Participant (전자 호가장 전체)', demand: 2500 },
-        { name: 'Floor Broker A (D-Order)', demand: 600 },
-        { name: 'Floor Broker B (D-Order)', demand: 1800 }
-      ];
-      if (includeDmm) units.push({ name: 'DMM Interest (Manual Open만)', demand: 1500 });
-
-      var alloc = units.map(function () { return 0; });
-      var rem = totalShares;
-      var round = 0;
-      var logs = [];
-      while (rem > 0 && round < 10) {
-        var activeIdx = [];
-        units.forEach(function (u, i) { if (alloc[i] < u.demand) activeIdx.push(i); });
-        if (!activeIdx.length) break;
-        round++;
-        var share = Math.floor(rem / activeIdx.length);
-        if (share === 0) {
-          for (var k = 0; k < rem; k++) alloc[activeIdx[k]] += 1;
-          logs.push('Round ' + round + ': 잔여 ' + rem + '주를 1주씩 순차 배분 완료');
-          rem = 0;
-          break;
-        }
-        var given = 0;
-        activeIdx.forEach(function (i) {
-          var add = Math.min(share, units[i].demand - alloc[i]);
-          alloc[i] += add;
-          given += add;
-        });
-        rem -= given;
-        logs.push('Round ' + round + ': ' + activeIdx.length + '개 단위에 1/' + activeIdx.length + ' 균등 배분(' + fmtNum(share) + '주 목표) → ' + fmtNum(given) + '주 체결, 잉여 ' + fmtNum(rem) + '주');
-      }
-      return '<div class="split"><h3>체결 가격대 Parity (1/N) 배분</h3><small>총 체결 수량 ' + fmtNum(totalShares) + '주</small></div>' +
-        '<div class="tablebox"><table><thead><tr><th>배분 단위</th><th>주문 수량</th><th>최종 체결</th><th>충족률</th></tr></thead><tbody>' +
-          units.map(function (u, i) {
-            var pct = Math.round((alloc[i] / u.demand) * 100);
-            return '<tr class="' + (pct === 100 ? 'win' : '') + '"><td>' + esc(u.name) + '</td><td>' + fmtNum(u.demand) + '주</td><td>' + fmtNum(alloc[i]) + '주</td><td>' + pct + '%</td></tr>';
-          }).join('') +
-        '</tbody></table></div>' +
-        '<div class="note">' + logs.map(esc).join('<br>') + '</div>';
-    }
-
-    function calcConc() {
-      return '<div class="split"><h3>한·미 시가·종가 경매 동시성 대조</h3><small>접속체결 병행 vs 전면 중단</small></div>' +
-        '<div class="twocol">' +
-          '<div><b>🇺🇸 미국 (Closing 16:00 전후)</b><p>• 상장거래소 경매 접수 + 상장거래소 접속북 16:00까지 지속<br>• 타 정규거래소·ATS도 중단 없이 연속 체결<br>• 단, MWCB·LULD·규제적 Halt 시 전 시장 중단</p></div>' +
-          '<div><b>🇰🇷 한국 (동시호가 15:20~15:30)</b><p>• KRX 종가 단일가 접수 중 KRX 접속북 전면 중단<br>• 대체거래소 NXT(ATS) 거래도 동시 중단<br>• CB(14:50 이후 1·2단계 미발동·양 시장 연동)/VI 2분 단일가 적용, 장후 16:00~20:00 KRX·NXT 애프터마켓(접속매매) 전환</p></div>' +
-        '</div>' +
-        '<div class="note"><strong>왜 미국은 병행할까?</strong> 15:50 불균형(NOII/OIB) 정보 공개 이후 실시간 접속매매에서 선매집하고 경매에 IO/CO를 던지는 차익거래 유동성을 유도하며, 다중 경쟁 시장으로의 유동성 이탈을 차단하기 위함입니다.</div>';
-    }
-
-    function draw() {
-      var leftCtrl = '';
-      if (tab === 'dorder') {
-        leftCtrl =
-          '<section><b>시간 구간 (State)</b><div class="options" style="flex-direction:column;gap:6px">' +
-            '<button type="button" aria-pressed="' + (phase === 'stealth') + '" data-ph="stealth">15:50~15:59:50 (스텔스)</button>' +
-            '<button type="button" aria-pressed="' + (phase === 'lockin') + '" data-ph="lockin">15:59:50~16:00 (Firm 승격)</button>' +
-            '<button type="button" aria-pressed="' + (phase === 'final') + '" data-ph="final">16:00:00 (최종 체결)</button>' +
-          '</div></section>' +
-          '<section><b>시장 불균형 방향</b><div class="options">' +
-            '<button type="button" aria-pressed="' + (imbSide === 'sell') + '" data-im="sell">매도 초과 60k</button>' +
-            '<button type="button" aria-pressed="' + (imbSide === 'buy') + '" data-im="buy">매수 초과 40k</button>' +
-          '</div></section>' +
-          '<label><b><span>시뮬레이션 가격 (P)</span><output id="ny-pv">$' + simPrice.toFixed(2) + '</output></b>' +
-          '<input type="range" id="ny-price" min="98.50" max="101.50" step="0.10" value="' + simPrice.toFixed(2) + '"></label>';
-      } else if (tab === 'parity') {
-        leftCtrl =
-          '<section><b>DMM 참여 여부</b><div class="options">' +
-            '<button type="button" aria-pressed="' + includeDmm + '" data-dm="on">Manual (1/4)</button>' +
-            '<button type="button" aria-pressed="' + (!includeDmm) + '" data-dm="off">Direct (1/3)</button>' +
-          '</div></section>' +
-          '<label><b><span>총 체결 수량</span><output id="par-qv">' + fmtNum(totalShares) + '주</output></b>' +
-          '<input type="range" id="par-total" min="400" max="6400" step="200" value="' + totalShares + '"></label>';
-      } else {
-        leftCtrl = '<div class="hint">미국은 2026년 12월 정규거래소 23시간 거래 시대와 다중 시장 경쟁 구조에 맞춰 경매와 접속체결을 병행합니다.</div>';
-      }
-
-      el.innerHTML =
-        '<div class="labbox">' +
-          '<div class="controls">' +
-            '<div class="eyebrow">LAB 07 · NYSE (XNYS)</div>' +
-            '<h2>NYSE 하이브리드 옥션</h2>' +
-            '<section><b>도구 선택</b><div class="options">' +
-              '<button type="button" aria-pressed="' + (tab === 'dorder') + '" data-ny-tab="dorder">D-Order</button>' +
-              '<button type="button" aria-pressed="' + (tab === 'parity') + '" data-ny-tab="parity">Parity 1/N</button>' +
-              '<button type="button" aria-pressed="' + (tab === 'conc') + '" data-ny-tab="conc">한·미 동시성</button>' +
-            '</div></section>' +
-            leftCtrl +
-          '</div>' +
-          '<div class="result" id="ny-res">' + (tab === 'dorder' ? calcDorder() : tab === 'parity' ? calcParity() : calcConc()) + '</div>' +
-        '</div>';
-
-      el.querySelectorAll('[data-ny-tab]').forEach(function (b) { b.addEventListener('click', function () { tab = b.getAttribute('data-ny-tab'); draw(); }); });
-      el.querySelectorAll('[data-ph]').forEach(function (b) { b.addEventListener('click', function () { phase = b.getAttribute('data-ph'); draw(); }); });
-      el.querySelectorAll('[data-im]').forEach(function (b) { b.addEventListener('click', function () { imbSide = b.getAttribute('data-im'); draw(); }); });
-      el.querySelectorAll('[data-dm]').forEach(function (b) { b.addEventListener('click', function () { includeDmm = b.getAttribute('data-dm') === 'on'; draw(); }); });
-
-      var ps = el.querySelector('#ny-price');
-      if (ps) {
-        ps.addEventListener('input', function () {
-          simPrice = parseFloat(ps.value);
-          var pv = el.querySelector('#ny-pv');
-          if (pv) pv.textContent = '$' + simPrice.toFixed(2);
-          var r = el.querySelector('#ny-res');
-          if (r) r.innerHTML = calcDorder();
-        });
-      }
-      var pt = el.querySelector('#par-total');
-      if (pt) {
-        pt.addEventListener('input', function () {
-          totalShares = parseInt(pt.value, 10);
-          var qv = el.querySelector('#par-qv');
-          if (qv) qv.textContent = fmtNum(totalShares) + '주';
-          var r = el.querySelector('#ny-res');
-          if (r) r.innerHTML = calcParity();
-        });
-      }
-    }
-    draw();
-  }
-
   window.USCM.LAB_LIST = [
-    { id: 'lab-close-halt', tag: 'LAB 8 · NEW 개정', title: 'LULD·MWCB × Closing 충돌', desc: '15:50~16:00 정지 시 Nasdaq 특수 트랙(Rule 4754) vs NYSE 16:00 Closing & 오류 교정 시각화', ref: 'p4-nasdaq-auction', render: renderCloseHaltLab },
-    { id: 'lab-sliding', tag: 'LAB 1 · RULE 611', title: 'Price Display Sliding', desc: 'Working 가격과 SIP Display 가격 이원화(초기 슬라이딩·체결·원상복구) 단계별 시뮬레이터', ref: 'p1-reg-nms', render: renderSlidingLab },
-    { id: 'lab-retail', tag: 'LAB 2 · RETAIL', title: 'Retail 독성 평가 & Spread Sharing', desc: 'Clean/Toxic Flow 분기, $50.025 가격개선·PFOF·도매상 순마진 실시간 슬라이더', ref: 'p3-retail', render: renderRetailLab },
-    { id: 'lab-sor-iso', tag: 'LAB 3 · SOR/ISO', title: 'ISO 동시 격파 & Maker Score', desc: '3,000주 3거래소 동시 격파, Display ISO, 그리고 Maker Routing Score 비교', ref: 'p3-institutional', render: renderSorIsoLab },
-    { id: 'lab-latency', tag: 'LAB 4 · HFT', title: 'SIP vs. Direct Feed & Speed Bump', desc: '지연시간 차익거래 공격과 IEX 350μs 코일·IntelligentCross 랜덤 배치 방어 비교', ref: 'p3-hft', render: renderLatencyLab },
-    { id: 'lab-luld', tag: 'LAB 5 · LULD', title: 'LULD 밴드 · 15초 · 5분 Pause', desc: '정상 복귀, 5분 Pause, Collar 연장, 15:57 발동→16:00 종가 경매 직행(개정) 시나리오', ref: 'p4-stabilization', render: renderLuldLab },
-    { id: 'lab-nasdaq-cross', tag: 'LAB 6 · NASDAQ', title: 'Nasdaq Cross EP · Sliding · 컷오프', desc: 'EP 4단계 결정·IO 20,000주 상쇄, Late LOO/LOC Sliding 계산기, 컷오프 매트릭스', ref: 'p4-nasdaq-auction', render: renderNasdaqCrossLab },
-    { id: 'lab-nyse-auction', tag: 'LAB 7 · NYSE', title: 'NYSE D-Order · Parity · 동시성', desc: 'D-Order 3구간 스텔스 슬라이더, Parity 1/N 배분, 한·미 경매 동시성 비교', ref: 'p4-nyse-auction', render: renderNyseAuctionLab }
+    { id: 'lab-orderbook', num: '01', stage: '기초 · 호가와 가격', tag: 'LAB 01 · 연속매매 기초', title: '가격·시간 우선 체결', desc: '단일 호가창에서 시장가·지정가 IOC·지정가 대기 주문이 가격과 시간 순서대로 체결되는 기본 원리', ref: 'p2-exchanges', render: renderOrderBookLab },
+    { id: 'lab-nbbo-tie', num: '02', stage: '기초 · 호가와 가격', tag: 'LAB 02 · 전국 최우선호가', title: '동가일 때 NBBO 대표 시장', desc: '세 거래소가 같은 $100.00을 제시할 때 수량·도착 순서로 공식 대표 시장을 고르는 규칙', ref: 'p3-sip-sor', render: renderNbboTieLab },
+    { id: 'lab-sliding', num: '03', stage: '기초 · 호가와 가격', tag: 'LAB 03 · 호가 가격 조정', title: '표시 가격과 내부 가격', desc: '잠김 시장(Locked Market)을 피하기 위해 시세창 가격만 1센트 낮추고 실제 체결가는 유지하는 원리', ref: 'p1-reg-nms', render: renderSlidingLab },
+    { id: 'lab-retail', num: '04', stage: '주문 흐름 · 라우팅', tag: 'LAB 04 · 개인 주문 내부화', title: '내부화와 가격 개선 · PFOF', desc: '수수료 0원 개인 주문의 가격 개선, PFOF 분배, 도매상 손익과 독성 주문(Toxic) 분기 체험', ref: 'p3-retail', render: renderRetailLab },
+    { id: 'lab-midpoint', num: '05', stage: '주문 흐름 · 라우팅', tag: 'LAB 05 · 다크풀 중간가', title: '중간가와 최소 체결 수량', desc: '다크풀에서 공개 호가의 절반($50.005)으로 조용히 거래하고 소량 정찰 주문을 막는 원리', ref: 'p3-institutional', render: renderMidpointLab },
+    { id: 'lab-sor-iso', num: '06', stage: '주문 흐름 · 라우팅', tag: 'LAB 06 · 다중 시장 라우팅', title: '세 거래소 동시 주문 (ISO)', desc: '한 시장 주문의 병목 vs ISO 동시 분할 격파, Display ISO 선점, 지정가 거래소 선택 비교', ref: 'p3-institutional', render: renderSorIsoLab },
+    { id: 'lab-latency', num: '07', stage: '주문 흐름 · 라우팅', tag: 'LAB 07 · 속도 경쟁과 방어', title: 'SIP 지연 vs 감속 코일 방어', desc: '초단타(HFT)의 시간차 공격 원리와 IEX 38마일 코일·AI 랜덤 배치 방어 메커니즘', ref: 'p3-hft', render: renderLatencyLab },
+    { id: 'lab-luld', num: '08', stage: '가격안정 · 단일가 경매', tag: 'LAB 08 · 주가 급변동 제동', title: 'LULD 15초 타이머와 5분 정지', desc: '상·하한가 없는 미국 시장의 15초 완충, 5분 정지, 안전 울타리(Collar) 연장, 15:57 예외 체험', ref: 'p4-stabilization', render: renderLuldLab },
+    { id: 'lab-nasdaq-cross', num: '09', stage: '가격안정 · 단일가 경매', tag: 'LAB 09 · 단일가 경매 원리', title: '균형가(EP)와 불균형 상쇄', desc: '시가·종가 단일가가 4단계 규칙으로 결정되고 상쇄 주문(IO)이 불균형을 메우는 과정 + 컷오프 시간표', ref: 'p4-nasdaq-auction', render: renderNasdaqCrossLab },
+    { id: 'lab-late-limit', num: '10', stage: '가격안정 · 단일가 경매', tag: 'LAB 10 · 늦은 지정가 제한', title: '늦은 LOO · LOC 가격 제한', desc: '개장·마감 직전에 들어온 공격적 지정가 주문을 기준가 한도로 자동 조정하거나 거절하는 장치', ref: 'p4-nasdaq-auction', render: renderLateLimitLab },
+    { id: 'lab-nyse-auction', num: '11', stage: '가격안정 · 단일가 경매', tag: 'LAB 11 · NYSE 하이브리드', title: 'D-Order · 균등 배분 · 한·미 비교', desc: 'NYSE 재량 주문 3구간 스텔스, 1/N 균등 배분 vs 한국식 시간 우선 비교, 한·미 경매 동시성 대조', ref: 'p4-nyse-auction', render: renderNyseAuctionLab },
+    { id: 'lab-close-halt', num: '12', stage: '가격안정 · 단일가 경매', tag: 'LAB 12 · 2026.12.23 개정', title: '마감 직전 거래정지와 종가', desc: '15:50~16:00 정지 시 Nasdaq 특수 트랙(LULD/Hybrid/표시기간) vs NYSE 16:00 종가 & 오류 교정 시각화', ref: 'p4-nasdaq-auction', render: renderCloseHaltLab }
   ];
 
   window.USCM.LABS = {};
@@ -5230,8 +5937,8 @@ window.USCM = window.USCM || {};
       '</a>';
     }).join('');
 
-    var labCardsHtml = LAB_LIST.map(function (l, i) {
-      return '<a class="lab-mini-card' + (i === 0 ? ' featured' : '') + '" href="#labs/' + esc(l.id) + '">' +
+    var labCardsHtml = LAB_LIST.map(function (l) {
+      return '<a class="lab-mini-card' + (l.id === 'lab-close-halt' ? ' featured' : '') + '" href="#labs/' + esc(l.id) + '">' +
         '<span class="lab-mini-tag">' + esc(l.tag) + '</span>' +
         '<h4>' + esc(l.title) + '</h4>' +
         '<p>' + esc(l.desc) + '</p>' +
@@ -5255,7 +5962,7 @@ window.USCM = window.USCM || {};
           '</div>' +
           '<div class="hero-metrics">' +
             '<span><strong>4 Parts · 19장</strong> (전 108쪽 완역)</span>' +
-            '<span><strong>8종</strong> 매칭 시각화 랩</span>' +
+            '<span><strong>' + LAB_LIST.length + '종</strong> 매칭 시각화 랩</span>' +
             '<span><strong>' + COMPARISONS.length + '개 축</strong> 한·미 비교</span>' +
             '<span><strong>' + GLOSSARY.length + '개</strong> 한/영 용어집</span>' +
             (readCount > 0 ? '<span>학습 진도 <strong>' + readCount + '/' + ALL_SECTIONS.length + '</strong></span>' : '') +
@@ -5275,10 +5982,10 @@ window.USCM = window.USCM || {};
       '<div class="split section"><h2>파트별 전체 해설</h2><button type="button" class="more" data-op="toc">전체 목차 ' + icon('next', 15) + '</button></div>' +
       '<div class="grid">' + partCardsHtml + '</div>' +
 
-      '<div class="split section"><h2>빠른 인터랙티브 체험</h2><a class="more" href="#labs/lab-close-halt">8종 매칭 랩 모두 보기 ' + icon('next', 15) + '</a></div>' +
+      '<div class="split section"><h2>빠른 인터랙티브 체험</h2><a class="more" href="#labs/lab-orderbook">' + LAB_LIST.length + '종 매칭 랩 모두 보기 ' + icon('next', 15) + '</a></div>' +
       '<div class="demo" id="home-demo"></div>' +
 
-      '<div class="split section"><h2>매칭·라우팅 시각화 랩 (8종)</h2><a class="more" href="#labs/lab-close-halt">전용 랩 화면 ' + icon('next', 15) + '</a></div>' +
+      '<div class="split section"><h2>매칭·경매 시각화 랩 (' + LAB_LIST.length + '종 · 기초 → 심화)</h2><a class="more" href="#labs/lab-orderbook">LAB 01부터 시작 ' + icon('next', 15) + '</a></div>' +
       '<div class="lab-cards-grid">' + labCardsHtml + '</div>' +
 
       '<div class="home-split-banners">' +
@@ -5477,7 +6184,7 @@ window.USCM = window.USCM || {};
               : '<a href="#overview"><small>← 홈</small>미국 자본시장 구조 개요</a>') +
             (next
               ? '<a href="#guide/' + esc(next.sec.id) + '"><small>다음 장 →</small>' + esc(next.sec.number + '. ' + next.sec.title) + '</a>'
-              : '<a href="#labs/lab-close-halt"><small>실습으로 →</small>매칭·충돌 시각화 랩 (8종)</a>') +
+              : '<a href="#labs/lab-orderbook"><small>실습으로 →</small>매칭·경매 시각화 랩 (' + LAB_LIST.length + '종)</a>') +
           '</nav>' +
         '</article>' +
       '</div>';
@@ -5507,25 +6214,39 @@ window.USCM = window.USCM || {};
      ======================================================================== */
   function renderLabs(labId) {
     updateActiveNav('labs');
-    var active = LAB_LIST.find(function (l) { return l.id === labId; }) || LAB_LIST[0];
-    setPageTitle(active.title + ' · 매칭 랩 · Market Atlas');
+    var activeIdx = LAB_LIST.findIndex(function (l) { return l.id === labId; });
+    if (activeIdx < 0) activeIdx = 0;
+    var active = LAB_LIST[activeIdx];
+    var prevLab = activeIdx > 0 ? LAB_LIST[activeIdx - 1] : null;
+    var nextLab = activeIdx < LAB_LIST.length - 1 ? LAB_LIST[activeIdx + 1] : null;
+    setPageTitle('LAB ' + active.num + ' · ' + active.title + ' · 매칭 랩 · Market Atlas');
 
     var menuHtml = LAB_LIST.map(function (l) {
-      return '<a href="#labs/' + esc(l.id) + '" class="' + (l.id === active.id ? 'active' : '') + '">' + esc(l.title) + '</a>';
+      return '<a href="#labs/' + esc(l.id) + '" class="' + (l.id === active.id ? 'active' : '') + '">' +
+        '<span class="lab-pill-num">' + esc(l.num) + '</span>' + esc(l.title) +
+      '</a>';
     }).join('');
 
     mainEl.innerHTML =
       '<div class="head">' +
-        '<div class="eyebrow">INTERACTIVE MATCHING &amp; TRADING RULE LABS</div>' +
-        '<h1>매칭 · 경매 시각화 랩 (8종)</h1>' +
-        '<p><strong>LULD·MWCB × Closing Auction 충돌 트랙(2026.12.23 개정)</strong>을 포함해 Price Sliding, Retail 독성 평가, ISO 동시 격파, Speed Bump, Nasdaq Cross, NYSE D-Order/Parity를 직접 조작해 보세요.</p>' +
+        '<div class="eyebrow">INTERACTIVE MATCHING &amp; TRADING RULE LABS · 01 → ' + LAB_LIST.length + '</div>' +
+        '<h1>매칭 · 경매 시각화 랩 (' + LAB_LIST.length + '종)</h1>' +
+        '<p>미국 주식시장을 처음 접해도 쉽게 따라 할 수 있도록 <strong>LAB 01(연속매매 기초)</strong>부터 <strong>LAB 12(마감 직전 거래정지와 종가)</strong>까지 단계별로 구성했습니다. 버튼과 슬라이더를 직접 움직이며 체결 원리를 확인해 보세요.</p>' +
       '</div>' +
       '<div class="menu" role="navigation" aria-label="시각화 랩 선택">' + menuHtml + '</div>' +
       '<div id="active-lab-mount"></div>' +
-      '<div class="split" style="margin-top:16px">' +
-        '<small>' + esc(active.desc) + '</small>' +
+      '<div class="split" style="margin-top:16px;flex-wrap:wrap">' +
+        '<small><strong>' + esc(active.stage) + '</strong> · ' + esc(active.desc) + '</small>' +
         '<a href="#guide/' + esc(active.ref) + '" class="btn small">관련 본문 해설 보기 ' + icon('right', 15) + '</a>' +
-      '</div>';
+      '</div>' +
+      '<nav class="pagination" aria-label="이전/다음 실습">' +
+        (prevLab
+          ? '<a href="#labs/' + esc(prevLab.id) + '"><small>← 이전 실습 (LAB ' + esc(prevLab.num) + ')</small>' + esc(prevLab.title) + '</a>'
+          : '<a href="#overview"><small>← 홈</small>미국 자본시장 구조 개요</a>') +
+        (nextLab
+          ? '<a href="#labs/' + esc(nextLab.id) + '"><small>다음 실습 (LAB ' + esc(nextLab.num) + ') →</small>' + esc(nextLab.title) + '</a>'
+          : '<a href="#compare"><small>다음 단계 →</small>한·미 자본시장 제도 비교 (12개 축)</a>') +
+      '</nav>';
 
     var mount = document.getElementById('active-lab-mount');
     if (mount && active.render) active.render(mount);
@@ -5756,7 +6477,7 @@ window.USCM = window.USCM || {};
   });
 
   function openSearchModal() {
-    openModal('통합 검색', '<input type="search" id="global-q" aria-label="통합 검색" placeholder="본문, 8종 매칭 랩, 한·미 비교, 120개 용어 통합 검색..." autocomplete="off"><div id="search-hits"></div>');
+    openModal('통합 검색', '<input type="search" id="global-q" aria-label="통합 검색" placeholder="본문, 12종 매칭 랩, 한·미 비교, 120개 용어 통합 검색..." autocomplete="off"><div id="search-hits"></div>');
     var input = document.getElementById('global-q');
     var hitsEl = document.getElementById('search-hits');
     var suggestions = ['LULD Closing Cross', '15:57', 'Rule 4121', 'Hybrid Closing', 'NBBO', 'ISO', 'D-Order', 'PFOF', 'T+1'];
@@ -5832,11 +6553,11 @@ window.USCM = window.USCM || {};
   function openSourcesModal() {
     openModal('자료 기준 및 폐쇄망 사용 안내',
       '<h3>원문 기준 (2026.12.23 개정)</h3>' +
-      '<p>『미국 자본시장 구조_20261223_3.pdf』 앞부분 6쪽과 본문 102쪽(총 108쪽) 전체를 누락 없이 구조화했습니다. 2026년 12월 23일자 개정판에서 정정된 <strong>LULD · MWCB × Closing Auction 중복 처리 규칙</strong>(Nasdaq LULD Closing Cross <code>Rule 4754(b)(6)</code>, Hybrid Closing Cross <code>Rule 4754(b)(7)</code>, MWCB <code>Rule 4121</code>, NYSE 15:50 이후 Reopening 중단 및 16:00 Closing 진행)과 신규 시각화 랩(LAB 8)을 반영했습니다.</p>' +
+      '<p>『미국 자본시장 구조_20261223_3.pdf』 앞부분 6쪽과 본문 102쪽(총 108쪽) 전체를 누락 없이 구조화했습니다. 2026년 12월 23일자 개정판에서 정정된 <strong>LULD · MWCB × Closing Auction 중복 처리 규칙</strong>(Nasdaq LULD Closing Cross <code>Rule 4754(b)(6)</code>, Hybrid Closing Cross <code>Rule 4754(b)(7)</code>, MWCB <code>Rule 4121</code>, NYSE 15:50 이후 Reopening 중단 및 16:00 Closing 진행)과 <strong>기초~심화 12종 매칭·경매 실습 랩</strong>을 반영했습니다.</p>' +
       '<h3>폐쇄망(오프라인) 완벽 지원</h3>' +
-      '<p>본 웹페이지는 외부 CDN·웹폰트·외부 스크립트를 단 하나도 호출하지 않습니다(Zero External Network Requests). 온라인 GitHub Pages 버전과 완전히 동일한 모든 데이터·차트·8종 인터랙티브 랩이 단일 HTML 파일(<code>USCapital_YKT_Offline.html</code>)로 패키징되어 있어, 인터넷이 차단된 사내 폐쇄망 PC에서도 브라우저로 파일을 더블클릭해 즉시 열람할 수 있습니다.</p>' +
+      '<p>본 웹페이지는 외부 CDN·웹폰트·외부 스크립트를 단 하나도 호출하지 않습니다(Zero External Network Requests). 온라인 GitHub Pages 버전과 완전히 동일한 모든 데이터·차트·12종 인터랙티브 랩이 단일 HTML 파일(<code>USCapital_YKT_Offline.html</code>)로 패키징되어 있어, 인터넷이 차단된 사내 폐쇄망 PC에서도 브라우저로 파일을 더블클릭해 즉시 열람할 수 있습니다.</p>' +
       (isOfflineBundle
-        ? '<div class="callout tip"><div class="callout-title">현재 폐쇄망 오프라인 단일 파일로 실행 중입니다</div><p>외부 네트워크 연결 없이 모든 본문·차트·8종 시뮬레이터·검색·용어집이 정상 동작합니다.</p></div>'
+        ? '<div class="callout tip"><div class="callout-title">현재 폐쇄망 오프라인 단일 파일로 실행 중입니다</div><p>외부 네트워크 연결 없이 모든 본문·차트·12종 시뮬레이터·검색·용어집이 정상 동작합니다.</p></div>'
         : '<div class="flex" style="margin-bottom:16px"><a class="btn primary small" href="USCapital_YKT_Offline.html" download="USCapital_YKT_Offline.html">' + icon('download', 16) + ' USCapital_YKT_Offline.html 다운로드</a></div>') +
       '<h3>유의 사항</h3>' +
       '<p>미국 시각은 동부시간(ET), 한국 시각은 한국 표준시(KST) 기준입니다. 미국 본문은 원문(2026.12.23)을 충실히 유지하며(SEC Rule 611/610(e) 폐지안 심의 중 표기 포함), 한국 비교 영역은 2026년 12월 기준 최신 제도(KRX 2025.12~2026.2 한시 Maker-Taker 차등 수수료, KRX 2026.9.14 애프터마켓 개시·시간외단일가 폐지, KRX·NXT 중간가 호가, NXT 30%룰 비조치의견서 유예, 2028년 T+1 전환 로드맵, 2025.3.31 공매도 재개·NSDS 등)로 현행화했습니다.</p>'
@@ -5919,7 +6640,7 @@ window.USCM = window.USCM || {};
     if (head === 'guide') {
       renderGuide(sub || 'p1-legal-system');
     } else if (head === 'labs') {
-      renderLabs(sub || 'lab-close-halt');
+      renderLabs(sub || 'lab-orderbook');
     } else if (head === 'compare') {
       renderCompare();
     } else if (head === 'glossary') {

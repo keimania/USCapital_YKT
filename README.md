@@ -1,6 +1,6 @@
 # 미국 자본시장 구조 · Market Atlas (USCapital_YKT)
 
-『미국 자본시장 구조_20261223_3.pdf』(전 108쪽, 본문 102쪽)의 전체 내용을 누락 없이 구조화하고, **2026.12.23 개정판의 LULD·MWCB × Closing Auction 중복 처리 오류 교정 시각화**, 한·미 제도 12개 축 비교, 8종 매칭 시각화 랩, 120개 한/영 용어집을 담은 **온라인·폐쇄망 겸용 정적 웹 아틀라스**입니다.
+『미국 자본시장 구조_20261223_3.pdf』(전 108쪽, 본문 102쪽)의 전체 내용을 누락 없이 구조화하고, **기초~심화 12종 인터랙티브 매칭·경매 실습 랩**(2026.12.23 개정 LULD·MWCB × Closing Auction 충돌 시각화 포함), 한·미 제도 12개 축 비교, 120개 한/영 용어집을 담은 **온라인·폐쇄망 겸용 정적 웹 아틀라스**입니다.
 
 - **GitHub 저장소**: https://github.com/keimania/USCapital_YKT
 - **GitHub Pages (온라인)**: https://keimania.github.io/USCapital_YKT/
@@ -18,15 +18,22 @@
      - **NYSE (XNYS)**: `15:50` 이후 Reopening 중단, Reopening 호가 취소, 평소 MOC/LOC/Closing D-Order 규칙 유지, 최근 넓혀진 Reopening Collar 적용, DMM Manual Close 지연 가능성
      - 거래소별 가격안정화 장치(Nasdaq Opening/Closing 자동연장 미적용 vs LULD/MWCB Halt Cross 5분 연장), NYSE 상장종목의 타 거래소/ATS 프리마켓 거래 보완, NYSE American(XASE) 범위 명시
 
-2. **매칭·경매 시각화 랩 (8종 — 2단 `.labbox` UI)**
-   - **LAB 8 (NEW · 2026.12.23 개정)**: **LULD·MWCB × Closing Auction 충돌·특수 트랙 시뮬레이터** (Nasdaq vs NYSE, LULD/규제 Halt/MWCB 1·2/MWCB 3, `15:24~15:57` 타임라인 SVG, `✗ 16:02 연장 안 함` 비교 시각화)
-   - **LAB 1**: Price Display Sliding (Nasdaq Price to Comply)
-   - **LAB 2**: Retail Flow 독성 평가 & Spread Sharing (`$50.025` 예시)
-   - **LAB 3**: SOR Waterfall · ISO 3,000주 동시 격파 · Maker Routing Score
-   - **LAB 4**: SIP vs. Direct Feed 지연시간 차익거래 & IEX/IntelligentCross 방어
-   - **LAB 5**: LULD 동적 가격밴드 · 15초 Limit State · 5분 Pause (`15:57 → 16:00` 정정 반영)
-   - **LAB 6**: Nasdaq Cross EP 4단계 · Late LOO/LOC Sliding · 컷오프 매트릭스
-   - **LAB 7**: NYSE D-Order 3구간 스텔스 · Parity(1/N) 배분 · 한·미 경매 동시성
+2. **매칭·경매 시각화 랩 (12종 — 기초 → 심화 단계별 구성 · 초보자 가이드 포함)**
+   - **기초 · 호가와 가격 (`LAB 01 ~ 03`)**
+     - **LAB 01**: 연속매매 기초 — 가격·시간 우선 체결 (시장가·지정가 IOC·지정가 대기 4단계 체험)
+     - **LAB 02**: 전국 최우선호가 — 동가일 때 NBBO 대표 시장 (Rule 600 수량·도착 순서 & 합산 수량 비교)
+     - **LAB 03**: 호가 가격 조정 — 표시 가격(Display)과 내부 가격(Working) 3단계 슬라이딩
+   - **주문 흐름 · 라우팅 (`LAB 04 ~ 07`)**
+     - **LAB 04**: 개인 주문 내부화 — 가격 개선·PFOF·도매상 손익 및 독성 주문(Toxic) 분기
+     - **LAB 05**: 다크풀 중간가 매칭 — 비표시 중간가(`$50.005`)와 최소 체결 수량(MinQty) 정찰 방어
+     - **LAB 06**: 다중 시장 동시 주문 — 한 시장 vs ISO 분할 격파, Display ISO 선점, Maker 거래소 선택
+     - **LAB 07**: 초단타 속도 경쟁과 방어 — SIP 지연 차익거래 vs IEX 38마일 코일·IntelligentCross 방어
+   - **가격안정 · 단일가 경매 (`LAB 08 ~ 12`)**
+     - **LAB 08**: 주가 급변동 제동 — LULD 15초 타이머, 5분 정지, 안전 울타리 연장, `15:57 → 16:00` 예외
+     - **LAB 09**: 단일가 경매 원리 — 균형가(EP) 4단계 결정 & 상쇄 주문(IO) + Nasdaq 컷오프 시간표
+     - **LAB 10**: 마감 직전 늦은 지정가 — Late LOO(`09:29`)·Late LOC(`15:56`) 가격 자동 조정/거절
+     - **LAB 11**: NYSE 하이브리드 경매 — D-Order 3구간 스텔스, 1/N 균등 배분 vs 한국식 시간 우선, 한·미 동시성
+     - **LAB 12 (2026.12.23 개정)**: 장 마감 직전 거래정지와 종가 — LULD/규제 Halt(표시 기간 미개시·개시)/MWCB × Closing 타임라인 SVG & 오류 교정 시각화
 
 3. **한·미 제도 비교 매트릭스 (12개 축 — 2026.12 한국 제도 현행화)**
    - 본문 내 US(블루) vs KR(에메랄드) 대조 카드 + 전용 비교 뷰: KRX 2025.12~2026.2 한시 Maker-Taker 차등 수수료, KRX 2026.9.14 애프터마켓(`16:00~20:00`) 신설·시간외단일가 폐지, KRX·NXT 중간가 호가 동시 도입, NXT 30%룰 비조치의견서 유예, 2028년 T+1 전환 로드맵, 2025.3.31 공매도 재개·NSDS, 코스콤 통합시세·K-SOR, CB 14:50 제한 및 애프터마켓 VI까지 반영
@@ -56,7 +63,7 @@
         │   ├── comparison.js       # 한·미 12개 축 비교 매트릭스
         │   └── glossary.js         # 한/영 용어집 (120개)
         ├── charts.js               # 순수 인라인 SVG 차트 4종
-        ├── labs.js                 # 인터랙티브 매칭·경매 시각화 랩 8종
+        ├── labs.js                 # 인터랙티브 매칭·경매 시각화 랩 12종 (기초→심화)
         └── app.js                  # 라우터·렌더러·검색·북마크·팝오버·홈 미니데모
 ```
 

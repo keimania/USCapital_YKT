@@ -209,6 +209,7 @@ window.USCM.PARTS.push({
             'Step 4. Benchmark Reference Price 최단 거리 (Opening: `Previous Close`, Closing: `Last Sale Price`)'
           ]
         },
+        { type: 'lab', labId: 'lab-late-limit' },
         {
           type: 'callout',
           variant: 'note',
