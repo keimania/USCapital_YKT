@@ -355,8 +355,8 @@ window.USCM.PARTS.push({
             'Maker/Taker 별도 리베이트 및 Queue Position 기반 Routing Score 고도화'
           ],
           kr: [
-            'KRX와 NXT **2개 정규·대체 Lit 시장** 간 최선집행 기준(총비용·가격·체결가능성)에 따라 증권사 SOR이 자동 배분',
-            '다크풀·ISO·Inverted 리베이트 구조가 없어 미국 대비 라우팅 의사결정 트리가 간결하고 투명'
+            'KRX와 NXT **2개 정규·대체 Lit 시장**(정규장 및 2026년 9월 KRX 애프터마켓 신설 이후 `16:00~20:00` 장후 경쟁 구간 포함) 간 최선집행 기준(총비용·가격·체결가능성)에 따라 증권사 SOR(코스콤 K-SOR 등 활용)이 자동 배분',
+            'NXT·KRX 간 Maker/Taker 차등 수수료 경쟁은 진행 중이나, 미국식 다크풀·ISO·리베이트 환급(Inverted) 구조가 없어 라우팅 의사결정 트리가 간결하고 투명'
           ],
           takeaway: '한국 증권사 SOR은 "KRX vs NXT 2원 최적화", 미국 SOR은 "수수료/리베이트 + 다크풀 + 물리 지연 동기화(ISO) 초정밀 최적화"가 핵심입니다.'
         }

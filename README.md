@@ -28,8 +28,8 @@
    - **LAB 6**: Nasdaq Cross EP 4단계 · Late LOO/LOC Sliding · 컷오프 매트릭스
    - **LAB 7**: NYSE D-Order 3구간 스텔스 · Parity(1/N) 배분 · 한·미 경매 동시성
 
-3. **한·미 제도 비교 매트릭스 (12개 축)**
-   - 본문 내 US(블루) vs KR(에메랄드) 대조 카드 + 전용 비교 뷰 (KRX·NXT 넥스트레이드·KSD·자본시장법 대조, LULD/CB × 종가 경매 반영)
+3. **한·미 제도 비교 매트릭스 (12개 축 — 2026.12 한국 제도 현행화)**
+   - 본문 내 US(블루) vs KR(에메랄드) 대조 카드 + 전용 비교 뷰: KRX 2025.12~2026.2 한시 Maker-Taker 차등 수수료, KRX 2026.9.14 애프터마켓(`16:00~20:00`) 신설·시간외단일가 폐지, KRX·NXT 중간가 호가 동시 도입, NXT 30%룰 비조치의견서 유예, 2028년 T+1 전환 로드맵, 2025.3.31 공매도 재개·NSDS, 코스콤 통합시세·K-SOR, CB 14:50 제한 및 애프터마켓 VI까지 반영
 
 4. **한/영 용어집 (120개 핵심 용어)**
    - `LULD Closing Cross`, `Hybrid Closing Cross`, `Display Only Period`, `Rule 4121 (MWCB 연장)` 신규 등재

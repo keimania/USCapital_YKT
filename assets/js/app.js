@@ -489,7 +489,7 @@
         '<a href="#compare" class="home-banner">' +
           '<div class="eyebrow">US vs KOREA</div>' +
           '<h3>한·미 자본시장 제도 12개 축 비교</h3>' +
-          '<p>법률 체계, 감독기구, ATS·NXT(2025), SIP, 최선집행, 틱 크기, PFOF, 수수료, T+1 vs T+2, 가격안정화(LULD vs VI), 23시간 야간장, 경매 동시성·종가 충돌을 한눈에 대조합니다.</p>' +
+          '<p>법률 체계, 감독기구, ATS·NXT(30%룰 유예), 통합시세·K-SOR, 최선집행, 중간가 호가(KRX·NXT), PFOF, Maker-Taker 수수료 차등 경쟁, T+1 2028 로드맵, CB·VI, KRX 애프터마켓(2026.9)·23시간 야간장, 경매 동시성 12개 축을 2026년 12월 기준으로 대조합니다.</p>' +
           '<span class="banner-cta">한·미 비교 매트릭스 열기 →</span>' +
         '</a>' +
         '<a href="#glossary" class="home-banner">' +
@@ -1043,7 +1043,7 @@
         ? '<div class="callout tip"><div class="callout-title">현재 폐쇄망 오프라인 단일 파일로 실행 중입니다</div><p>외부 네트워크 연결 없이 모든 본문·차트·8종 시뮬레이터·검색·용어집이 정상 동작합니다.</p></div>'
         : '<div class="flex" style="margin-bottom:16px"><a class="btn primary small" href="USCapital_YKT_Offline.html" download="USCapital_YKT_Offline.html">' + icon('download', 16) + ' USCapital_YKT_Offline.html 다운로드</a></div>') +
       '<h3>유의 사항</h3>' +
-      '<p>미국 시각은 동부시간(ET), 한국 시각은 한국 표준시(KST) 기준입니다. SEC Rule 611/610(e) 폐지안은 원문 기준(2026년 12월 의견 수렴 및 심의 중인 제안 단계)을 그대로 유지해 표기했습니다. 북마크·학습 진도·테마 설정은 브라우저 로컬 스토리지에만 저장됩니다.</p>'
+      '<p>미국 시각은 동부시간(ET), 한국 시각은 한국 표준시(KST) 기준입니다. 미국 본문은 원문(2026.12.23)을 충실히 유지하며(SEC Rule 611/610(e) 폐지안 심의 중 표기 포함), 한국 비교 영역은 2026년 12월 기준 최신 제도(KRX 2025.12~2026.2 한시 Maker-Taker 차등 수수료, KRX 2026.9.14 애프터마켓 개시·시간외단일가 폐지, KRX·NXT 중간가 호가, NXT 30%룰 비조치의견서 유예, 2028년 T+1 전환 로드맵, 2025.3.31 공매도 재개·NSDS 등)로 현행화했습니다.</p>'
     );
   }
 

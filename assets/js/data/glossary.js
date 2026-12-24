@@ -39,14 +39,14 @@ window.USCM.GLOSSARY = [
   { term: 'Dark Pool', en: 'Dark Pool (Non-displayed ATS)', cat: '시장참여자·거래소', def: '호가를 외부에 공개하지 않아(Zero Display) 대형 기관 주문의 정보 누출과 시장 충격을 줄이는 비공개 ATS입니다.', kr: '한국 제도상 불허', ref: 'p2-ats' },
   { term: '대체거래소 (ATS)', en: 'Alternative Trading System', cat: '시장참여자·거래소', def: 'Rule 3a1-1(a) 면제를 받아 Broker-Dealer로 등록·운영하는 매칭 시스템(UBS ATS, Liquidnet, Blue Ocean 등 약 40여 개).', kr: '넥스트레이드(NXT)', ref: 'p2-ats' },
   { term: 'ECN', en: 'Electronic Communication Network', cat: '시장참여자·거래소', def: '참가자 지정가 주문을 전자 매칭·표시하는 Lit ATS. 과거 INET·Archipelago·BATS는 정규거래소에 인수·전환됐습니다.', kr: 'NXT 유사 개념', ref: 'p2-ats' },
-  { term: 'Maker-Taker', en: 'Maker-Taker Pricing Model', cat: '시장참여자·거래소', def: '유동성 공급자(Maker)에 리베이트를 지급하고 제거자(Taker)에 수수료를 부과하는 전통 거래소 수익 모델(Nasdaq, NYSE 등).', kr: '리베이트 모델 없음', ref: 'p2-exchanges' },
-  { term: 'Inverted (Taker-Maker)', en: 'Inverted Fee Model', cat: '시장참여자·거래소', def: '반대로 Taker에 리베이트를 주고 Maker에 수수료를 부과해 얇은 대기열의 빠른 체결 우선순위를 파는 모델(BX, BYX, EDGA).', kr: '리베이트 모델 없음', ref: 'p2-exchanges' },
-  { term: 'Flat-Fee / Speed-Bump', en: 'Flat-Fee / Speed-Bump Exchange', cat: '시장참여자·거래소', def: '리베이트 없이 단일 고정 수수료를 부과하고 물리적 지연 코일(IEX 38마일 350μs)로 HFT 차익거래를 방어하는 모델.', kr: 'KRX·NXT 차등/단순 요율', ref: 'p2-exchanges' },
+  { term: 'Maker-Taker', en: 'Maker-Taker Pricing Model', cat: '시장참여자·거래소', def: '유동성 공급자(Maker)에 리베이트를 지급하고 제거자(Taker)에 수수료를 부과하는 전통 거래소 수익 모델(Nasdaq, NYSE 등).', kr: '리베이트 환급은 없으나 NXT·KRX(2025.12 한시) 모두 Maker/Taker 차등 요율 도입', ref: 'p2-exchanges' },
+  { term: 'Inverted (Taker-Maker)', en: 'Inverted Fee Model', cat: '시장참여자·거래소', def: '반대로 Taker에 리베이트를 주고 Maker에 수수료를 부과해 얇은 대기열의 빠른 체결 우선순위를 파는 모델(BX, BYX, EDGA).', kr: '리베이트 환급 모델 없음', ref: 'p2-exchanges' },
+  { term: 'Flat-Fee / Speed-Bump', en: 'Flat-Fee / Speed-Bump Exchange', cat: '시장참여자·거래소', def: '리베이트 없이 단일 고정 수수료를 부과하고 물리적 지연 코일(IEX 38마일 350μs)로 HFT 차익거래를 방어하는 모델.', kr: 'KRX(기본 단일·2025.12 한시 차등) / NXT 차등 요율', ref: 'p2-exchanges' },
   { term: 'CQI', en: 'Crumbling Quote Indicator', cat: '시장참여자·거래소', def: 'IEX가 호가 붕괴(가격 급변)를 실시간 예측해 Speed Bump 지연 시간 동안 페깅 주문을 보호·조정하는 신호입니다.', kr: '대응 지표 없음', ref: 'p2-exchanges' },
   { term: '코로케이션', en: 'Co-location', cat: '시장참여자·거래소', def: '거래소 매칭엔진 데이터센터(Mahwah, Carteret, Secaucus) 내 랙을 임대하고 광케이블 길이를 인치 단위로 동일화하는 서비스.', kr: 'KRX 부산센터 코로케이션', ref: 'p2-exchanges' },
   { term: '자체 마켓 데이터', en: 'Proprietary Market Data Feed', cat: '시장참여자·거래소', def: '거래소가 유료 판매하는 전체 뎁스(L2/L3) 직결 피드(Nasdaq TotalView, NYSE Integrated Feed 등). 거래소 핵심 비거래 수익.', kr: 'KRX 정보분배 시세 상품', ref: 'p2-exchanges' },
-  { term: 'SIP', en: 'Securities Information Processor', cat: '시장참여자·거래소', def: '각 거래소의 BBO·체결 데이터를 취합해 공식 NBBO와 통합 체결 테이프를 배포하는 기관(Tape A/B: SIAC, Tape C: Nasdaq).', kr: '공적 단일 SIP 없음', ref: 'p2-exchanges' },
-  { term: 'NBBO', en: 'National Best Bid and Offer', cat: '시장참여자·거래소', def: '미국 전 정규거래소(및 5% 초과 표시 ATS) 중 가장 높은 매수호가(NBB)와 가장 낮은 매도호가(NBO) 조합.', kr: '증권사 자체 SOR 통합 최선호가', ref: 'p1-reg-nms' },
+  { term: 'SIP', en: 'Securities Information Processor', cat: '시장참여자·거래소', def: '각 거래소의 BBO·체결 데이터를 취합해 공식 NBBO와 통합 체결 테이프를 배포하는 기관(Tape A/B: SIAC, Tape C: Nasdaq).', kr: '법정 공적 SIP 없음(코스콤 통합시세·증권사 SOR 취합)', ref: 'p2-exchanges' },
+  { term: 'NBBO', en: 'National Best Bid and Offer', cat: '시장참여자·거래소', def: '미국 전 정규거래소(및 5% 초과 표시 ATS) 중 가장 높은 매수호가(NBB)와 가장 낮은 매도호가(NBO) 조합.', kr: '코스콤 통합시세·증권사 SOR 최선호가', ref: 'p1-reg-nms' },
   { term: 'Tape A / B / C', en: 'CTA/CQ (Tape A/B) & UTP (Tape C)', cat: '시장참여자·거래소', def: '상장거래소별 SIP 구분. Tape A: NYSE, Tape B: NYSE Arca/Cboe/Amex 등, Tape C: Nasdaq 상장 종목.', kr: 'KOSPI/KOSDAQ 구분', ref: 'p2-exchanges' },
   { term: 'DMM', en: 'Designated Market Maker', cat: '시장참여자·거래소', def: 'NYSE 객장 지정 마켓메이커. 종목별 유동성 공급 의무와 함께 시가/종가 하이브리드 옥션의 수동 개장·마감 재량을 보유합니다.', kr: 'KRX 시장조성자(재량 권한 없음)', ref: 'p2-exchanges' },
   { term: 'SLP / QMM / LMM', en: 'Supplemental / Quoting / Lead Market Maker', cat: '시장참여자·거래소', def: '거래소 규정 계약에 따라 지속적 양방향 호가를 공급해 기저 유동성(Baseline NBBO)을 유지하는 공식 마켓메이커 프로그램.', kr: '시장조성자(MM)·LP', ref: 'p2-exchanges' },
@@ -54,7 +54,7 @@ window.USCM.GLOSSARY = [
   { term: 'Dealer (Principal)', en: 'Dealer / Principal Order', cat: '시장참여자·거래소', def: '자기 자본으로 직접 호가를 내고 거래 상대방이 되는 역할. 주문 플래그 `Principal`로 표기합니다.', kr: '자기매매업자', ref: 'p2-members' },
   { term: '차이니즈 월', en: 'Chinese Wall / Information Barrier', cat: '시장참여자·거래소', def: 'Broker와 Dealer를 겸영하는 복합 증권사가 고객 주문 정보와 자기자본 매매 간 정보 유출을 차단하는 물리·전산 장벽.', kr: '정보교류차단장치', ref: 'p2-members' },
   { term: 'Wholesaler', en: 'Wholesale Market Maker', cat: '시장참여자·거래소', def: '리테일 브로커로부터 개인 주문을 대량 수탁해 장외 자체 장부로 내부화 체결하는 도매 마켓메이커(Citadel Sec, Virtu 등).', kr: '한국 제도상 불허', ref: 'p3-retail' },
-  { term: 'Overnight Session', en: 'Overnight / Night Session (21:00~04:00 ET)', cat: '시장참여자·거래소', def: '야간 거래 세션. 2026년 12월 6일부터 Nasdaq·NYSE Arca·Cboe EDGX·MEMX·24X 정규거래소도 개시(±20%, 지정가만, Rule 611 미적용).', kr: 'NXT 프리/애프터(총 12시간)', ref: 'p2-ats' },
+  { term: 'Overnight Session', en: 'Overnight / Night Session (21:00~04:00 ET)', cat: '시장참여자·거래소', def: '야간 거래 세션. 2026년 12월 6일부터 Nasdaq·NYSE Arca·Cboe EDGX·MEMX·24X 정규거래소도 개시(±20%, 지정가만, Rule 611 미적용).', kr: 'NXT 08~20시·KRX 애프터마켓(16~20시, 2026.9 신설)', ref: 'p2-ats' },
 
   /* 청산·결제 */
   { term: 'DTCC', en: 'Depository Trust & Clearing Corporation', cat: '청산·결제', def: '1960년대 말 서류 위기 후 설립된 월가 공동 소유 민간 지주회사. NSCC·FICC·DTC를 자회사로 둡니다.', kr: 'KRX(CCP) + KSD(CSD) 이원', ref: 'p2-clearing' },
@@ -67,7 +67,7 @@ window.USCM.GLOSSARY = [
   { term: 'CNS', en: 'Continuous Net Settlement', cat: '청산·결제', def: '복수 거래소·TRF 적격 거래를 종목·회원별로 다자간 순액 상계(순상계율 약 98%). 인도 지연(FTD)은 익일 자동 이월.', kr: '다자간 차감 결제', ref: 'p2-clearing' },
   { term: 'FTD (인도 지연)', en: 'Fail to Deliver', cat: '청산·결제', def: '결제일에 매도자가 증권을 인도하지 못하는 상태. CNS에서 계약을 파기하지 않고 익일 포지션으로 자동 이월 관리합니다.', kr: '결제불이행(실물인도지연)', ref: 'p2-clearing' },
   { term: 'DVP', en: 'Delivery Versus Payment', cat: '청산·결제', def: '증권 인도와 대금 지급이 동시에 이루어지게 하여 결제 원금 리스크를 제거하는 최종 결제 방식입니다.', kr: '증권-대금 동시결제', ref: 'p2-clearing' },
-  { term: 'T+1 결제', en: 'T+1 Settlement Cycle', cat: '청산·결제', def: '거래일 다음 영업일에 결제를 완료하는 제도. 미국 주식시장은 2024년 5월 28일 T+2에서 T+1로 단축했습니다.', kr: '현행 T+2 유지', ref: 'p2-clearing' },
+  { term: 'T+1 결제', en: 'T+1 Settlement Cycle', cat: '청산·결제', def: '거래일 다음 영업일에 결제를 완료하는 제도. 미국 주식시장은 2024년 5월 28일 T+2에서 T+1로 단축했습니다.', kr: '현행 T+2 (2028년 중 T+1 전환 로드맵 추진)', ref: 'p2-clearing' },
   { term: 'GCM / DCM / NCM', en: 'General / Direct / Non-Clearing Member', cat: '청산·결제', def: '청산회원 3계층. GCM(타사 대행 가능), DCM(자기/자사 고객만), NCM(비청산 Introducing Broker, GCM 경유).', kr: '대부분 증권사 직접 결제회원', ref: 'p2-members' },
 
   /* 주문흐름·라우팅 */
@@ -76,7 +76,7 @@ window.USCM.GLOSSARY = [
   { term: '외부화', en: 'Externalization', cat: '주문흐름·라우팅', def: 'Wholesaler가 독성 주문(Toxic Flow)을 거부·외부 라우팅하거나, 내부화 재고 위험 초과 시 외부 시장에서 청산하는 행위.', kr: '해당 없음', ref: 'p3-retail' },
   { term: 'Clean Flow / Toxic Flow', en: 'Uninformed vs. Informed/Toxic Flow', cat: '주문흐름·라우팅', def: 'Clean은 비지향성 소액 리테일 주문(내부화 수익원), Toxic은 정보 우위·대량·선물 동조 주문(역선택 위험, 외부 라우팅).', kr: '장내 단일 경합(분리 없음)', ref: 'p3-retail' },
   { term: '독성 평가', en: 'Toxicity Scoring', cat: '주문흐름·라우팅', def: 'Wholesaler 엔진이 주문 크기(50~100주 vs 5,000주+)와 CME E-mini/ITCH 모멘텀을 μs 단위로 평가하는 절차.', kr: '해당 없음', ref: 'p3-retail' },
-  { term: '가격 개선', en: 'Price Improvement', cat: '주문흐름·라우팅', def: 'NBBO 그대로 체결될 때 대비 절감한 비용. 매수 `NBO − 체결가`, 매도 `체결가 − NBB`.', kr: 'NXT 중간가 호가 등', ref: 'p1-reg-nms' },
+  { term: '가격 개선', en: 'Price Improvement', cat: '주문흐름·라우팅', def: 'NBBO 그대로 체결될 때 대비 절감한 비용. 매수 `NBO − 체결가`, 매도 `체결가 − NBB`.', kr: 'KRX·NXT 중간가 호가 등', ref: 'p1-reg-nms' },
   { term: '유효 스프레드', en: 'Effective Spread', cat: '주문흐름·라우팅', def: 'Rule 605 지표. 매수 `2×(체결가 − NBBO 중간가)`, 매도 `2×(NBBO 중간가 − 체결가)`. 중간가 체결 시 0.', kr: '거래비용 분석 지표', ref: 'p1-reg-nms' },
   { term: '슬리피지', en: 'Slippage', cat: '주문흐름·라우팅', def: '기대 가격과 실제 체결가의 차이. 직접 슬리피지 외에 미체결 기회비용(IS)과 역선택 위험도 포함됩니다.', kr: '체결가 괴리/시장충격', ref: 'p3-institutional' },
   { term: '역선택 위험', en: 'Adverse Selection Risk', cat: '주문흐름·라우팅', def: '정보 우위 참여자에게 지정가 호가가 체결된 직후 시장 가격이 불리하게 움직여 평가 손실이 발생하는 위험.', kr: '유동성 공급자 역선택', ref: 'p3-institutional' },
@@ -84,7 +84,7 @@ window.USCM.GLOSSARY = [
   { term: '모 주문 / 자 주문', en: 'Parent Order / Child Order', cat: '주문흐름·라우팅', def: '기관의 거대 원주문(Parent)을 시장충격 방지를 위해 알고리즘으로 수백~수천 개로 쪼갠 개별 실행 주문(Child).', kr: '알고리즘 분할 주문', ref: 'p3-institutional' },
   { term: 'VWAP / TWAP / POV / IS', en: 'Execution Algorithms', cat: '주문흐름·라우팅', def: '대표 Slicing 알고리즘: 거래량가중(VWAP), 시간가중(TWAP), 실시간 거래량 비율(POV), 도착가 대비 슬리피지 최소(IS).', kr: '기관 알고리즘 매매', ref: 'p3-institutional' },
   { term: 'Waterfall Routing', en: 'Dark-First Waterfall Routing', cat: '주문흐름·라우팅', def: '자주문을 Lit 호가창에 바로 노출하지 않고 내부화·다크풀(Midpoint Peg) → Lit 거래소 순으로 계층 탐색하는 방식.', kr: 'KRX/NXT 2원 SOR', ref: 'p3-institutional' },
-  { term: 'Midpoint Peg', en: 'Midpoint Peg Order (Hidden)', cat: '주문흐름·라우팅', def: '실시간 NBBO 중간가를 추종하는 비표시 지정가 주문. 스프레드 절반 절약 및 Sub-penny 가격개선을 제공합니다.', kr: 'NXT 중간가 호가(표시 방식 상이)', ref: 'p3-hft' },
+  { term: 'Midpoint Peg', en: 'Midpoint Peg Order (Hidden)', cat: '주문흐름·라우팅', def: '실시간 NBBO 중간가를 추종하는 비표시 지정가 주문. 스프레드 절반 절약 및 Sub-penny 가격개선을 제공합니다.', kr: 'KRX·NXT 중간가 호가(2025.3 동시 도입)', ref: 'p3-hft' },
   { term: 'Iceberg (Reserve Order)', en: 'Reserve / Iceberg Order', cat: '주문흐름·라우팅', def: '대량 주문의 일부 수량(예: 100주)만 호가창에 노출하고 나머지(1,000주)는 숨겨 대기시키는 주문 유형.', kr: 'KRX 숨겨진 수량 주문', ref: 'p3-institutional' },
   { term: 'Ping Order (탐침 호가)', en: 'Ping Order', cat: '주문흐름·라우팅', def: 'HFT가 다크풀에 숨은 대형 기관 주문의 존재를 탐지하기 위해 100주 등 소량으로 던져보는 정찰 주문.', kr: '탐침 호가', ref: 'p3-institutional' },
   { term: 'ISO', en: 'Intermarket Sweep Order', cat: '주문흐름·라우팅', def: '타 거래소 모든 보호호가 동시 소진 주문을 발주자가 책임지고 냈음을 선언하는 특수 플래그(FIX Tag 18=f). Trade-through 면책.', kr: '한국 제도상 없음', ref: 'p3-institutional' },
@@ -100,7 +100,7 @@ window.USCM.GLOSSARY = [
   { term: 'FIX / OUCH / ITCH', en: 'Trading & Market Data Protocols', cat: '주문흐름·라우팅', def: 'FIX는 텍스트 기반 표준 주문 프로토콜, OUCH(주문)와 ITCH(시세)는 나노초 지연을 위한 Nasdaq 초경량 바이너리 프로토콜.', kr: 'KRX Exture/FIX 프로토콜', ref: 'p3-hft' },
 
   /* 가격안정·경매 */
-  { term: 'MWCB', en: 'Market-Wide Circuit Breakers', cat: '가격안정·경매', def: 'S&P 500 전일 종가 대비 -7%/-13%(15분 정지, 15:25 이후 미발동)/-20%(당일 종료) 기준 전 시장 매매정지 장치.', kr: '한국 CB (-8%/-15%/-20%, 20분+10분)', ref: 'p4-stabilization' },
+  { term: 'MWCB', en: 'Market-Wide Circuit Breakers', cat: '가격안정·경매', def: 'S&P 500 전일 종가 대비 -7%/-13%(15분 정지, 15:25 이후 미발동)/-20%(당일 종료) 기준 전 시장 매매정지 장치.', kr: '한국 CB (-8%/-15%/-20%, 14:50 이후 1·2단계 미발동, KRX·NXT 연동)', ref: 'p4-stabilization' },
   { term: 'LULD', en: 'Limit-Up / Limit-Down', cat: '가격안정·경매', def: '직전 5분 적격 체결 평균 기준 동적 밴드 도달 후 15초 지속 시 5분간 전 시장 매매정지(Trading Pause)를 발동합니다. 15:50~16:00 정지 종목은 장중 재개 없이 16:00 종가 경매로 종가를 결정합니다.', kr: '정적·동적 VI (2분 단일가)', ref: 'p4-stabilization' },
   { term: 'LULD Closing Cross', en: 'Nasdaq Rule 4754(b)(6)', cat: '가격안정·경매', def: '15:50~16:00 사이 LULD Trading Pause 종목을 LULD Halt Cross 없이 병합해 Benchmark Price 범위 내에서 16:00 정각에 연장 없이 체결하는 Nasdaq 특수 종가 트랙입니다.', kr: '종가 동시호가 수렴', ref: 'p4-nasdaq-auction' },
   { term: 'Hybrid Closing Cross', en: 'Nasdaq Rule 4754(b)(7)', cat: '가격안정·경매', def: '15:50~16:00 사이 LULD 외 규정 열거 사유(MWCB 제외) Trading Halt 종목을 Threshold Price 범위(max($1, Ref×비율), $1 이하는 $0.50) 내에서 16:00 정각 체결하는 Nasdaq 특수 트랙입니다.', kr: '매매거래정지 종목 종가 처리', ref: 'p4-nasdaq-auction' },
@@ -125,11 +125,11 @@ window.USCM.GLOSSARY = [
 
   /* 한국 비교 용어 */
   { term: '자본시장법', en: 'Financial Investment Services & Capital Markets Act', cat: '한국 비교 용어', def: '한국의 발행·유통·금융투자업·파생상품을 통합 규율하는 단일 기본법(2009년 시행).', kr: '미국 1933/1934/1940년 법 통합 대응', ref: 'p1-legal-system' },
-  { term: 'KRX (한국거래소)', en: 'Korea Exchange', cat: '한국 비교 용어', def: '한국 유일의 정규거래소 겸 파생시장 운영·CCP 청산기관. 현·선물 통합 매칭엔진이 부산 데이터센터에 위치합니다.', kr: '미국 정규거래소 + NSCC 결합', ref: 'p2-regulators' },
-  { term: 'NXT (넥스트레이드)', en: 'Nextrade (Korea ATS)', cat: '한국 비교 용어', def: '2025년 3월 출범한 한국 최초의 대체거래소(ATS). Lit 투명 시장, 프리/애프터 12시간 거래, 점유율 15%/30% 상한 적용.', kr: '미국 Lit ECN 유사(다크풀 불허)', ref: 'p1-reg-ats' },
-  { term: 'KSD (한국예탁결제원)', en: 'Korea Securities Depository', cat: '한국 비교 용어', def: '한국의 중앙예탁기관(CSD). 전자증권 등록·계좌대체·결제·권리행사 처리를 담당합니다.', kr: '미국 DTC에 대응', ref: 'p2-clearing' },
+  { term: 'KRX (한국거래소)', en: 'Korea Exchange', cat: '한국 비교 용어', def: '한국 유일의 정규거래소 겸 파생시장 운영·CCP 청산기관. 2025.12~2026.2 한시 Maker/Taker 차등 수수료 도입, 2026.9.14 애프터마켓(16:00~20:00) 신설 및 시간외단일가 폐지.', kr: '미국 정규거래소 + NSCC 결합', ref: 'p2-regulators' },
+  { term: 'NXT (넥스트레이드)', en: 'Nextrade (Korea ATS)', cat: '한국 비교 용어', def: '2025년 3월 출범한 한국 최초의 대체거래소(ATS). Lit 투명 시장, 프리/애프터 12시간 거래, Maker/Taker 차등 수수료. 법령상 15%/30% 상한 중 종목별 30% 룰은 금융위 비조치의견서(2025.9~)로 유예.', kr: '미국 Lit ECN 유사(다크풀 불허)', ref: 'p1-reg-ats' },
+  { term: 'KSD (한국예탁결제원)', en: 'Korea Securities Depository', cat: '한국 비교 용어', def: '한국의 중앙예탁기관(CSD). 전자증권 등록·계좌대체·결제·권리행사 처리를 담당하며 2028년 중 T+1 전환 로드맵을 추진 중입니다.', kr: '미국 DTC에 대응', ref: 'p2-clearing' },
   { term: 'KOFIA (금융투자협회)', en: 'Korea Financial Investment Association', cat: '한국 비교 용어', def: '한국 금융투자업자의 자율규제기구. K-OTC 운영 및 영업행위 자율규제·자격 관리를 수행합니다.', kr: '미국 FINRA에 대응', ref: 'p1-reg-nms' },
-  { term: 'VI (변동성완화장치)', en: 'Volatility Interruption', cat: '한국 비교 용어', def: '개별 종목 정적(±10%)·동적(±2~6%) 가격 괴리 시 2분간 단일가매매로 전환해 급변동을 완화하는 한국 제도.', kr: '미국 LULD(15초→5분 정지) 대응', ref: 'p4-stabilization' },
+  { term: 'VI (변동성완화장치)', en: 'Volatility Interruption', cat: '한국 비교 용어', def: '개별 종목 정적(±10%)·동적(±3~6% 등) 가격 괴리 시 2분간 단일가매매로 전환해 급변동을 완화하는 한국 제도(KRX 정규장·애프터마켓 및 NXT 적용).', kr: '미국 LULD(15초→5분 정지) 대응', ref: 'p4-stabilization' },
   { term: '사이드카', en: 'Sidecar', cat: '한국 비교 용어', def: '선물가격 급등락 시 5분간 프로그램매매 호가 효력을 정지시켜 현물시장으로의 충격 전이를 완화하는 한국 제도.', kr: '미국 별도 사이드카 없음', ref: 'p4-stabilization' },
   { term: '가격제한폭 (±30%)', en: 'Daily Price Limit (±30%)', cat: '한국 비교 용어', def: '한국 주식시장의 하루 상·하한가 제한(전일 종가 대비 ±30%). 미국 주식시장에는 일일 가격제한폭이 없습니다.', kr: '미국: 무제한 (MWCB/LULD로 제어)', ref: 'p4-stabilization' }
 ];

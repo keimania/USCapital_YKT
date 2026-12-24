@@ -289,7 +289,8 @@ window.USCM = window.USCM || {};
         segs: [
           { s: 8.5, e: 9, c: 'var(--c-5)', lbl: '시' },
           { s: 9, e: 15.33, c: 'var(--c-1)', lbl: '정규장 (단일가 중단)' },
-          { s: 15.33, e: 15.5, c: 'var(--c-5)', lbl: '' }
+          { s: 15.33, e: 15.5, c: 'var(--c-5)', lbl: '' },
+          { s: 16, e: 20, c: 'var(--c-2)', lbl: 'After (26.9~)' }
         ]
       },
       {
@@ -297,7 +298,7 @@ window.USCM = window.USCM || {};
         segs: [
           { s: 8, e: 8.83, c: 'var(--c-3)', lbl: 'Pre' },
           { s: 9, e: 15.33, c: 'var(--c-2)', lbl: 'Main (단일가 중 정지)' },
-          { s: 15.67, e: 20, c: 'var(--c-2)', lbl: 'After' }
+          { s: 15.5, e: 20, c: 'var(--c-2)', lbl: '종가·After' }
         ]
       }
     ];
@@ -327,7 +328,7 @@ window.USCM = window.USCM || {};
     container.innerHTML =
       '<div class="chart-card">' +
         '<div class="chart-head">' +
-          '<div><h4 class="chart-title">24시간 거래 세션 비교: 미국(ET) vs. 한국(KST)</h4><p class="chart-sub">2026년 12월 6일~ 정규거래소(Nasdaq·NYSE Arca·Cboe EDGX·MEMX·24X) 21:00~04:00 Overnight 개시 반영. 각 현지 시각 기준</p></div>' +
+          '<div><h4 class="chart-title">24시간 거래 세션 비교: 미국(ET) vs. 한국(KST)</h4><p class="chart-sub">미국: 2026.12.6~ 정규거래소 21:00~04:00 Overnight 개시 / 한국: 2026.9.14~ KRX 시간외단일가 폐지 및 16:00~20:00 애프터마켓 개시 반영 (각 현지 시각 기준)</p></div>' +
         '</div>' +
         '<div class="chart-svg-wrap"><svg viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="미국 및 한국 거래시간 타임라인">' + svg + '</svg></div>' +
         '<div class="chart-legend">' +
