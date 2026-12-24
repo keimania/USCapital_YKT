@@ -101,7 +101,11 @@ window.USCM.GLOSSARY = [
 
   /* 가격안정·경매 */
   { term: 'MWCB', en: 'Market-Wide Circuit Breakers', cat: '가격안정·경매', def: 'S&P 500 전일 종가 대비 -7%/-13%(15분 정지, 15:25 이후 미발동)/-20%(당일 종료) 기준 전 시장 매매정지 장치.', kr: '한국 CB (-8%/-15%/-20%, 20분+10분)', ref: 'p4-stabilization' },
-  { term: 'LULD', en: 'Limit-Up / Limit-Down', cat: '가격안정·경매', def: '직전 5분 적격 체결 평균 기준 동적 밴드 도달 후 15초 지속 시 5분간 전 시장 단일종목 매매정지(Trading Pause)를 발동합니다.', kr: '정적·동적 VI (2분 단일가)', ref: 'p4-stabilization' },
+  { term: 'LULD', en: 'Limit-Up / Limit-Down', cat: '가격안정·경매', def: '직전 5분 적격 체결 평균 기준 동적 밴드 도달 후 15초 지속 시 5분간 전 시장 매매정지(Trading Pause)를 발동합니다. 15:50~16:00 정지 종목은 장중 재개 없이 16:00 종가 경매로 종가를 결정합니다.', kr: '정적·동적 VI (2분 단일가)', ref: 'p4-stabilization' },
+  { term: 'LULD Closing Cross', en: 'Nasdaq Rule 4754(b)(6)', cat: '가격안정·경매', def: '15:50~16:00 사이 LULD Trading Pause 종목을 LULD Halt Cross 없이 병합해 Benchmark Price 범위 내에서 16:00 정각에 연장 없이 체결하는 Nasdaq 특수 종가 트랙입니다.', kr: '종가 동시호가 수렴', ref: 'p4-nasdaq-auction' },
+  { term: 'Hybrid Closing Cross', en: 'Nasdaq Rule 4754(b)(7)', cat: '가격안정·경매', def: '15:50~16:00 사이 LULD 외 규정 열거 사유(MWCB 제외) Trading Halt 종목을 Threshold Price 범위(max($1, Ref×비율), $1 이하는 $0.50) 내에서 16:00 정각 체결하는 Nasdaq 특수 트랙입니다.', kr: '매매거래정지 종목 종가 처리', ref: 'p4-nasdaq-auction' },
+  { term: 'Display Only Period', en: 'Nasdaq Halt Cross Display Only Period', cat: '가격안정·경매', def: 'LULD·MWCB Halt Cross 종료 시점 예상 체결가가 Auction Collar 이탈 또는 불균형 미해소 시 Collar를 넓히며 5분 단위로 연장하는 호가 접수·공표 구간입니다.', kr: '단일가 임의연장 구간', ref: 'p4-stabilization' },
+  { term: 'Rule 4121 (MWCB 연장)', en: 'Nasdaq Rule 4121 (MWCB Reopening)', cat: '가격안정·경매', def: 'MWCB 정지 후 재개 시 불균형이 있으면 5분 단위로 연장하고 불균형 쪽 Collar를 기준가의 5%(주가 $3 이하는 $0.15)씩 확대하는 규정입니다(15:50 기한 미명시, Hybrid Closing 대상 제외).', kr: 'CB 20분 정지 후 10분 단일가', ref: 'p4-nasdaq-auction' },
   { term: 'Limit State', en: 'LULD Limit State', cat: '가격안정·경매', def: 'NBB가 상한 밴드 또는 NBO가 하한 밴드에 도달해 머무는 상태. 15초 내 미복귀 시 5분 Trading Pause로 전환됩니다.', kr: 'VI 발동 직전 괴리 상태', ref: 'p4-stabilization' },
   { term: 'Auction Collar', en: 'Auction Collar', cat: '가격안정·경매', def: '경매 잠정 체결가가 기준가 대비 일정 허용 범위를 벗어나지 못하게 통제하는 장치. 이탈 시 5분 연장 또는 DMM 개입.', kr: '단일가 임의연장/VI', ref: 'p4-stabilization' },
   { term: 'Price Display Sliding', en: 'Price Display Sliding (Price to Comply)', cat: '가격안정·경매', def: '타 시장 보호호가와 잠김/교차 방지를 위해 실제 매칭가(Working)는 유지하고 SIP 공개가(Display)만 1틱 밀어 게시하는 기법.', kr: '대응 기법 없음', ref: 'p1-reg-nms' },

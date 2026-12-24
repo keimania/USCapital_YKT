@@ -157,7 +157,7 @@ window.USCM.COMPARISONS = [
     us: [
       '**일일 가격제한폭 없음**',
       '**MWCB**: S&P 500 `-7% / -13% / -20%` (1·2단계 15분 정지, 15:25 이후 미발동 / 3단계 당일 종료)',
-      '**LULD**: 직전 5분 평균 기준 동적 밴드 도달 15초 지속 → **5분 전 시장 매매정지** 후 상장거래소 재개 단일가'
+      '**LULD**: 직전 5분 평균 기준 동적 밴드 도달 15초 지속 → **5분 전 시장 매매정지** 후 상장거래소 재개 단일가 (단, **15:50~16:00 정지 종목은 장중 재개·연장 없이 `16:00` 종가 경매로 종가 확정**)'
     ],
     kr: [
       '전일 종가 대비 **±30% 일일 가격제한폭** 존재',
@@ -188,8 +188,8 @@ window.USCM.COMPARISONS = [
     title: '12. 시가·종가 경매 방식 및 동시성',
     us: [
       '상장거래소가 독점 수행하되 **경매 중에도 접속체결 병행** (NYSE XNYS Tape A 시가 세션 제외; MWCB/LULD Halt는 전면 중단)',
-      '**Nasdaq**: 100% 전자 Cross, Late LOO/LOC Sliding, IO 상쇄, 정상 시 정각 즉시 체결',
-      '**NYSE**: DMM 재량 + Floor **D-Order**(스텔스 재량) + **Parity(1/N) 배분** + 일상적 수십 초 지연 가능'
+      '**Nasdaq(XNAS)**: 100% 전자 Cross, Late LOO/LOC Sliding, IO 상쇄, 15:50~16:00 정지 시 `LULD / Hybrid Closing Cross`로 16:00 정각 실행',
+      '**NYSE(XNYS)**: DMM 재량 + Floor **D-Order**(스텔스 재량) + **Parity(1/N) 배분**, 15:50 이후 Reopening 미실시·16:00 Closing 직행(DMM Manual Close 지연 가능)'
     ],
     kr: [
       'KRX 시가(`08:30~09:00`)·종가(`15:20~15:30`) 단일가 중 **KRX 접속체결 및 NXT(ATS) 거래 전면 중단**',

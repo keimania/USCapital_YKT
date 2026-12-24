@@ -1,6 +1,7 @@
 /* ==========================================================================
-   USCapital_YKT — Application Core (Router, Renderer, Search, Popover, Theme)
-   Zero-build classic JS using window.USCM namespace
+   USCapital_YKT · Market Atlas Application Core (2026.12.23)
+   Air-gapped zero-dependency SPA: Home, Reading, 8 Labs, Compare, Glossary,
+   Global Search, Bookmarks, Inline Term Popover, Light/Dark Theme
    ========================================================================== */
 (function () {
   'use strict';
@@ -13,21 +14,49 @@
   var LABS = USCM.LABS || {};
   var LAB_LIST = USCM.LAB_LIST || [];
 
-  var LS_READ = 'uscm_read_sections_v1';
-  var LS_THEME = 'uscm_theme_v1';
+  var LS_READ = 'uscm_read_sections_v2';
+  var LS_SAVED = 'uscm_saved_sections_v2';
+  var LS_LAST = 'uscm_last_section_v2';
+  var LS_THEME = 'uscm_theme_v2';
 
-  /* Flatten all sections for prev/next & lookup */
+  /* Flatten all sections for lookup, prev/next, and search */
   var ALL_SECTIONS = [];
   var SECTION_MAP = {};
-  PARTS.forEach(function (part) {
+  PARTS.forEach(function (part, pIdx) {
+    part.pIdx = pIdx;
     part.sections.forEach(function (sec) {
-      var entry = { part: part, sec: sec };
+      var entry = { part: part, pIdx: pIdx, sec: sec };
       ALL_SECTIONS.push(entry);
       SECTION_MAP[sec.id] = entry;
     });
   });
 
-  /* Helpers */
+  /* Storage helpers (safe in strict sandbox / file://) */
+  function loadList(key) {
+    try {
+      var raw = localStorage.getItem(key);
+      if (raw) {
+        var arr = JSON.parse(raw);
+        if (Array.isArray(arr)) return arr;
+      }
+    } catch (e) {}
+    return [];
+  }
+  function saveJson(key, val) {
+    try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+  }
+  function loadStr(key) {
+    try { return localStorage.getItem(key) || ''; } catch (e) { return ''; }
+  }
+  function saveStr(key, val) {
+    try { localStorage.setItem(key, val); } catch (e) {}
+  }
+
+  var readSet = new Set(loadList(LS_READ));
+  var savedIds = loadList(LS_SAVED).filter(function (id) { return !!SECTION_MAP[id]; });
+  var lastSectionId = SECTION_MAP[loadStr(LS_LAST)] ? loadStr(LS_LAST) : '';
+
+  /* String & Formatting Helpers */
   function esc(str) {
     return String(str == null ? '' : str)
       .replace(/&/g, '&amp;')
@@ -46,119 +75,149 @@
 
   function slugify(text, idx) {
     var base = String(text || '').toLowerCase().replace(/[^a-z0-9가-힣]+/g, '-').replace(/^-|-$/g, '');
-    return 'sec-' + (base ? base.slice(0, 36) : 'h') + '-' + idx;
+    return 'sec-' + (base ? base.slice(0, 34) : 'h') + '-' + idx;
   }
 
-  function loadReadSet() {
-    try {
-      var raw = localStorage.getItem(LS_READ);
-      if (raw) return new Set(JSON.parse(raw));
-    } catch (e) {}
-    return new Set();
+  /* Crisp Inline SVG Icons */
+  function icon(name, size) {
+    var s = size || 18;
+    var paths = {
+      right: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+      next: '<path d="M9 6l6 6-6 6"/>',
+      x: '<path d="M18 6L6 18M6 6l12 12"/>',
+      mark: '<path d="M6 4h12v17l-6-4-6 4V4z"/>',
+      book: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22.5V5.5z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/>',
+      scale: '<path d="M12 3v18M5 7h14M3 13l2.5-6L8 13a2.7 2.7 0 0 1-5 0zM16 13l2.5-6L21 13a2.7 2.7 0 0 1-5 0z"/>',
+      users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="3.5"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a3.5 3.5 0 0 1 0 6.74"/>',
+      flow: '<circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M7.5 6h9M6.5 8l4.5 7.5M17.5 8L13 15.5"/>',
+      clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
+      download: '<path d="M12 3v12M7 10l5 5 5-5M4 20h16"/>',
+      lab: '<path d="M9 3h6M10 3v6l-5.2 8.7A2 2 0 0 0 6.5 21h11a2 2 0 0 0 1.7-3.3L14 9V3"/>'
+    };
+    return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (paths[name] || '') + '</svg>';
   }
 
-  function saveReadSet(set) {
-    try {
-      localStorage.setItem(LS_READ, JSON.stringify(Array.from(set)));
-    } catch (e) {}
-  }
-
-  var readSet = loadReadSet();
+  var PART_ICONS = ['scale', 'users', 'flow', 'clock'];
 
   /* DOM References */
-  var shell = document.querySelector('.app-shell');
-  var viewRoot = document.getElementById('view-root');
-  var sidebar = document.getElementById('sidebar');
-  var sidebarContent = document.getElementById('sidebar-content');
-  var drawerBackdrop = document.getElementById('drawer-backdrop');
-  var menuToggle = document.getElementById('menu-toggle');
-  var sidebarClose = document.getElementById('sidebar-close');
-  var tocList = document.getElementById('toc-list');
-  var progressFill = document.getElementById('progress-fill');
-  var progressPct = document.getElementById('progress-pct');
+  var mainEl = document.getElementById('main');
+  var dialogEl = document.getElementById('app-dialog');
+  var marksBtn = document.getElementById('marks');
+  var markCountEl = document.getElementById('mark-count');
   var themeToggle = document.getElementById('theme-toggle');
-  var searchModal = document.getElementById('search-modal');
-  var searchOpen = document.getElementById('search-open');
-  var searchClose = document.getElementById('search-close');
-  var searchInput = document.getElementById('search-input');
-  var searchResults = document.getElementById('search-results');
   var popover = document.getElementById('glossary-popover');
   var popoverClose = document.getElementById('popover-close');
+  var isOfflineBundle = window.USCM_OFFLINE === true;
 
-  /* Theme */
+  function setPageTitle(base) {
+    document.title = base + (isOfflineBundle ? ' (폐쇄망 오프라인)' : '');
+  }
+
+  /* Offline footer visibility */
+  if (isOfflineBundle) {
+    var dlLink = document.getElementById('footer-offline-dl');
+    var offBadge = document.getElementById('footer-offline-badge');
+    if (dlLink) dlLink.hidden = true;
+    if (offBadge) offBadge.hidden = false;
+  }
+
+  /* Theme (Light default to match MarketAtlas, toggleable to Dark) */
   function initTheme() {
-    var saved = null;
-    try { saved = localStorage.getItem(LS_THEME); } catch (e) {}
-    var initial = saved || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    var saved = loadStr(LS_THEME);
+    var initial = saved === 'dark' ? 'dark' : 'light';
     document.documentElement.setAttribute('data-theme', initial);
   }
-
   themeToggle.addEventListener('click', function () {
-    var cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-    document.documentElement.setAttribute('data-theme', cur);
-    try { localStorage.setItem(LS_THEME, cur); } catch (e) {}
+    var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    saveStr(LS_THEME, next);
   });
 
-  /* Drawer */
-  function openDrawer() {
-    sidebar.classList.add('open');
-    drawerBackdrop.classList.add('open');
-    menuToggle.setAttribute('aria-expanded', 'true');
-  }
-  function closeDrawer() {
-    sidebar.classList.remove('open');
-    drawerBackdrop.classList.remove('open');
-    menuToggle.setAttribute('aria-expanded', 'false');
-  }
-  menuToggle.addEventListener('click', openDrawer);
-  sidebarClose.addEventListener('click', closeDrawer);
-  drawerBackdrop.addEventListener('click', closeDrawer);
-
-  /* Progress & Sidebar */
-  function updateProgress() {
-    var total = ALL_SECTIONS.length || 1;
-    var done = 0;
-    ALL_SECTIONS.forEach(function (e) { if (readSet.has(e.sec.id)) done++; });
-    var pct = Math.round((done / total) * 100);
-    progressPct.textContent = pct + '%';
-    progressFill.style.width = pct + '%';
+  function updateMarksBadge() {
+    var n = savedIds.length;
+    marksBtn.classList.toggle('chosen', n > 0);
+    markCountEl.textContent = String(n);
+    markCountEl.hidden = n === 0;
   }
 
-  function renderSidebar(activeNav, activeId) {
-    var html = '';
-    PARTS.forEach(function (part) {
-      html += '<div class="sb-group"><div class="sb-group-title"><span>' + esc(part.number) + ' · ' + esc(part.title) + '</span><span class="sb-group-pages">' + esc(part.pdfPages) + '</span></div>';
-      part.sections.forEach(function (sec) {
-        var isActive = activeNav === 'guide' && activeId === sec.id;
-        var isRead = readSet.has(sec.id);
-        html += '<a href="#guide/' + esc(sec.id) + '" class="sb-link' + (isActive ? ' active' : '') + (isRead ? ' read' : '') + '">' +
-          '<span class="sb-link-main"><span class="sb-num">' + esc(sec.number) + '</span><span>' + esc(sec.title) + '</span></span>' +
-          '<span class="sb-dot" title="' + (isRead ? '학습 완료' : '미완료') + '"></span>' +
-        '</a>';
-      });
-      html += '</div>';
-    });
-
-    html += '<div class="sb-group"><div class="sb-group-title"><span>특화 도구</span><span class="sb-group-pages">7 Labs</span></div>' +
-      '<a href="#labs/lab-sliding" class="sb-link' + (activeNav === 'labs' ? ' active' : '') + '"><span class="sb-link-main"><span class="sb-num">★</span><span>매칭 시각화 랩 (7종)</span></span></a>' +
-      '<a href="#compare" class="sb-link' + (activeNav === 'compare' ? ' active' : '') + '"><span class="sb-link-main"><span class="sb-num">⇄</span><span>한·미 제도 비교 매트릭스</span></span></a>' +
-      '<a href="#glossary" class="sb-link' + (activeNav === 'glossary' ? ' active' : '') + '"><span class="sb-link-main"><span class="sb-num">Aa</span><span>한/영 용어집 (' + GLOSSARY.length + '개)</span></span></a>' +
-    '</div>';
-
-    sidebarContent.innerHTML = html;
-    sidebarContent.querySelectorAll('a').forEach(function (a) {
-      a.addEventListener('click', closeDrawer);
-    });
-    updateProgress();
-  }
-
-  function updateActiveNavLinks(navName) {
-    document.querySelectorAll('[data-nav]').forEach(function (el) {
-      el.classList.toggle('active', el.getAttribute('data-nav') === navName);
+  function updateActiveNav(navKey) {
+    document.querySelectorAll('nav a[data-nav]').forEach(function (a) {
+      var active = a.getAttribute('data-nav') === navKey;
+      a.classList.toggle('active', active);
+      if (active) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
     });
   }
 
-  /* Declarative Block Renderer */
+  /* Custom Lightweight Geometric Hero Vector Artwork (Zero External Assets) */
+  function heroSvgArt() {
+    return (
+      '<svg viewBox="0 0 420 275" role="img" aria-label="미국 자본시장 호가창·경매·라우팅 개념 일러스트">' +
+        '<defs>' +
+          '<linearGradient id="h-card" x1="0" y1="0" x2="1" y2="1">' +
+            '<stop offset="0%" stop-color="var(--surface)" stop-opacity="0.98"/>' +
+            '<stop offset="100%" stop-color="var(--soft)" stop-opacity="0.94"/>' +
+          '</linearGradient>' +
+        '</defs>' +
+        '<!-- Soft ambient rings -->' +
+        '<circle cx="328" cy="64" r="68" fill="var(--blue)" opacity="0.09"/>' +
+        '<circle cx="96" cy="222" r="54" fill="#098677" opacity="0.08"/>' +
+        '<!-- Main Order Book / Cross Window -->' +
+        '<rect x="26" y="18" width="368" height="238" rx="18" fill="url(#h-card)" stroke="var(--line)" stroke-width="1.5"/>' +
+        '<rect x="26" y="18" width="368" height="36" rx="18" fill="var(--tint)" opacity="0.65"/>' +
+        '<rect x="26" y="38" width="368" height="16" fill="var(--tint)" opacity="0.65"/>' +
+        '<circle cx="46" cy="36" r="4.5" fill="#cc5a12" opacity="0.8"/>' +
+        '<circle cx="60" cy="36" r="4.5" fill="#098677" opacity="0.8"/>' +
+        '<circle cx="74" cy="36" r="4.5" fill="var(--blue)" opacity="0.8"/>' +
+        '<text x="92" y="40" font-size="11" font-weight="700" fill="var(--navy)" font-family="var(--font-mono)">NBBO · LULD · 16:00 CLOSING CROSS</text>' +
+        '<!-- Venue Liquidity Bars -->' +
+        '<text x="44" y="76" font-size="10.5" font-weight="700" fill="var(--muted)">MULTI-VENUE ROUTING &amp; AUCTION</text>' +
+        '<rect x="44" y="88" width="166" height="16" rx="4" fill="var(--soft)"/>' +
+        '<rect x="44" y="88" width="128" height="16" rx="4" fill="var(--blue)"/>' +
+        '<text x="220" y="100" font-size="10.5" font-weight="700" fill="var(--navy)" font-family="var(--font-mono)">XNAS Cross</text>' +
+        '<rect x="44" y="112" width="166" height="16" rx="4" fill="var(--soft)"/>' +
+        '<rect x="44" y="112" width="104" height="16" rx="4" fill="#098677"/>' +
+        '<text x="220" y="124" font-size="10.5" font-weight="700" fill="var(--navy)" font-family="var(--font-mono)">XNYS D-Order</text>' +
+        '<rect x="44" y="136" width="166" height="16" rx="4" fill="var(--soft)"/>' +
+        '<rect x="44" y="136" width="84" height="16" rx="4" fill="#7649ce"/>' +
+        '<text x="220" y="148" font-size="10.5" font-weight="700" fill="var(--navy)" font-family="var(--font-mono)">ATS / Dark</text>' +
+        '<!-- 15:50 -> 16:00 Timeline Callout -->' +
+        '<rect x="44" y="170" width="332" height="68" rx="11" fill="var(--warn-bg)" stroke="#cc5a12" stroke-opacity="0.35"/>' +
+        '<text x="58" y="190" font-size="10.5" font-weight="800" fill="var(--warn-ink)">2026.12.23 개정 · 15:50~16:00 LULD/Halt 특수 트랙</text>' +
+        '<line x1="60" y1="210" x2="358" y2="210" stroke="var(--line)" stroke-width="2"/>' +
+        '<rect x="148" y="202" width="114" height="16" rx="8" fill="var(--blue)"/>' +
+        '<text x="205" y="213" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">정지 유지 (Reopen 생략)</text>' +
+        '<circle cx="262" cy="210" r="6" fill="#098677" stroke="var(--surface)" stroke-width="2"/>' +
+        '<text x="262" y="230" text-anchor="middle" font-size="9.5" font-weight="800" fill="#098677">16:00 확정</text>' +
+        '<text x="330" y="214" text-anchor="middle" font-size="9" font-weight="700" fill="var(--danger-ink)">✗ 16:02연장없음</text>' +
+      '</svg>'
+    );
+  }
+
+  /* ========================================================================
+     TOC Accordion Builder (Shared by Reading Sidebar & Full TOC Modal)
+     ======================================================================== */
+  function buildTocHtml(activeSecId, openAll) {
+    return PARTS.map(function (part, pIdx) {
+      var containsActive = part.sections.some(function (s) { return s.id === activeSecId; });
+      return '<details class="p' + pIdx + '"' + (openAll || containsActive ? ' open' : '') + '>' +
+        '<summary>' + esc(part.number) + ' &nbsp; ' + esc(part.title) + '</summary>' +
+        part.sections.map(function (sec) {
+          var isAct = sec.id === activeSecId;
+          var isDone = readSet.has(sec.id);
+          return '<a class="toc' + (isAct ? ' active' : '') + '" href="#guide/' + esc(sec.id) + '">' +
+            '<small>' + esc(sec.number) + '</small>' +
+            '<span>' + esc(sec.title) + '</span>' +
+            (openAll ? '<small>' + esc(sec.pdfPage) + '</small>' : (isDone ? '<span class="toc-done" title="학습 완료"></span>' : '')) +
+          '</a>';
+        }).join('') +
+      '</details>';
+    }).join('');
+  }
+
+  /* ========================================================================
+     Declarative Article Block Renderer (100% of Part 1–4 Content)
+     ======================================================================== */
   function renderListItems(items) {
     return items.map(function (it) {
       if (typeof it === 'string') return '<li>' + fmt(it) + '</li>';
@@ -174,16 +233,15 @@
 
   function renderBlocks(blocks, mountQueue) {
     var html = '';
-    var tocItems = [];
+    var headings = [];
     blocks.forEach(function (b, idx) {
       if (!b) return;
       if (b.type === 'h3') {
         var id3 = slugify(b.text, idx);
-        tocItems.push({ id: id3, text: b.text, depth: 3 });
+        headings.push({ id: id3, text: b.text });
         html += '<h3 id="' + id3 + '">' + fmt(b.text) + '</h3>';
       } else if (b.type === 'h4') {
         var id4 = slugify(b.text, idx);
-        tocItems.push({ id: id4, text: b.text, depth: 4 });
         html += '<h4 id="' + id4 + '">' + fmt(b.text) + '</h4>';
       } else if (b.type === 'p') {
         html += '<p>' + fmt(b.text) + '</p>';
@@ -192,8 +250,8 @@
         html += '<' + tag + ' class="content-list">' + renderListItems(b.items || []) + '</' + tag + '>';
       } else if (b.type === 'table') {
         html += '<div class="table-section">' +
-          (b.caption ? '<div class="table-caption">📊 ' + esc(b.caption) + '</div>' : '') +
-          '<div class="table-wrap"><table class="data-table"><thead><tr>' +
+          (b.caption ? '<div class="table-caption">' + esc(b.caption) + '</div>' : '') +
+          '<div class="tablebox"><table><thead><tr>' +
             (b.headers || []).map(function (h) { return '<th>' + fmt(h) + '</th>'; }).join('') +
           '</tr></thead><tbody>' +
             (b.rows || []).map(function (row) {
@@ -210,16 +268,16 @@
         '</div>';
       } else if (b.type === 'krCompare') {
         html += '<div class="kr-compare">' +
-          '<div class="kr-compare-head"><span class="kr-compare-badge">US vs KR</span><span>' + esc(b.title || '한국 제도 비교') + '</span></div>' +
-          '<div class="kr-compare-grid">' +
-            '<div class="kr-col kr-col-us"><div class="kr-col-label">🇺🇸 미국 (US)</div><ul>' + (b.us || []).map(function (x) { return '<li>' + fmt(x) + '</li>'; }).join('') + '</ul></div>' +
-            '<div class="kr-col kr-col-kr"><div class="kr-col-label">🇰🇷 한국 (KR)</div><ul>' + (b.kr || []).map(function (x) { return '<li>' + fmt(x) + '</li>'; }).join('') + '</ul></div>' +
+          '<div class="kr-compare-head"><span class="kr-compare-title">' + esc(b.title || '한국 제도 비교') + '</span><span class="kr-compare-badge">US vs KR</span></div>' +
+          '<div class="twocol">' +
+            '<div><span class="col-label">미국 (US)</span><ul>' + (b.us || []).map(function (x) { return '<li>' + fmt(x) + '</li>'; }).join('') + '</ul></div>' +
+            '<div><span class="col-label">한국 (KR)</span><ul>' + (b.kr || []).map(function (x) { return '<li>' + fmt(x) + '</li>'; }).join('') + '</ul></div>' +
           '</div>' +
-          (b.takeaway ? '<div class="kr-compare-takeaway"><strong>핵심 시사점:</strong> ' + fmt(b.takeaway) + '</div>' : '') +
+          (b.takeaway ? '<div class="kr-takeaway"><span><strong>핵심 시사점:</strong> ' + fmt(b.takeaway) + '</span></div>' : '') +
         '</div>';
       } else if (b.type === 'flow') {
         html += '<div class="flow-box">' +
-          (b.title ? '<div class="flow-title">↳ ' + esc(b.title) + '</div>' : '') +
+          (b.title ? '<div class="flow-title">' + esc(b.title) + '</div>' : '') +
           '<div class="flow-steps">' +
             (b.steps || []).map(function (st) {
               return '<div class="flow-step' + (st.highlight ? ' highlight' : '') + '">' +
@@ -240,7 +298,7 @@
         mountQueue.push({ type: 'lab', id: lid, key: b.labId });
       }
     });
-    return { html: html, tocItems: tocItems };
+    return { html: html, headings: headings };
   }
 
   function runMounts(mountQueue) {
@@ -252,27 +310,19 @@
     });
   }
 
-  /* Inline Glossary Popover & Safe Term Highlighting */
+  /* ========================================================================
+     Inline Glossary Popover & Safe First-Occurrence Term Annotator
+     ======================================================================== */
   var AUTO_TERMS = [
-    { key: 'NBBO', idx: GLOSSARY.findIndex(function (g) { return g.term === 'NBBO'; }) },
-    { key: 'SIP', idx: GLOSSARY.findIndex(function (g) { return g.term === 'SIP'; }) },
-    { key: 'PFOF', idx: GLOSSARY.findIndex(function (g) { return g.term === 'PFOF'; }) },
-    { key: 'VWAP', idx: GLOSSARY.findIndex(function (g) { return g.term.indexOf('VWAP') >= 0; }) },
-    { key: 'TWAP', idx: GLOSSARY.findIndex(function (g) { return g.term.indexOf('TWAP') >= 0; }) },
-    { key: 'ISO', idx: GLOSSARY.findIndex(function (g) { return g.term === 'ISO'; }) },
-    { key: 'SOR', idx: GLOSSARY.findIndex(function (g) { return g.term === 'SOR'; }) },
-    { key: 'LULD', idx: GLOSSARY.findIndex(function (g) { return g.term === 'LULD'; }) },
-    { key: 'MWCB', idx: GLOSSARY.findIndex(function (g) { return g.term === 'MWCB'; }) },
-    { key: 'DTCC', idx: GLOSSARY.findIndex(function (g) { return g.term === 'DTCC'; }) },
-    { key: 'NSCC', idx: GLOSSARY.findIndex(function (g) { return g.term === 'NSCC'; }) },
-    { key: 'NOII', idx: GLOSSARY.findIndex(function (g) { return g.term === 'NOII'; }) },
-    { key: 'D-Order', idx: GLOSSARY.findIndex(function (g) { return g.term === 'D-Order'; }) },
-    { key: 'DMM', idx: GLOSSARY.findIndex(function (g) { return g.term === 'DMM'; }) },
-    { key: 'FINRA', idx: GLOSSARY.findIndex(function (g) { return g.term === 'FINRA'; }) },
-    { key: 'CAT', idx: GLOSSARY.findIndex(function (g) { return g.term.indexOf('Rule 613') >= 0; }) },
-    { key: 'CQI', idx: GLOSSARY.findIndex(function (g) { return g.term === 'CQI'; }) },
-    { key: 'NXT', idx: GLOSSARY.findIndex(function (g) { return g.term.indexOf('NXT') >= 0; }) }
-  ].filter(function (t) { return t.idx >= 0; });
+    'NBBO', 'SIP', 'PFOF', 'VWAP', 'TWAP', 'ISO', 'SOR', 'LULD', 'MWCB',
+    'DTCC', 'NSCC', 'NOII', 'D-Order', 'DMM', 'FINRA', 'CQI',
+    'LULD Closing Cross', 'Hybrid Closing Cross', 'Display Only Period'
+  ].map(function (key) {
+    var idx = GLOSSARY.findIndex(function (g) {
+      return g.term === key || g.term.indexOf(key) === 0;
+    });
+    return { key: key, idx: idx };
+  }).filter(function (t) { return t.idx >= 0; });
 
   function showPopover(termIdx, anchorEl) {
     var g = GLOSSARY[termIdx];
@@ -283,21 +333,17 @@
     document.getElementById('popover-def').textContent = g.def;
     var krEl = document.getElementById('popover-kr');
     if (g.kr) {
-      krEl.textContent = '🇰🇷 한국 대응: ' + g.kr;
+      krEl.textContent = '한국 대응: ' + g.kr;
       krEl.hidden = false;
     } else {
       krEl.hidden = true;
     }
-    var link = document.getElementById('popover-link');
-    link.href = '#glossary';
     popover.hidden = false;
 
     var rect = anchorEl.getBoundingClientRect();
     var top = rect.bottom + 8;
-    var left = Math.min(window.innerWidth - 356, Math.max(12, rect.left));
-    if (top + 220 > window.innerHeight) {
-      top = Math.max(12, rect.top - 190);
-    }
+    var left = Math.min(window.innerWidth - 364, Math.max(12, rect.left));
+    if (top + 230 > window.innerHeight) top = Math.max(12, rect.top - 210);
     popover.style.top = top + 'px';
     popover.style.left = left + 'px';
   }
@@ -320,13 +366,12 @@
         if (['A', 'BUTTON', 'CODE', 'KBD', 'SCRIPT', 'STYLE', 'H1', 'H2', 'H3', 'H4', 'TH', 'TEXTAREA', 'INPUT'].indexOf(tag) >= 0) {
           return NodeFilter.FILTER_REJECT;
         }
-        if (p.closest && (p.closest('.lab-frame') || p.closest('.chart-card') || p.closest('.term-link'))) {
+        if (p.closest && (p.closest('.labbox') || p.closest('.chart-card') || p.closest('.term-link'))) {
           return NodeFilter.FILTER_REJECT;
         }
         return NodeFilter.FILTER_ACCEPT;
       }
     });
-
     var nodes = [];
     while (walker.nextNode()) nodes.push(walker.currentNode);
 
@@ -349,15 +394,9 @@
           span.setAttribute('role', 'button');
           span.textContent = m[2];
           (function (idx, el) {
-            el.addEventListener('click', function (ev) {
-              ev.stopPropagation();
-              showPopover(idx, el);
-            });
+            el.addEventListener('click', function (ev) { ev.stopPropagation(); showPopover(idx, el); });
             el.addEventListener('keydown', function (ev) {
-              if (ev.key === 'Enter' || ev.key === ' ') {
-                ev.preventDefault();
-                showPopover(idx, el);
-              }
+              if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); showPopover(idx, el); }
             });
           })(t.idx, span);
           frag.appendChild(span);
@@ -369,95 +408,205 @@
     });
   }
 
-  /* Scroll-Spy for Right TOC */
-  var spyObserver = null;
-  function setupToc(tocItems) {
-    if (spyObserver) { spyObserver.disconnect(); spyObserver = null; }
-    if (!tocItems.length) { tocList.innerHTML = ''; return; }
-    tocList.innerHTML = tocItems.map(function (it) {
-      return '<li><a href="#' + esc(it.id) + '" class="toc-link depth-' + it.depth + '" data-toc-id="' + esc(it.id) + '">' + esc(it.text) + '</a></li>';
-    }).join('');
-    tocList.querySelectorAll('.toc-link').forEach(function (a) {
-      a.addEventListener('click', function (ev) {
-        ev.preventDefault();
-        var target = document.getElementById(a.getAttribute('data-toc-id'));
-        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      });
-    });
+  /* ========================================================================
+     VIEW 1: HOME (Overview)
+     ======================================================================== */
+  function renderHome() {
+    updateActiveNav('overview');
+    setPageTitle('미국 자본시장 구조 · Market Atlas');
 
-    if ('IntersectionObserver' in window) {
-      spyObserver = new IntersectionObserver(function (entries) {
-        entries.forEach(function (en) {
-          if (en.isIntersecting) {
-            tocList.querySelectorAll('.toc-link').forEach(function (lnk) {
-              lnk.classList.toggle('active', lnk.getAttribute('data-toc-id') === en.target.id);
-            });
-          }
-        });
-      }, { rootMargin: '-80px 0px -65% 0px' });
-      tocItems.forEach(function (it) {
-        var el = document.getElementById(it.id);
-        if (el) spyObserver.observe(el);
-      });
-    }
-  }
+    var readCount = 0;
+    ALL_SECTIONS.forEach(function (e) { if (readSet.has(e.sec.id)) readCount++; });
+    var startHref = lastSectionId ? ('#guide/' + lastSectionId) : '#guide/p1-legal-system';
+    var startLabel = lastSectionId ? '이어서 읽기' : '본문 해설 읽기';
 
-  /* Views */
-  function renderOverview() {
-    shell.classList.add('wide-mode');
-    updateActiveNavLinks('overview');
-    renderSidebar('overview', '');
-    setupToc([]);
-
-    var partCards = PARTS.map(function (p) {
-      var chips = p.sections.map(function (s) {
-        return '<a href="#guide/' + esc(s.id) + '" class="part-chip">' + esc(s.number) + ' ' + esc(s.title) + '</a>';
+    var partCardsHtml = PARTS.map(function (p, i) {
+      var firstSec = p.sections[0] ? p.sections[0].id : 'p1-legal-system';
+      var topics = p.sections.slice(0, 3).map(function (s) {
+        return '<span class="card-topic">' + esc(s.title.split('(')[0].trim()) + '</span>';
       }).join('');
-      return '<div class="part-card">' +
-        '<div class="part-card-top"><span class="part-badge">' + esc(p.number) + '</span><span class="part-pages">' + esc(p.pdfPages) + '</span></div>' +
+      return '<a class="card p' + i + '" href="#guide/' + esc(firstSec) + '">' +
+        '<div class="flex"><span class="symbol">' + icon(PART_ICONS[i], 24) + '</span><span class="eyebrow">' + esc(p.number) + '</span></div>' +
         '<h3>' + esc(p.title) + '</h3>' +
         '<p>' + esc(p.subtitle) + '</p>' +
-        '<div class="part-chips">' + chips + '</div>' +
-      '</div>';
+        '<div class="card-topics">' + topics + '</div>' +
+        '<div class="split"><small>' + p.sections.length + '개 장 · 원문 ' + esc(p.pdfPages) + '</small>' + icon('right', 18) + '</div>' +
+      '</a>';
     }).join('');
 
-    var labCards = LAB_LIST.map(function (l) {
-      return '<a href="#labs/' + esc(l.id) + '" class="lab-preview-card">' +
-        '<span class="lab-preview-tag">' + esc(l.tag) + '</span>' +
+    var labCardsHtml = LAB_LIST.map(function (l, i) {
+      return '<a class="lab-mini-card' + (i === 0 ? ' featured' : '') + '" href="#labs/' + esc(l.id) + '">' +
+        '<span class="lab-mini-tag">' + esc(l.tag) + '</span>' +
         '<h4>' + esc(l.title) + '</h4>' +
         '<p>' + esc(l.desc) + '</p>' +
       '</a>';
     }).join('');
 
-    viewRoot.innerHTML =
+    var offlineBtnHtml = isOfflineBundle
+      ? '<button type="button" class="btn" data-op="refs">폐쇄망 오프라인 모드 안내</button>'
+      : '<a class="btn" href="USCapital_YKT_Offline.html" download="USCapital_YKT_Offline.html">' + icon('download', 17) + ' 폐쇄망 단일 HTML</a>';
+
+    mainEl.innerHTML =
       '<section class="hero">' +
-        '<div class="hero-inner">' +
-          '<div class="hero-eyebrow">USCAPITAL_YKT · 2026.12.21 FINAL 전권 구조화</div>' +
+        '<div class="hero-copy">' +
+          '<div class="eyebrow">US CAPITAL MARKET STRUCTURE · 2026.12.23 개정 (108쪽)</div>' +
           '<h1>미국 자본시장 구조<br>인터랙티브 아틀라스</h1>' +
-          '<p class="hero-desc">법규 체계(Reg NMS·ATS)부터 시장참여자(SEC·거래소·ATS·DTCC), 주문 흐름(Retail PFOF·ISO·HFT), 시가·종가 경매(Nasdaq Cross·NYSE D-Order)까지 107쪽 PDF 전 내용을 누락 없이 정리하고, <strong>한국 제도 대조</strong>·<strong>7개 매칭 시각화 랩</strong>·<strong>' + GLOSSARY.length + '개 한/영 용어집</strong>을 한곳에 담았습니다.</p>' +
-          '<div class="hero-actions">' +
-            '<a href="#guide/p1-legal-system" class="btn btn-primary">파트 I부터 학습 시작 →</a>' +
-            '<a href="#labs/lab-sliding" class="btn btn-ghost">매칭 시각화 랩 열기</a>' +
-            '<a href="#compare" class="btn btn-ghost">한·미 제도 비교</a>' +
+          '<p>연방 법규(Reg NMS·ATS)와 시장참여자(SEC·거래소·DTCC)부터 Order Flow(PFOF·ISO·HFT), 시가·종가 경매 및 <strong>LULD·MWCB × Closing Auction 특수 트랙</strong>까지 108쪽 원문 전체를 빠짐없이 구조화했습니다.</p>' +
+          '<div class="flex">' +
+            '<a class="btn primary" href="' + esc(startHref) + '">' + startLabel + ' ' + icon('right', 18) + '</a>' +
+            '<a class="btn" href="#labs/lab-close-halt">' + icon('lab', 17) + ' LULD·CB × Closing 랩</a>' +
+            offlineBtnHtml +
+          '</div>' +
+          '<div class="hero-metrics">' +
+            '<span><strong>4 Parts · 19장</strong> (전 108쪽 완역)</span>' +
+            '<span><strong>8종</strong> 매칭 시각화 랩</span>' +
+            '<span><strong>' + COMPARISONS.length + '개 축</strong> 한·미 비교</span>' +
+            '<span><strong>' + GLOSSARY.length + '개</strong> 한/영 용어집</span>' +
+            (readCount > 0 ? '<span>학습 진도 <strong>' + readCount + '/' + ALL_SECTIONS.length + '</strong></span>' : '') +
           '</div>' +
         '</div>' +
+        '<div class="hero-art">' + heroSvgArt() + '</div>' +
       '</section>' +
-      '<div class="kpi-grid">' +
-        '<div class="kpi-card"><div class="kpi-label">원문 수록 범위</div><div class="kpi-value">4 Parts · 107p</div><div class="kpi-sub">전 섹션·표·노트·팁·개정안 포함</div></div>' +
-        '<div class="kpi-card"><div class="kpi-label">매칭 시각화 랩</div><div class="kpi-value">7 Labs</div><div class="kpi-sub">ISO·D-Order·LULD·Sliding 직접 실험</div></div>' +
-        '<div class="kpi-card"><div class="kpi-label">한·미 제도 대조</div><div class="kpi-value">' + COMPARISONS.length + ' 개 영역</div><div class="kpi-sub">KRX·NXT(2025)·KSD·자본시장법 비교</div></div>' +
-        '<div class="kpi-card"><div class="kpi-label">한/영 용어집</div><div class="kpi-value">' + GLOSSARY.length + '+ Terms</div><div class="kpi-sub">본문 내 클릭 팝오버 자동 연동</div></div>' +
+
+      '<div class="revision-banner">' +
+        '<div class="revision-banner-text">' +
+          '<span class="rev-pill">2026.12.23 정정</span>' +
+          '<strong>LULD · MWCB와 Closing Auction 중복 처리 오류 교정 반영:</strong> <code>15:57</code> LULD Pause 발동 시 <code>16:02</code>까지 연장하지 않고, Nasdaq은 <strong>LULD/Hybrid Closing Cross (16:00 정각)</strong>, NYSE는 <strong>Reopening 생략 → 16:00 Closing Auction</strong>(DMM Manual Close 지연만 예외)으로 확정합니다.' +
+        '</div>' +
+        '<a class="btn small primary" href="#labs/lab-close-halt">충돌 시각화 바로 체험 →</a>' +
       '</div>' +
-      '<div class="section-heading-row"><h2>📚 파트별 전체 가이드</h2><a href="#guide/p1-legal-system">전체 읽기 →</a></div>' +
-      '<div class="part-grid">' + partCards + '</div>' +
-      '<div class="section-heading-row"><h2>⚡ 매칭·라우팅 인터랙티브 시각화 랩</h2><a href="#labs/lab-sliding">랩 전용 화면 →</a></div>' +
-      '<div class="lab-grid">' + labCards + '</div>' +
-      '<div class="feature-split">' +
-        '<a href="#compare" class="feature-banner"><h3>⇄ 한·미 자본시장 제도 비교 매트릭스</h3><p>법률, 감독기구, ATS·다크풀, SIP, 최선집행, 틱 크기, PFOF, 수수료, T+1 vs T+2, 가격안정화(LULD vs VI/±30%), 야간장, 경매 동시성 12개 축을 한눈에 대조합니다.</p></a>' +
-        '<a href="#glossary" class="feature-banner"><h3>Aa 한/영 용어집 (검색·카테고리·알파벳)</h3><p>U.S.C., NBBO, ISO, D-Order, Parity 등 핵심 미국 시장 용어와 한국 대응 개념을 즉시 검색하고, 본문 속 점선 밑줄 용어를 클릭해 팝오버로 확인하세요.</p></a>' +
+
+      '<div class="split section"><h2>파트별 전체 해설</h2><button type="button" class="more" data-op="toc">전체 목차 ' + icon('next', 15) + '</button></div>' +
+      '<div class="grid">' + partCardsHtml + '</div>' +
+
+      '<div class="split section"><h2>빠른 인터랙티브 체험</h2><a class="more" href="#labs/lab-close-halt">8종 매칭 랩 모두 보기 ' + icon('next', 15) + '</a></div>' +
+      '<div class="demo" id="home-demo"></div>' +
+
+      '<div class="split section"><h2>매칭·라우팅 시각화 랩 (8종)</h2><a class="more" href="#labs/lab-close-halt">전용 랩 화면 ' + icon('next', 15) + '</a></div>' +
+      '<div class="lab-cards-grid">' + labCardsHtml + '</div>' +
+
+      '<div class="home-split-banners">' +
+        '<a href="#compare" class="home-banner">' +
+          '<div class="eyebrow">US vs KOREA</div>' +
+          '<h3>한·미 자본시장 제도 12개 축 비교</h3>' +
+          '<p>법률 체계, 감독기구, ATS·NXT(2025), SIP, 최선집행, 틱 크기, PFOF, 수수료, T+1 vs T+2, 가격안정화(LULD vs VI), 23시간 야간장, 경매 동시성·종가 충돌을 한눈에 대조합니다.</p>' +
+          '<span class="banner-cta">한·미 비교 매트릭스 열기 →</span>' +
+        '</a>' +
+        '<a href="#glossary" class="home-banner">' +
+          '<div class="eyebrow">BILINGUAL GLOSSARY</div>' +
+          '<h3>한/영 용어집 (' + GLOSSARY.length + '개 핵심 용어)</h3>' +
+          '<p>NBBO, ISO, D-Order, LULD Closing Cross, Hybrid Closing Cross, Rule 4121 등 핵심 용어와 한국 대응 개념을 즉시 검색하고, 본문 속 점선 밑줄 용어를 클릭해 팝오버로 확인하세요.</p>' +
+          '<span class="banner-cta">한/영 용어집 검색하기 →</span>' +
+        '</a>' +
       '</div>';
+
+    mountHomeDemo(document.getElementById('home-demo'));
   }
 
+  /* Homepage Interactive Mini-Demo (Tab 1: 15:57 LULD × Closing / Tab 2: 3,000주 ISO Sweep) */
+  function mountHomeDemo(el) {
+    if (!el) return;
+    var mode = 'close'; // 'close' | 'iso'
+    var trig = '15:57'; // '15:24' | '15:52' | '15:57'
+    var isoQty = 3000;
+
+    function drawMiniIso(qty) {
+      var levels = [
+        { v: 'Nasdaq', p: 100.01, q: 500 }, { v: 'NYSE', p: 100.01, q: 300 }, { v: 'Cboe', p: 100.01, q: 200 },
+        { v: 'Nasdaq', p: 100.02, q: 1000 }, { v: 'NYSE', p: 100.02, q: 1000 },
+        { v: 'Cboe', p: 100.03, q: 1500 }
+      ];
+      var rem = qty, filled = 0, cost = 0;
+      var byV = { Nasdaq: { q: 1500, f: 0 }, NYSE: { q: 1300, f: 0 }, Cboe: { q: 1700, f: 0 } };
+      levels.forEach(function (lv) {
+        var take = Math.min(rem, lv.q);
+        byV[lv.v].f += take;
+        filled += take;
+        cost += take * lv.p;
+        rem -= take;
+      });
+      var avg = filled ? (cost / filled).toFixed(4) : '0.0000';
+      return '<div class="chart">' +
+        ['Nasdaq', 'NYSE', 'Cboe'].map(function (k) {
+          var o = byV[k];
+          return '<div class="barrow"><span>' + k + '</span><span class="track"><i style="width:' + Math.round((o.q / 1700) * 100) + '%"></i><u style="width:' + Math.round((o.f / 1700) * 100) + '%"></u></span><span>' + o.f.toLocaleString() + '주</span></div>';
+        }).join('') +
+      '</div>' +
+      '<div class="split mini-foot"><small>체결 ' + filled.toLocaleString() + '주 · 잔량 ' + rem.toLocaleString() + '주</small><b>평균 $' + avg + '</b></div>';
+    }
+
+    function draw() {
+      var leftHtml = '';
+      var rightHtml = '';
+
+      if (mode === 'close') {
+        var info = {
+          '15:24': { badge: 'MWCB Level 1 (-7%)', nasdaq: '15:39 재개 판단 → 불균형 시 Rule 4121 5분 연장(Collar 5% 확대). Hybrid 대상 제외!', nyse: '15:39 Reopening 진행 → 15:50 이후 미재개 시 정지 유지 16:00 Closing', time: '15:39 재개 시도' },
+          '15:52': { badge: 'LULD Pause (15:50~15:55)', nasdaq: 'LULD Closing Cross (Rule 4754(b)(6)) · 16:00 정각 실행 · First Ref 있으면 Late LOC 접수', nyse: '15:50 이후 Reopening 생략 · Reopening 호가 취소 · 16:00 Closing (최근 Reopening Collar)', time: '16:00:00 정각' },
+          '15:57': { badge: 'LULD Pause (원래 만료 16:02)', nasdaq: '16:02 연장 안 함! 16:00 정각 LULD Closing Cross 실행 (Benchmark 범위 내 확정)', nyse: '16:02 연장 안 함! 정지 유지 16:00 Closing (DMM Manual Close 지연만 별도 예외)', time: '16:00 (✗ 16:02 연장 없음)' }
+        }[trig];
+
+        leftHtml =
+          '<div class="eyebrow">2026.12.23 개정 핵심</div>' +
+          '<h3>15:57에 LULD Pause가 걸리면 종가 경매는 언제?</h3>' +
+          '<p>발동 시각을 눌러 Nasdaq(XNAS)과 NYSE(XNYS)의 16:00 종가 경매 특수 트랙 차이를 바로 확인해 보세요.</p>' +
+          '<a class="btn primary" href="#labs/lab-close-halt">전체 충돌 시뮬레이터 열기 ' + icon('right', 17) + '</a>';
+
+        rightHtml =
+          '<div class="split"><b>정지 발동 시각 선택</b><b>' + esc(info.time) + '</b></div>' +
+          '<div class="mini-pill-row">' +
+            '<button type="button" aria-pressed="' + (trig === '15:24') + '" data-demo-t="15:24">15:24 MWCB</button>' +
+            '<button type="button" aria-pressed="' + (trig === '15:52') + '" data-demo-t="15:52">15:52 LULD</button>' +
+            '<button type="button" aria-pressed="' + (trig === '15:57') + '" data-demo-t="15:57">15:57 LULD ★</button>' +
+          '</div>' +
+          '<div class="stage hit"><b>Nasdaq (XNAS) — ' + esc(info.badge) + '</b>' + esc(info.nasdaq) + '</div>' +
+          '<div class="stage hit"><b>NYSE (XNYS)</b>' + esc(info.nyse) + '</div>';
+      } else {
+        leftHtml =
+          '<div class="eyebrow">ORDER ROUTING · ISO</div>' +
+          '<h3>3,000주를 한 번에 사려면?</h3>' +
+          '<p>매수 수량 슬라이더를 움직여 3개 거래소(Nasdaq·NYSE·Cboe)의 보호호가를 ISO로 동시 격파하는 과정을 살펴보세요.</p>' +
+          '<a class="btn primary" href="#labs/lab-sor-iso">ISO · SOR 랩 열기 ' + icon('right', 17) + '</a>';
+
+        rightHtml =
+          '<label class="split" for="mini-iso-q"><b>ISO 매수 수량</b><b id="mini-iso-v">' + isoQty.toLocaleString() + '주</b></label>' +
+          '<input type="range" id="mini-iso-q" min="500" max="4500" step="100" value="' + isoQty + '">' +
+          '<div id="mini-iso-res">' + drawMiniIso(isoQty) + '</div>';
+      }
+
+      el.innerHTML =
+        '<section>' +
+          '<div class="demo-tabs">' +
+            '<button type="button" aria-pressed="' + (mode === 'close') + '" data-demo-m="close">15:57 LULD × Closing</button>' +
+            '<button type="button" aria-pressed="' + (mode === 'iso') + '" data-demo-m="iso">3,000주 ISO 동시 격파</button>' +
+          '</div>' +
+          leftHtml +
+        '</section>' +
+        '<div class="mini">' + rightHtml + '</div>';
+
+      el.querySelectorAll('[data-demo-m]').forEach(function (b) {
+        b.addEventListener('click', function () { mode = b.getAttribute('data-demo-m'); draw(); });
+      });
+      el.querySelectorAll('[data-demo-t]').forEach(function (b) {
+        b.addEventListener('click', function () { trig = b.getAttribute('data-demo-t'); draw(); });
+      });
+      var sl = el.querySelector('#mini-iso-q');
+      if (sl) {
+        sl.addEventListener('input', function () {
+          isoQty = parseInt(sl.value, 10);
+          var v = el.querySelector('#mini-iso-v');
+          var r = el.querySelector('#mini-iso-res');
+          if (v) v.textContent = isoQty.toLocaleString() + '주';
+          if (r) r.innerHTML = drawMiniIso(isoQty);
+        });
+      }
+    }
+    draw();
+  }
+
+  /* ========================================================================
+     VIEW 2: READING GUIDE (#guide/<sectionId>)
+     ======================================================================== */
   function renderGuide(sectionId) {
     var idx = ALL_SECTIONS.findIndex(function (e) { return e.sec.id === sectionId; });
     if (idx < 0) idx = 0;
@@ -465,137 +614,231 @@
     var part = entry.part;
     var sec = entry.sec;
 
-    shell.classList.remove('wide-mode');
-    updateActiveNavLinks('guide');
-    renderSidebar('guide', sec.id);
+    lastSectionId = sec.id;
+    saveStr(LS_LAST, sec.id);
+    updateActiveNav('guide');
+    setPageTitle(sec.title + ' · Market Atlas');
 
     var mountQueue = [];
     var built = renderBlocks(sec.blocks || [], mountQueue);
     var prev = idx > 0 ? ALL_SECTIONS[idx - 1] : null;
     var next = idx < ALL_SECTIONS.length - 1 ? ALL_SECTIONS[idx + 1] : null;
     var isRead = readSet.has(sec.id);
+    var isSaved = savedIds.indexOf(sec.id) >= 0;
 
-    viewRoot.innerHTML =
-      '<div class="guide-header">' +
-        '<nav class="breadcrumb" aria-label="경로">' +
-          '<a href="#overview">개요</a><span>/</span><span>' + esc(part.number) + ' · ' + esc(part.title) + '</span><span>/</span><span>' + esc(sec.number) + '</span>' +
-        '</nav>' +
-        '<div class="guide-meta-row">' +
-          '<span class="part-badge">' + esc(part.number) + '</span>' +
-          '<span class="pdf-pill">PDF ' + esc(sec.pdfPage) + '</span>' +
-        '</div>' +
-        '<h1 class="guide-title">' + esc(sec.number) + '. ' + esc(sec.title) + '</h1>' +
-        '<p class="guide-summary">' + fmt(sec.summary) + '</p>' +
-        '<div class="guide-header-actions">' +
-          '<button type="button" class="mark-read-btn' + (isRead ? ' done' : '') + '" id="mark-read-btn">' + (isRead ? '✓ 학습 완료됨 (클릭 시 해제)' : '○ 이 섹션 학습 완료 표시') + '</button>' +
-          '<a href="#compare" style="font-size:0.83rem;font-weight:700">한·미 전체 비교 보기 →</a>' +
-        '</div>' +
+    var doneCount = 0;
+    ALL_SECTIONS.forEach(function (e) { if (readSet.has(e.sec.id)) doneCount++; });
+    var pct = Math.round((doneCount / (ALL_SECTIONS.length || 1)) * 100);
+
+    var jumpBarHtml = built.headings.length > 1
+      ? '<div class="section-jump-bar" aria-label="이 장의 소제목">' +
+          built.headings.map(function (h) {
+            return '<a href="#' + esc(h.id) + '" data-jump="' + esc(h.id) + '">' + esc(h.text) + '</a>';
+          }).join('') +
+        '</div>'
+      : '';
+
+    var relatedTerms = GLOSSARY.filter(function (g) { return g.ref === sec.id; }).slice(0, 12);
+    var relTermsHtml = relatedTerms.length
+      ? '<h3 style="margin-top:34px">이 장의 핵심 용어</h3><div class="flex" style="margin-top:10px">' +
+          relatedTerms.map(function (g) {
+            var gIdx = GLOSSARY.indexOf(g);
+            return '<button type="button" class="tag" data-op="term" data-v="' + gIdx + '">' + esc(g.term) + '</button>';
+          }).join('') +
+        '</div>'
+      : '';
+
+    mainEl.innerHTML =
+      '<div class="breadcrumb split">' +
+        '<a href="#overview">홈 &nbsp;/&nbsp; ' + esc(part.number) + ' · ' + esc(part.title) + '</a>' +
+        '<button type="button" class="more" data-op="toc" data-v="' + esc(sec.id) + '">전체 목차 ' + icon('next', 15) + '</button>' +
       '</div>' +
-      '<article class="article-body" id="article-body">' + built.html + '</article>' +
-      '<nav class="pager" aria-label="이전/다음 섹션">' +
-        (prev ? '<a href="#guide/' + esc(prev.sec.id) + '" class="pager-link prev"><span class="pager-dir">← 이전 섹션</span><span class="pager-title">' + esc(prev.sec.number + '. ' + prev.sec.title) + '</span></a>' : '<div></div>') +
-        (next ? '<a href="#guide/' + esc(next.sec.id) + '" class="pager-link next"><span class="pager-dir">다음 섹션 →</span><span class="pager-title">' + esc(next.sec.number + '. ' + next.sec.title) + '</span></a>' : '<div></div>') +
-      '</nav>';
+      '<div class="layout">' +
+        '<aside class="toc-aside" aria-label="문서 목차">' +
+          '<h3>본문 해설</h3>' +
+          '<div class="progress-box">' +
+            '<div class="split"><span>학습 진도</span><span>' + pct + '% (' + doneCount + '/' + ALL_SECTIONS.length + ')</span></div>' +
+            '<div class="progress-track"><div class="progress-fill" style="width:' + pct + '%"></div></div>' +
+          '</div>' +
+          buildTocHtml(sec.id, false) +
+        '</aside>' +
+        '<article class="p' + entry.pIdx + '">' +
+          '<div class="article-top split">' +
+            '<div class="flex"><div class="eyebrow">' + esc(part.number) + '</div><span class="pdf-pill">원문 ' + esc(sec.pdfPage) + '</span></div>' +
+            '<div class="flex">' +
+              '<button type="button" class="btn small' + (isRead ? ' done' : '') + '" id="mark-read-btn">' + (isRead ? '✓ 학습 완료' : '○ 완료 표시') + '</button>' +
+              '<button type="button" class="plain' + (isSaved ? ' chosen' : '') + '" data-op="save" data-v="' + esc(sec.id) + '" aria-label="북마크 저장" title="' + (isSaved ? '북마크 해제' : '북마크 저장') + '">' + icon('mark', 20) + '</button>' +
+            '</div>' +
+          '</div>' +
+          '<h1>' + esc(sec.number) + '. ' + esc(sec.title) + '</h1>' +
+          '<p class="intro">' + fmt(sec.summary) + '</p>' +
+          jumpBarHtml +
+          '<div class="article-body" id="article-body">' + built.html + '</div>' +
+          relTermsHtml +
+          '<nav class="pagination" aria-label="이전/다음 장">' +
+            (prev
+              ? '<a href="#guide/' + esc(prev.sec.id) + '"><small>← 이전 장</small>' + esc(prev.sec.number + '. ' + prev.sec.title) + '</a>'
+              : '<a href="#overview"><small>← 홈</small>미국 자본시장 구조 개요</a>') +
+            (next
+              ? '<a href="#guide/' + esc(next.sec.id) + '"><small>다음 장 →</small>' + esc(next.sec.number + '. ' + next.sec.title) + '</a>'
+              : '<a href="#labs/lab-close-halt"><small>실습으로 →</small>매칭·충돌 시각화 랩 (8종)</a>') +
+          '</nav>' +
+        '</article>' +
+      '</div>';
 
     runMounts(mountQueue);
     annotateTerms(document.getElementById('article-body'));
-    setupToc(built.tocItems);
+
+    // Smooth jump within page
+    mainEl.querySelectorAll('[data-jump]').forEach(function (a) {
+      a.addEventListener('click', function (ev) {
+        ev.preventDefault();
+        var t = document.getElementById(a.getAttribute('data-jump'));
+        if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
 
     document.getElementById('mark-read-btn').addEventListener('click', function () {
       if (readSet.has(sec.id)) readSet.delete(sec.id);
       else readSet.add(sec.id);
-      saveReadSet(readSet);
+      saveJson(LS_READ, Array.from(readSet));
       renderGuide(sec.id);
     });
   }
 
+  /* ========================================================================
+     VIEW 3: MATCHING & RULE VISUALIZATION LABS (#labs/<labId>)
+     ======================================================================== */
   function renderLabs(labId) {
-    shell.classList.add('wide-mode');
-    updateActiveNavLinks('labs');
-    renderSidebar('labs', labId);
-    setupToc([]);
-
+    updateActiveNav('labs');
     var active = LAB_LIST.find(function (l) { return l.id === labId; }) || LAB_LIST[0];
-    var tabsHtml = LAB_LIST.map(function (l) {
-      return '<button type="button" class="lab-tab-btn' + (l.id === active.id ? ' active' : '') + '" data-open-lab="' + esc(l.id) + '">' + esc(l.title) + '</button>';
+    setPageTitle(active.title + ' · 매칭 랩 · Market Atlas');
+
+    var menuHtml = LAB_LIST.map(function (l) {
+      return '<a href="#labs/' + esc(l.id) + '" class="' + (l.id === active.id ? 'active' : '') + '">' + esc(l.title) + '</a>';
     }).join('');
 
-    viewRoot.innerHTML =
-      '<div class="labs-page-header">' +
-        '<h1>⚡ 매칭·라우팅 시각화 랩 (7종)</h1>' +
-        '<p>PDF의 핵심 매칭 로직(Price Display Sliding, Retail 독성 평가, ISO 동시 격파, Speed Bump, LULD, Nasdaq Cross EP/Sliding, NYSE D-Order/Parity)을 직접 클릭·슬라이더로 조작해 보세요.</p>' +
+    mainEl.innerHTML =
+      '<div class="head">' +
+        '<div class="eyebrow">INTERACTIVE MATCHING &amp; TRADING RULE LABS</div>' +
+        '<h1>매칭 · 경매 시각화 랩 (8종)</h1>' +
+        '<p><strong>LULD·MWCB × Closing Auction 충돌 트랙(2026.12.23 개정)</strong>을 포함해 Price Sliding, Retail 독성 평가, ISO 동시 격파, Speed Bump, Nasdaq Cross, NYSE D-Order/Parity를 직접 조작해 보세요.</p>' +
       '</div>' +
-      '<div class="lab-tabs">' + tabsHtml + '</div>' +
+      '<div class="menu" role="navigation" aria-label="시각화 랩 선택">' + menuHtml + '</div>' +
       '<div id="active-lab-mount"></div>' +
-      '<div style="margin-top:14px;text-align:right"><a href="#guide/' + esc(active.ref) + '" class="btn btn-secondary">관련 본문 해설 보기 →</a></div>';
+      '<div class="split" style="margin-top:16px">' +
+        '<small>' + esc(active.desc) + '</small>' +
+        '<a href="#guide/' + esc(active.ref) + '" class="btn small">관련 본문 해설 보기 ' + icon('right', 15) + '</a>' +
+      '</div>';
 
     var mount = document.getElementById('active-lab-mount');
-    active.render(mount);
-
-    viewRoot.querySelectorAll('[data-open-lab]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        location.hash = '#labs/' + btn.getAttribute('data-open-lab');
-      });
-    });
+    if (mount && active.render) active.render(mount);
   }
 
+  /* ========================================================================
+     VIEW 4: US vs KR COMPARISON MATRIX (#compare)
+     ======================================================================== */
   function renderCompare() {
-    shell.classList.add('wide-mode');
-    updateActiveNavLinks('compare');
-    renderSidebar('compare', '');
-    setupToc([]);
+    updateActiveNav('compare');
+    setPageTitle('한·미 제도 비교 · Market Atlas');
 
     var cat = '전체';
+    var query = '';
     var cats = ['전체', '법규·규제', '시장구조', '주문·체결', '청산·결제', '가격안정·경매'];
 
-    function draw() {
-      var list = cat === '전체' ? COMPARISONS : COMPARISONS.filter(function (c) { return c.category === cat; });
-      viewRoot.innerHTML =
-        '<div class="labs-page-header">' +
-          '<h1>⇄ 한·미 자본시장 제도 비교 매트릭스</h1>' +
-          '<p>미국(SEC·FINRA·Reg NMS·DTCC)과 한국(자본시장법·KRX·NXT 넥스트레이드·KSD)의 핵심 차이를 12개 차원으로 대조했습니다.</p>' +
-        '</div>' +
-        '<div class="filter-bar">' +
-          cats.map(function (c) {
-            return '<button type="button" class="filter-chip' + (c === cat ? ' active' : '') + '" data-cmp-cat="' + esc(c) + '">' + esc(c) + '</button>';
-          }).join('') +
-        '</div>' +
-        list.map(function (c) {
-          return '<div class="compare-card">' +
-            '<div class="compare-card-head"><span class="compare-card-title">' + esc(c.title) + '</span><span class="compare-cat-badge">' + esc(c.category) + '</span></div>' +
-            '<div class="kr-compare-grid">' +
-              '<div class="kr-col kr-col-us"><div class="kr-col-label">🇺🇸 미국 (US)</div><ul>' + c.us.map(function (x) { return '<li>' + fmt(x) + '</li>'; }).join('') + '</ul></div>' +
-              '<div class="kr-col kr-col-kr"><div class="kr-col-label">🇰🇷 한국 (KR)</div><ul>' + c.kr.map(function (x) { return '<li>' + fmt(x) + '</li>'; }).join('') + '</ul></div>' +
-            '</div>' +
-            '<div class="kr-compare-takeaway" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:center">' +
-              '<span><strong>핵심 시사점:</strong> ' + fmt(c.takeaway) + '</span>' +
-              '<a href="#guide/' + esc(c.ref) + '" style="font-size:0.79rem;font-weight:700;white-space:nowrap">관련 장 보기 →</a>' +
-            '</div>' +
-          '</div>';
-        }).join('');
+    mainEl.innerHTML =
+      '<div class="head">' +
+        '<div class="eyebrow">U.S. &amp; KOREA MARKET STRUCTURE</div>' +
+        '<h1>한·미 자본시장 제도 비교 (' + COMPARISONS.length + '개 축)</h1>' +
+        '<p>미국(SEC·FINRA·Reg NMS·DTCC·XNAS/XNYS)과 한국(자본시장법·KRX·NXT 넥스트레이드·KSD)의 핵심 차이를 대조했습니다.</p>' +
+      '</div>' +
+      '<div class="flex finder"><input type="search" id="cmp-q" aria-label="비교 주제 검색" placeholder="주제 검색 · 예: LULD, 최선집행, T+1, PFOF, Closing, NXT"></div>' +
+      '<div class="menu" id="cmp-cats">' +
+        cats.map(function (c) { return '<button type="button" data-cmp-cat="' + esc(c) + '" class="' + (c === cat ? 'active' : '') + '">' + esc(c) + '</button>'; }).join('') +
+      '</div>' +
+      '<small id="cmp-count"></small>' +
+      '<div id="cmp-list"></div>';
 
-      viewRoot.querySelectorAll('[data-cmp-cat]').forEach(function (b) {
-        b.addEventListener('click', function () { cat = b.getAttribute('data-cmp-cat'); draw(); });
+    function drawList() {
+      var q = query.trim().toLowerCase();
+      var list = COMPARISONS.filter(function (c) {
+        if (cat !== '전체' && c.category !== cat) return false;
+        if (q) {
+          var hay = (c.title + ' ' + c.category + ' ' + c.takeaway + ' ' + c.us.join(' ') + ' ' + c.kr.join(' ')).toLowerCase();
+          if (hay.indexOf(q) < 0) return false;
+        }
+        return true;
       });
+      document.getElementById('cmp-count').textContent = list.length + '개 비교 항목';
+      var listEl = document.getElementById('cmp-list');
+      if (!list.length) {
+        listEl.innerHTML = '<div class="empty">일치하는 비교 항목이 없습니다. 다른 키워드를 입력해 보세요.</div>';
+        return;
+      }
+      listEl.innerHTML = list.map(function (c) {
+        return '<div class="comparison">' +
+          '<div class="split"><h3>' + esc(c.title) + '</h3><a href="#guide/' + esc(c.ref) + '" class="more">관련 해설 ' + icon('next', 15) + '</a></div>' +
+          '<div class="twocol">' +
+            '<div><span class="col-label">미국 (US)</span><ul>' + c.us.map(function (x) { return '<li>' + fmt(x) + '</li>'; }).join('') + '</ul></div>' +
+            '<div><span class="col-label">한국 (KR)</span><ul>' + c.kr.map(function (x) { return '<li>' + fmt(x) + '</li>'; }).join('') + '</ul></div>' +
+          '</div>' +
+          '<div class="kr-takeaway"><span><strong>핵심 시사점:</strong> ' + fmt(c.takeaway) + '</span><span class="kr-compare-badge">' + esc(c.category) + '</span></div>' +
+        '</div>';
+      }).join('');
     }
-    draw();
+
+    document.getElementById('cmp-q').addEventListener('input', function (e) { query = e.target.value; drawList(); });
+    document.querySelectorAll('[data-cmp-cat]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        cat = btn.getAttribute('data-cmp-cat');
+        document.querySelectorAll('[data-cmp-cat]').forEach(function (x) { x.classList.toggle('active', x === btn); });
+        drawList();
+      });
+    });
+    drawList();
   }
 
+  /* ========================================================================
+     VIEW 5: BILINGUAL GLOSSARY (#glossary)
+     ======================================================================== */
   function renderGlossary() {
-    shell.classList.add('wide-mode');
-    updateActiveNavLinks('glossary');
-    renderSidebar('glossary', '');
-    setupToc([]);
+    updateActiveNav('glossary');
+    setPageTitle('한/영 용어집 · Market Atlas');
 
     var query = '';
     var cat = '전체';
+    var sortBy = 'default';
     var letter = 'ALL';
     var cats = ['전체', '법규·규제', '시장참여자·거래소', '청산·결제', '주문흐름·라우팅', '가격안정·경매', '한국 비교 용어'];
-    var letters = ['ALL', 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'I', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'V', 'W', '가'];
+    var letters = ['ALL', 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'V', 'W', '가'];
 
-    function filterList() {
+    mainEl.innerHTML =
+      '<div class="head">' +
+        '<div class="eyebrow">BILINGUAL GLOSSARY · KR / EN</div>' +
+        '<h1>한/영 용어집 (' + GLOSSARY.length + '개)</h1>' +
+        '<p>미국 자본시장 구조 핵심 용어·약어와 한국 대응 제도를 한국어·영문으로 검색하고 카드를 클릭해 상세 설명을 확인하세요.</p>' +
+      '</div>' +
+      '<div class="flex finder">' +
+        '<input type="search" id="gl-q" aria-label="용어 검색" placeholder="용어 검색 · NBBO, LULD Closing Cross, ISO, D-Order, 내부화, Rule 4121">' +
+        '<select id="gl-sort" aria-label="정렬 기준">' +
+          '<option value="default">본문순</option>' +
+          '<option value="ko">가나다순</option>' +
+          '<option value="en">영문순</option>' +
+        '</select>' +
+      '</div>' +
+      '<div class="menu">' +
+        cats.map(function (c) { return '<button type="button" data-gl-cat="' + esc(c) + '" class="' + (c === cat ? 'active' : '') + '">' + esc(c) + '</button>'; }).join('') +
+      '</div>' +
+      '<div class="alpha-strip">' +
+        letters.map(function (lt) { return '<button type="button" class="alpha-btn' + (lt === letter ? ' active' : '') + '" data-gl-lt="' + esc(lt) + '">' + (lt === 'ALL' ? '전체' : (lt === '가' ? '한글' : lt)) + '</button>'; }).join('') +
+      '</div>' +
+      '<small id="gl-count"></small>' +
+      '<div class="glossary" id="gl-grid"></div>';
+
+    function drawCards() {
       var q = query.trim().toLowerCase();
-      return GLOSSARY.filter(function (g) {
+      var indexed = GLOSSARY.map(function (g, i) { return { g: g, i: i }; }).filter(function (item) {
+        var g = item.g;
         if (cat !== '전체' && g.cat !== cat) return false;
         if (letter !== 'ALL') {
           if (letter === '가') {
@@ -611,166 +854,268 @@
         }
         return true;
       });
-    }
 
-    function drawCards() {
-      var items = filterList();
-      var countEl = document.getElementById('gl-count');
+      if (sortBy === 'ko') {
+        indexed.sort(function (a, b) { return a.g.term.localeCompare(b.g.term, 'ko'); });
+      } else if (sortBy === 'en') {
+        indexed.sort(function (a, b) { return (a.g.en || a.g.term).localeCompare(b.g.en || b.g.term, 'en'); });
+      }
+
+      document.getElementById('gl-count').textContent = indexed.length + ' / ' + GLOSSARY.length + '개 용어';
       var gridEl = document.getElementById('gl-grid');
-      if (countEl) countEl.textContent = items.length + ' / ' + GLOSSARY.length + '개 용어';
-      if (!gridEl) return;
-      if (!items.length) {
-        gridEl.innerHTML = '<div class="callout note" style="grid-column:1/-1"><div class="callout-title">일치하는 용어가 없습니다</div><p>검색어나 필터를 초기화해 보세요.</p></div>';
+      if (!indexed.length) {
+        gridEl.innerHTML = '<div class="empty">일치하는 용어가 없습니다. 검색어나 필터를 초기화해 보세요.</div>';
         return;
       }
-      gridEl.innerHTML = items.map(function (g) {
-        return '<div class="glossary-card">' +
-          '<div class="glossary-card-top"><h3 class="glossary-term">' + esc(g.term) + '</h3><span class="compare-cat-badge">' + esc(g.cat) + '</span></div>' +
-          '<div class="glossary-en">' + esc(g.en) + '</div>' +
-          '<p class="glossary-def">' + fmt(g.def) + '</p>' +
-          (g.kr ? '<div class="glossary-kr-box"><strong>🇰🇷 한국 대응:</strong> ' + esc(g.kr) + '</div>' : '') +
-          (g.ref ? '<div class="glossary-ref"><a href="#guide/' + esc(g.ref) + '">본문 설명 바로가기 →</a></div>' : '') +
-        '</div>';
+      gridEl.innerHTML = indexed.map(function (item) {
+        var g = item.g;
+        return '<button type="button" class="entry" data-op="term" data-v="' + item.i + '">' +
+          '<div class="entry-top"><b>' + esc(g.term) + '</b><span class="entry-cat">' + esc(g.cat) + '</span></div>' +
+          '<span class="entry-en">' + esc(g.en) + '</span>' +
+          '<p>' + esc(g.def) + '</p>' +
+          (g.kr ? '<div class="entry-kr"><strong>한국 대응:</strong> ' + esc(g.kr) + '</div>' : '') +
+        '</button>';
       }).join('');
     }
 
-    viewRoot.innerHTML =
-      '<div class="labs-page-header">' +
-        '<h1>Aa 한/영 용어집 (Korean / English Glossary)</h1>' +
-        '<p>미국 자본시장 구조 핵심 용어와 약어, 한국 대응 제도 총 <strong>' + GLOSSARY.length + '개</strong>를 한·영 검색 및 카테고리별로 확인하세요.</p>' +
-      '</div>' +
-      '<div class="glossary-controls">' +
-        '<div class="glossary-search-row">' +
-          '<input type="search" id="gl-input" class="glossary-input" placeholder="한글 또는 영문 용어·약어·설명 검색 (예: NBBO, ISO, 내부화, D-Order, T+1)...">' +
-          '<span class="glossary-count" id="gl-count"></span>' +
-        '</div>' +
-        '<div class="filter-bar" style="margin:0">' +
-          cats.map(function (c) {
-            return '<button type="button" class="filter-chip' + (c === cat ? ' active' : '') + '" data-gl-cat="' + esc(c) + '">' + esc(c) + '</button>';
-          }).join('') +
-        '</div>' +
-        '<div class="alpha-strip">' +
-          letters.map(function (lt) {
-            return '<button type="button" class="alpha-btn' + (lt === letter ? ' active' : '') + '" data-gl-lt="' + esc(lt) + '">' + (lt === 'ALL' ? '전체' : (lt === '가' ? '한글' : lt)) + '</button>';
-          }).join('') +
-        '</div>' +
-      '</div>' +
-      '<div class="glossary-grid" id="gl-grid"></div>';
-
+    document.getElementById('gl-q').addEventListener('input', function (e) { query = e.target.value; drawCards(); });
+    document.getElementById('gl-sort').addEventListener('change', function (e) { sortBy = e.target.value; drawCards(); });
+    document.querySelectorAll('[data-gl-cat]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        cat = btn.getAttribute('data-gl-cat');
+        document.querySelectorAll('[data-gl-cat]').forEach(function (x) { x.classList.toggle('active', x === btn); });
+        drawCards();
+      });
+    });
+    document.querySelectorAll('[data-gl-lt]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        letter = btn.getAttribute('data-gl-lt');
+        document.querySelectorAll('[data-gl-lt]').forEach(function (x) { x.classList.toggle('active', x === btn); });
+        drawCards();
+      });
+    });
     drawCards();
-
-    document.getElementById('gl-input').addEventListener('input', function (e) {
-      query = e.target.value;
-      drawCards();
-    });
-    viewRoot.querySelectorAll('[data-gl-cat]').forEach(function (b) {
-      b.addEventListener('click', function () {
-        cat = b.getAttribute('data-gl-cat');
-        viewRoot.querySelectorAll('[data-gl-cat]').forEach(function (x) { x.classList.toggle('active', x === b); });
-        drawCards();
-      });
-    });
-    viewRoot.querySelectorAll('[data-gl-lt]').forEach(function (b) {
-      b.addEventListener('click', function () {
-        letter = b.getAttribute('data-gl-lt');
-        viewRoot.querySelectorAll('[data-gl-lt]').forEach(function (x) { x.classList.toggle('active', x === b); });
-        drawCards();
-      });
-    });
   }
 
-  /* Global Search Index */
+  /* ========================================================================
+     NATIVE <dialog> MODALS (Search, Bookmarks, Full TOC, Term, Source/Offline)
+     ======================================================================== */
+  function openModal(title, bodyHtml) {
+    dialogEl.innerHTML =
+      '<div class="dialoghead split">' +
+        '<h2 id="dialog-title">' + esc(title) + '</h2>' +
+        '<button type="button" class="plain" data-op="close" aria-label="닫기">' + icon('x', 20) + '</button>' +
+      '</div>' +
+      '<div class="dbody">' + bodyHtml + '</div>';
+    if (!dialogEl.open) dialogEl.showModal();
+    dialogEl.scrollTop = 0;
+  }
+
+  /* Build full-text search index */
   var SEARCH_INDEX = [];
   ALL_SECTIONS.forEach(function (e) {
-    var snippet = e.sec.summary + ' ' + (e.sec.blocks || []).map(function (b) {
-      if (b.text) return b.text;
-      if (b.title) return b.title;
-      return '';
+    var bodyText = (e.sec.blocks || []).map(function (b) {
+      var parts = [];
+      if (b.text) parts.push(b.text);
+      if (b.title) parts.push(b.title);
+      if (b.caption) parts.push(b.caption);
+      if (Array.isArray(b.body)) parts.push(b.body.join(' '));
+      if (Array.isArray(b.rows)) b.rows.forEach(function (r) { parts.push(r.join(' ')); });
+      return parts.join(' ');
     }).join(' ');
-    SEARCH_INDEX.push({ kind: '가이드', title: e.part.number + ' · ' + e.sec.number + ' ' + e.sec.title, snippet: snippet.slice(0, 180), href: '#guide/' + e.sec.id, hay: (e.sec.title + ' ' + snippet).toLowerCase() });
+    SEARCH_INDEX.push({
+      kind: '본문 해설',
+      title: e.part.number + ' · ' + e.sec.number + '. ' + e.sec.title,
+      sub: '원문 ' + e.sec.pdfPage + ' — ' + e.sec.summary.slice(0, 90),
+      href: '#guide/' + e.sec.id,
+      hay: (e.sec.title + ' ' + e.sec.summary + ' ' + bodyText).toLowerCase()
+    });
   });
   LAB_LIST.forEach(function (l) {
-    SEARCH_INDEX.push({ kind: '매칭 랩', title: l.title, snippet: l.desc, href: '#labs/' + l.id, hay: (l.title + ' ' + l.desc + ' ' + l.tag).toLowerCase() });
+    SEARCH_INDEX.push({
+      kind: '매칭 랩',
+      title: l.title,
+      sub: l.tag + ' — ' + l.desc,
+      href: '#labs/' + l.id,
+      hay: (l.title + ' ' + l.tag + ' ' + l.desc).toLowerCase()
+    });
   });
   COMPARISONS.forEach(function (c) {
-    var s = c.takeaway + ' ' + c.us.join(' ') + ' ' + c.kr.join(' ');
-    SEARCH_INDEX.push({ kind: '한·미 비교', title: c.title, snippet: c.takeaway, href: '#compare', hay: (c.title + ' ' + s).toLowerCase() });
+    SEARCH_INDEX.push({
+      kind: '한·미 비교',
+      title: c.title,
+      sub: c.takeaway.slice(0, 100),
+      href: '#compare',
+      hay: (c.title + ' ' + c.category + ' ' + c.takeaway + ' ' + c.us.join(' ') + ' ' + c.kr.join(' ')).toLowerCase()
+    });
   });
-  GLOSSARY.forEach(function (g) {
-    SEARCH_INDEX.push({ kind: '용어집', title: g.term + ' (' + g.en + ')', snippet: g.def, href: '#glossary', hay: (g.term + ' ' + g.en + ' ' + g.def + ' ' + (g.kr || '')).toLowerCase() });
+  GLOSSARY.forEach(function (g, i) {
+    SEARCH_INDEX.push({
+      kind: '용어집',
+      title: g.term + ' (' + g.en + ')',
+      sub: g.def.slice(0, 100),
+      termIdx: i,
+      hay: (g.term + ' ' + g.en + ' ' + g.def + ' ' + (g.kr || '')).toLowerCase()
+    });
   });
 
-  var selectedIdx = 0;
-  var currentMatches = [];
+  function openSearchModal() {
+    openModal('통합 검색', '<input type="search" id="global-q" aria-label="통합 검색" placeholder="본문, 8종 매칭 랩, 한·미 비교, 120개 용어 통합 검색..." autocomplete="off"><div id="search-hits"></div>');
+    var input = document.getElementById('global-q');
+    var hitsEl = document.getElementById('search-hits');
+    var suggestions = ['LULD Closing Cross', '15:57', 'Rule 4121', 'Hybrid Closing', 'NBBO', 'ISO', 'D-Order', 'PFOF', 'T+1'];
 
-  function openSearch() {
-    searchModal.hidden = false;
-    searchInput.value = '';
-    runSearch('');
-    setTimeout(function () { searchInput.focus(); }, 20);
-  }
-  function closeSearch() {
-    searchModal.hidden = true;
+    function run() {
+      var q = input.value.trim().toLowerCase();
+      if (!q) {
+        hitsEl.innerHTML = '<h3>추천 검색어</h3><div class="flex">' +
+          suggestions.map(function (t) {
+            return '<button type="button" class="tag" data-op="suggest" data-v="' + esc(t) + '">' + esc(t) + '</button>';
+          }).join('') +
+        '</div>';
+        return;
+      }
+      var groups = { '매칭 랩': [], '본문 해설': [], '한·미 비교': [], '용어집': [] };
+      SEARCH_INDEX.forEach(function (it) {
+        if (it.hay.indexOf(q) >= 0 && groups[it.kind].length < 8) {
+          groups[it.kind].push(it);
+        }
+      });
+      var html = '';
+      Object.keys(groups).forEach(function (k) {
+        var arr = groups[k];
+        if (!arr.length) return;
+        html += '<h3>' + esc(k) + ' · ' + arr.length + '</h3>' + arr.map(function (it) {
+          if (typeof it.termIdx === 'number') {
+            return '<button type="button" class="row" data-op="term" data-v="' + it.termIdx + '"><span>' + esc(it.title) + '<small>' + esc(it.sub) + '</small></span>' + icon('next', 16) + '</button>';
+          }
+          return '<a class="row" href="' + esc(it.href) + '"><span>' + esc(it.title) + '<small>' + esc(it.sub) + '</small></span>' + icon('next', 16) + '</a>';
+        }).join('');
+      });
+      hitsEl.innerHTML = html || '<div class="empty" style="margin-top:16px">일치하는 검색 결과가 없습니다.</div>';
+    }
+
+    input.addEventListener('input', run);
+    run();
+    setTimeout(function () { input.focus(); }, 20);
   }
 
-  function runSearch(q) {
-    var term = q.trim().toLowerCase();
-    currentMatches = term
-      ? SEARCH_INDEX.filter(function (it) { return it.hay.indexOf(term) >= 0; }).slice(0, 18)
-      : SEARCH_INDEX.slice(0, 12);
-    selectedIdx = 0;
-    renderSearchResults();
+  function openTermModal(idx) {
+    var g = GLOSSARY[idx];
+    if (!g) return;
+    var refEntry = g.ref ? SECTION_MAP[g.ref] : null;
+    openModal('한/영 용어집',
+      '<div class="definition">' +
+        '<span class="kr-compare-badge">' + esc(g.cat) + '</span>' +
+        '<h2 style="margin-top:8px">' + esc(g.term) + '</h2>' +
+        '<b>' + esc(g.en) + '</b>' +
+        '<p>' + fmt(g.def) + '</p>' +
+        (g.kr ? '<div class="callout tip" style="margin:12px 0"><div class="callout-title">한국 제도 대응</div><p>' + esc(g.kr) + '</p></div>' : '') +
+      '</div>' +
+      (refEntry ? '<a class="row" href="#guide/' + esc(refEntry.sec.id) + '"><span>' + esc(refEntry.part.number + ' · ' + refEntry.sec.number + '. ' + refEntry.sec.title) + '<small>관련 본문 해설 · 원문 ' + esc(refEntry.sec.pdfPage) + '</small></span>' + icon('next', 16) + '</a>' : '') +
+      '<div class="flex" style="margin-top:16px"><a class="btn small" href="#glossary">용어집 전체 보기</a></div>'
+    );
   }
 
-  function renderSearchResults() {
-    if (!currentMatches.length) {
-      searchResults.innerHTML = '<div style="padding:24px;text-align:center;color:var(--text-muted);font-size:0.88rem">검색 결과가 없습니다.</div>';
+  function openBookmarksModal() {
+    if (!savedIds.length) {
+      openModal('북마크', '<div class="empty">저장된 북마크가 없습니다. 본문 해설 상단의 북마크 아이콘을 눌러 다시 읽을 장을 저장해 보세요.</div>');
       return;
     }
-    searchResults.innerHTML = currentMatches.map(function (it, i) {
-      return '<a href="' + esc(it.href) + '" class="search-item' + (i === selectedIdx ? ' selected' : '') + '" data-si="' + i + '">' +
-        '<div class="search-item-head"><span class="search-item-title">' + esc(it.title) + '</span><span class="search-item-kind">' + esc(it.kind) + '</span></div>' +
-        '<div class="search-item-snippet">' + esc(it.snippet.replace(/\*\*|`/g, '')) + '</div>' +
-      '</a>';
+    var html = savedIds.map(function (id) {
+      var e = SECTION_MAP[id];
+      if (!e) return '';
+      return '<div class="split bookmark">' +
+        '<a class="row" href="#guide/' + esc(id) + '"><span>' + esc(e.sec.number + '. ' + e.sec.title) + '<small>' + esc(e.part.number + ' · 원문 ' + e.sec.pdfPage) + '</small></span>' + icon('next', 16) + '</a>' +
+        '<button type="button" class="plain" data-op="remove" data-v="' + esc(id) + '" aria-label="북마크 해제">' + icon('x', 17) + '</button>' +
+      '</div>';
     }).join('');
-    searchResults.querySelectorAll('.search-item').forEach(function (a) {
-      a.addEventListener('click', closeSearch);
-    });
+    openModal('북마크 (' + savedIds.length + ')', html);
   }
 
-  searchOpen.addEventListener('click', openSearch);
-  searchClose.addEventListener('click', closeSearch);
-  searchModal.addEventListener('click', function (e) { if (e.target === searchModal) closeSearch(); });
-  searchInput.addEventListener('input', function (e) { runSearch(e.target.value); });
-  searchInput.addEventListener('keydown', function (e) {
-    if (e.key === 'ArrowDown') {
-      e.preventDefault();
-      if (currentMatches.length) { selectedIdx = (selectedIdx + 1) % currentMatches.length; renderSearchResults(); }
-    } else if (e.key === 'ArrowUp') {
-      e.preventDefault();
-      if (currentMatches.length) { selectedIdx = (selectedIdx - 1 + currentMatches.length) % currentMatches.length; renderSearchResults(); }
-    } else if (e.key === 'Enter' && currentMatches[selectedIdx]) {
-      e.preventDefault();
-      location.hash = currentMatches[selectedIdx].href;
-      closeSearch();
+  function openSourcesModal() {
+    openModal('자료 기준 및 폐쇄망 사용 안내',
+      '<h3>원문 기준 (2026.12.23 개정)</h3>' +
+      '<p>『미국 자본시장 구조_20261223_3.pdf』 앞부분 6쪽과 본문 102쪽(총 108쪽) 전체를 누락 없이 구조화했습니다. 2026년 12월 23일자 개정판에서 정정된 <strong>LULD · MWCB × Closing Auction 중복 처리 규칙</strong>(Nasdaq LULD Closing Cross <code>Rule 4754(b)(6)</code>, Hybrid Closing Cross <code>Rule 4754(b)(7)</code>, MWCB <code>Rule 4121</code>, NYSE 15:50 이후 Reopening 중단 및 16:00 Closing 진행)과 신규 시각화 랩(LAB 8)을 반영했습니다.</p>' +
+      '<h3>폐쇄망(오프라인) 완벽 지원</h3>' +
+      '<p>본 웹페이지는 외부 CDN·웹폰트·외부 스크립트를 단 하나도 호출하지 않습니다(Zero External Network Requests). 온라인 GitHub Pages 버전과 완전히 동일한 모든 데이터·차트·8종 인터랙티브 랩이 단일 HTML 파일(<code>USCapital_YKT_Offline.html</code>)로 패키징되어 있어, 인터넷이 차단된 사내 폐쇄망 PC에서도 브라우저로 파일을 더블클릭해 즉시 열람할 수 있습니다.</p>' +
+      (isOfflineBundle
+        ? '<div class="callout tip"><div class="callout-title">현재 폐쇄망 오프라인 단일 파일로 실행 중입니다</div><p>외부 네트워크 연결 없이 모든 본문·차트·8종 시뮬레이터·검색·용어집이 정상 동작합니다.</p></div>'
+        : '<div class="flex" style="margin-bottom:16px"><a class="btn primary small" href="USCapital_YKT_Offline.html" download="USCapital_YKT_Offline.html">' + icon('download', 16) + ' USCapital_YKT_Offline.html 다운로드</a></div>') +
+      '<h3>유의 사항</h3>' +
+      '<p>미국 시각은 동부시간(ET), 한국 시각은 한국 표준시(KST) 기준입니다. SEC Rule 611/610(e) 폐지안은 원문 기준(2026년 12월 의견 수렴 및 심의 중인 제안 단계)을 그대로 유지해 표기했습니다. 북마크·학습 진도·테마 설정은 브라우저 로컬 스토리지에만 저장됩니다.</p>'
+    );
+  }
+
+  /* Global Delegated Interactions */
+  document.addEventListener('click', function (e) {
+    if (e.target === dialogEl) {
+      var r = dialogEl.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialogEl.close();
+      return;
+    }
+    var link = e.target.closest('a[href^="#"]');
+    if (link && !link.hasAttribute('data-jump')) {
+      if (dialogEl.open) dialogEl.close();
+      if (link.hash === location.hash) { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+      return;
+    }
+    var btn = e.target.closest('[data-op]');
+    if (!btn) return;
+    var op = btn.getAttribute('data-op');
+    var v = btn.getAttribute('data-v') || '';
+
+    if (op === 'close') { dialogEl.close(); }
+    else if (op === 'search') { openSearchModal(); }
+    else if (op === 'saved') { openBookmarksModal(); }
+    else if (op === 'refs') { openSourcesModal(); }
+    else if (op === 'toc') { openModal('전체 목차 (4 Parts · 19장 · 108쪽)', buildTocHtml(v || lastSectionId, true)); }
+    else if (op === 'up') { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+    else if (op === 'term') { openTermModal(parseInt(v, 10)); }
+    else if (op === 'suggest') {
+      var gq = document.getElementById('global-q');
+      if (gq) { gq.value = v; gq.dispatchEvent(new Event('input')); gq.focus(); }
+    } else if (op === 'save' || op === 'remove') {
+      if (!SECTION_MAP[v]) return;
+      var i = savedIds.indexOf(v);
+      if (i >= 0) savedIds.splice(i, 1);
+      else savedIds.unshift(v);
+      saveJson(LS_SAVED, savedIds);
+      updateMarksBadge();
+      if (op === 'remove') openBookmarksModal();
+      else {
+        btn.classList.toggle('chosen', savedIds.indexOf(v) >= 0);
+        btn.title = savedIds.indexOf(v) >= 0 ? '북마크 해제' : '북마크 저장';
+      }
     }
   });
+
   document.addEventListener('keydown', function (e) {
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
       e.preventDefault();
-      if (searchModal.hidden) openSearch(); else closeSearch();
-    } else if (e.key === 'Escape') {
-      if (!searchModal.hidden) closeSearch();
+      if (dialogEl.open) dialogEl.close();
+      else openSearchModal();
+      return;
+    }
+    if (e.key === 'Escape') {
+      if (dialogEl.open) dialogEl.close();
       if (!popover.hidden) popover.hidden = true;
-      closeDrawer();
+      return;
+    }
+    if (e.metaKey || e.ctrlKey || e.altKey || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
+    if (e.key === '/' && !dialogEl.open) {
+      e.preventDefault();
+      openSearchModal();
     }
   });
 
   /* Hash Router */
   function route() {
-    var raw = (location.hash || '#overview').replace(/^#/, '');
-    if (raw.indexOf('sec-') === 0) return; // in-page anchor
+    if (dialogEl.open) dialogEl.close();
     popover.hidden = true;
+    var raw = (location.hash || '#overview').replace(/^#/, '');
+    if (raw.indexOf('sec-') === 0) return;
+
     var parts = raw.split('/');
     var head = parts[0] || 'overview';
     var sub = parts[1] || '';
@@ -778,18 +1123,20 @@
     if (head === 'guide') {
       renderGuide(sub || 'p1-legal-system');
     } else if (head === 'labs') {
-      renderLabs(sub || 'lab-sliding');
+      renderLabs(sub || 'lab-close-halt');
     } else if (head === 'compare') {
       renderCompare();
     } else if (head === 'glossary') {
       renderGlossary();
     } else {
-      renderOverview();
+      renderHome();
     }
     window.scrollTo({ top: 0, behavior: 'auto' });
+    mainEl.focus({ preventScroll: true });
   }
 
   initTheme();
+  updateMarksBadge();
   window.addEventListener('hashchange', route);
   route();
 })();
